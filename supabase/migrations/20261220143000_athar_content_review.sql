@@ -82,7 +82,7 @@ create policy athar_items_reviewer_queue_read
     and coalesce(((select auth.jwt()) ->> 'is_anonymous')::boolean, false) = false
     and (select auth.jwt()) -> 'app_metadata' ->> 'athar_role' = 'reviewer'
     and author_id <> (select auth.uid())
-    and status in ('submitted','changes_requested')
+    and status = 'submitted'
   );
 
 drop policy if exists athar_items_owner_insert_draft on public.athar_items;
