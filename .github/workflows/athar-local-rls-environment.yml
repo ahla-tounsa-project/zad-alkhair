@@ -50,7 +50,8 @@ jobs:
 
       - name: Verify local database and API status
         run: |
-          npx --yes supabase@latest status
+          # Supabase status includes ephemeral local keys; suppress them from public CI logs.
+          npx --yes supabase@latest status >/dev/null
           docker ps --format "table {{.Names}}\t{{.Status}}"
 
       - name: Run isolated Athar RLS regression tests
