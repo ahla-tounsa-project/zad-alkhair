@@ -4,8 +4,10 @@
   "private": true,
   "description": "Android wrapper for the Zad Alkhair Islamic app",
   "scripts": {
-    "build:web": "node -e \"require('fs').mkdirSync('www',{recursive:true})\" && cp index.html sw.js manifest.webmanifest icon.svg supabase-config.js privacy-policy.html delete-account.html extra-features.js www/ && esbuild scripts/native-notifications.js --bundle --format=iife --platform=browser --target=es2020 --outfile=www/native-notifications.js",
-    "test:adhkar": "node scripts/test-adhkar-progress.js"
+    "build:web": "node -e \"require('fs').mkdirSync('www',{recursive:true})\" && cp index.html sw.js manifest.webmanifest icon.svg supabase-config.js privacy-policy.html delete-account.html extra-features.js athar-al-khair.js www/ && esbuild scripts/native-notifications.js --bundle --format=iife --platform=browser --target=es2020 --outfile=www/native-notifications.js",
+    "test:adhkar": "node scripts/test-adhkar-progress.js",
+    "test:athar": "node scripts/test-athar-al-khair.js",
+    "test": "npm run test:adhkar && npm run test:athar"
   },
   "dependencies": {
     "@capacitor/android": "8.6.0",
