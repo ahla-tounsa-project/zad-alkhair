@@ -1,0 +1,53 @@
+name: Athar owner workspace checks
+
+on:
+  push:
+    branches: ["security-review-free-2026-12-20"]
+    paths:
+      - "athar-owner-auth.js"
+      - "athar-owner-management.js"
+      - "index.html"
+      - ".github/workflows/athar-owner-ui-check.yml"
+  pull_request:
+    branches: ["main"]
+    paths:
+      - "athar-owner-auth.js"
+      - "athar-owner-management.js"
+      - "index.html"
+      - ".github/workflows/athar-owner-ui-check.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  static-security-check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Check JavaScript syntax
+        run: |
+          node --check athar-owner-auth.js
+          node --check athar-owner-management.js
+      - name: Verify secure UI wiring
+        run: |
+          node --input-type=module <<'NODE'
+          import fs from 'node:fs';
+          const auth = fs.readFileSync('athar-owner-auth.js', 'utf8');
+          const ui = fs.readFileSync('athar-owner-management.js', 'utf8');
+          const html = fs.readFileSync('index.html', 'utf8');
+          const checks = [
+            ['management script is loaded', html.includes('./athar-owner-management.js')],
+            ['verified server role is required', auth.includes("user?.app_metadata?.athar_role")],
+            ['review decisions use protected RPC', ui.includes("rpc('athar_review_item'")],
+            ['new content starts as draft', ui.includes("status:'draft'")],
+            ['owner submission never publishes directly', ui.includes("status:'submitted'")],
+            ['reviewer queue is filtered to submitted', ui.includes(".eq('status', 'submitted')")]
+          ];
+          for (const [label, ok] of checks) {
+            console.log((ok ? 'PASS ' : 'FAIL ') + label);
+            if (!ok) process.exitCode = 1;
+          }
+          NODE
