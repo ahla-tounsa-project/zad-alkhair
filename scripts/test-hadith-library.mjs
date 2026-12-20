@@ -42,4 +42,26 @@ assert.ok(app.includes("item?.editorial?.status==='approved'"));
 assert.ok(app.includes("item.editorial.reviewer_role==='qualified_hadith_reviewer'"));
 assert.ok(app.includes("item.editorial.reviewed_on"));
 assert.ok(app.includes("data?.collection?.publication_state"));
-console.log(`Hadith library regression passed: ${library.items.length} records checked; approved-only display and notification safeguards present.`);
+
+const athar = JSON.parse(readFileSync('data/athar-actions.v1.json', 'utf8'));
+assert.equal(athar.content_type, 'general_practical_guidance');
+assert.ok(Array.isArray(athar.items) && athar.items.length >= 1);
+const atharIds = new Set();
+for (const item of athar.items) {
+  assert.ok(item.id && !atharIds.has(item.id), 'Athar IDs must exist and be unique');
+  atharIds.add(item.id);
+  assert.ok(item.category && item.title && Array.isArray(item.steps) && item.steps.length > 0);
+  assert.equal(item.religious_text, false, 'General action cards must not be represented as religious texts');
+  assert.equal(item.editorial_status, 'general_guidance');
+}
+assert.ok(app.includes('id="athar"'));
+assert.ok(app.includes('id="athar-search"'));
+assert.ok(app.includes('id="athar-category"'));
+assert.ok(app.includes("fetch('./data/athar-actions.v1.json'"));
+assert.ok(app.includes("navigator.share"));
+assert.ok(app.includes("id==='athar')?'tools':id"));
+const serviceWorker = readFileSync('sw.js', 'utf8');
+assert.ok(serviceWorker.includes("'./data/athar-actions.v1.json'"));
+assert.ok(serviceWorker.includes('zad-alkhair-shell-v82'));
+
+console.log(`Hadith safeguards passed; Athar cards checked: ${athar.items.length}; search, categories, sharing and offline precache present.`);
