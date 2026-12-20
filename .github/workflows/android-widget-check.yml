@@ -1,0 +1,46 @@
+name: Zad Android widget build check
+on:
+  pull_request:
+    branches: ["main"]
+    paths:
+      - "index.html"
+      - "extra-features.js"
+      - "scripts/native-notifications.js"
+      - "scripts/install-android-adhan.py"
+      - "package.json"
+      - ".github/workflows/android-widget-check.yml"
+permissions:
+  contents: read
+jobs:
+  android-debug:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Set up Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+      - name: Install dependencies
+        run: npm install --no-audit --no-fund
+      - name: Prepare web app
+        run: npm run build:web
+      - name: Generate Android project
+        run: npx cap add android
+      - name: Sync Capacitor
+        run: npx cap sync android
+      - name: Install audio conversion tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg
+      - name: Generate native prayer and home-widget components
+        run: python3 scripts/install-android-adhan.py
+      - name: Build Android debug APK
+        run: |
+          cd android
+          ./gradlew assembleDebug --no-daemon
