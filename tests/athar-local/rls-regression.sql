@@ -254,9 +254,10 @@ RESET ROLE;
 -- Reviewer can see another author's review queue, never their own material.
 SET LOCAL ROLE authenticated;
 SET LOCAL request.jwt.claims = '{"sub":"20000000-0000-4000-8000-000000000020","role":"authenticated","is_anonymous":false,"app_metadata":{"athar_role":"reviewer"},"user_metadata":{}}';
-DO $$
-DECLARE visible_count integer;
-DECLARE changed integer;
+DO $
+DECLARE
+  visible_count integer;
+  changed integer;
 BEGIN
   SELECT count(*) INTO visible_count FROM public.athar_local_items;
   IF visible_count <> 2 THEN
