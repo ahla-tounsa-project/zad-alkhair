@@ -2052,6 +2052,21 @@ body.zad-dark .zad-personal-photo-change{background:#263640;color:#d7eafa;border
 .zad-khair-item.done{background:#f2f8f2;color:#53715c}.zad-khair-item.done span{text-decoration:line-through}
 @media(max-width:420px){.zad-widget-actions{flex-direction:column}.zad-widget-dhikr{font-size:20px!important}}
 </style>
+<style id="hide-standalone-tasbeeh">
+/* إخفاء المسبحة المستقلة من الواجهة مع إبقاء عدّادات تكرار أذكار الصباح والمساء */
+.nav button[data-page="tasbeeh"],
+.tile[data-go="tasbeeh"],
+#tasbeeh,
+#zad-home-widget .zad-widget-head,
+#zad-widget-dhikr,
+#zad-home-widget .zad-widget-row:has(#zad-widget-count),
+#zad-home-widget .zad-widget-progress,
+#zad-home-widget .zad-widget-actions,
+#zad-home-widget .zad-widget-note,
+.setting-row:has(#zad-vibration) {
+  display: none !important;
+}
+</style>
 </head>
 <body>
 <div class="live-clock-bar" role="timer" aria-label="الساعة والتاريخ بتوقيت تونس"><span class="live-clock-label">الوقت الآن</span><span class="live-clock-time" id="zad-live-clock">--:--:--</span><span class="live-clock-date" id="zad-live-date">جاري تحديث التاريخ</span></div>
