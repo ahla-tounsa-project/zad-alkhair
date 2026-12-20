@@ -7,6 +7,8 @@ on:
       - "index.html"
       - "package.json"
       - "supabase/migrations/**"
+      - "data/riyad-as-salihin-hadiths.json"
+      - "scripts/test-riyad-import.js"
       - "scripts/test-hadith-library.js"
       - ".github/workflows/hadith-library-check.yml"
 permissions:
@@ -29,3 +31,5 @@ jobs:
         run: test -s www/hadith-library.js
       - name: Verify review-only data and public access rules
         run: npm run test:hadith
+      - name: Verify full Riyad as-Salihin import
+        run: npm run test:riyad
