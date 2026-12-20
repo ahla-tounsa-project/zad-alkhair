@@ -268,10 +268,97 @@ if "PrayerAlarmPlugin.class" not in ms:
     public void onCreate(android.os.Bundle savedInstanceState) {
         registerPlugin(PrayerAlarmPlugin.class);
         registerPlugin(WelcomeVoicePlugin.class);\n        registerPlugin(CompassPlugin.class);
+        registerPlugin(HomeWidgetPlugin.class);
         super.onCreate(savedInstanceState);
     }"""
     ms=ms.replace("public class MainActivity extends BridgeActivity {", insertion)
 main.write_text(ms,encoding="utf-8")
+(java/"HomeWidgetPlugin.java").write_text(r'''package org.zadalkhair.app;
+import android.appwidget.AppWidgetManager;
+import android.content.ComponentName;
+import android.content.Context;
+import com.getcapacitor.*;
+import com.getcapacitor.annotation.*;
+@CapacitorPlugin(name="HomeWidget")
+public class HomeWidgetPlugin extends Plugin {
+ @PluginMethod public void update(PluginCall call) {
+  Context c=getContext();
+  c.getSharedPreferences("zad_home_widget",Context.MODE_PRIVATE).edit()
+   .putString("dhikr",call.getString("dhikr","سبحان الله وبحمده"))
+   .putString("count",call.getString("count","0"))
+   .putString("prayer",call.getString("prayer","—"))
+   .putString("countdown",call.getString("countdown","—"))
+   .apply();
+  AppWidgetManager manager=AppWidgetManager.getInstance(c);
+  int[] ids=manager.getAppWidgetIds(new ComponentName(c,ZadHomeWidgetProvider.class));
+  ZadHomeWidgetProvider.updateAll(c,manager,ids);
+  call.resolve();
+ }
+}
+''',encoding="utf-8")
+
+(java/"ZadHomeWidgetProvider.java").write_text(r'''package org.zadalkhair.app;
+import android.app.PendingIntent;
+import android.appwidget.AppWidgetManager;
+import android.appwidget.AppWidgetProvider;
+import android.content.ComponentName;
+import android.content.Context;
+import android.content.Intent;
+import android.widget.RemoteViews;
+public class ZadHomeWidgetProvider extends AppWidgetProvider {
+ @Override public void onUpdate(Context context,AppWidgetManager manager,int[] ids){updateAll(context,manager,ids);}
+ static void updateAll(Context c,AppWidgetManager manager,int[] ids){
+  if(ids==null)return;
+  for(int id:ids){
+   RemoteViews v=new RemoteViews(c.getPackageName(),R.layout.zad_home_widget);
+   android.content.SharedPreferences p=c.getSharedPreferences("zad_home_widget",Context.MODE_PRIVATE);
+   v.setTextViewText(R.id.zad_widget_dhikr,p.getString("dhikr","سبحان الله وبحمده"));
+   v.setTextViewText(R.id.zad_widget_count,p.getString("count","0"));
+   v.setTextViewText(R.id.zad_widget_prayer,p.getString("prayer","—"));
+   v.setTextViewText(R.id.zad_widget_countdown,p.getString("countdown","—"));
+   Intent launch=c.getPackageManager().getLaunchIntentForPackage(c.getPackageName());
+   if(launch!=null){
+    launch.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK|Intent.FLAG_ACTIVITY_CLEAR_TOP);
+    PendingIntent pi=PendingIntent.getActivity(c,0,launch,PendingIntent.FLAG_UPDATE_CURRENT|PendingIntent.FLAG_IMMUTABLE);
+    v.setOnClickPendingIntent(R.id.zad_widget_open,pi);
+   }
+   manager.updateAppWidget(id,v);
+  }
+ }
+}
+''',encoding="utf-8")
+
+res=root/"res"
+layout=res/"layout";layout.mkdir(parents=True,exist_ok=True)
+(layout/"zad_home_widget.xml").write_text(r'''<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+ android:id="@+id/zad_widget_open" android:layout_width="match_parent" android:layout_height="match_parent"
+ android:orientation="vertical" android:padding="14dp" android:background="#F4FAF5">
+ <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="🌿 زاد الخير" android:textColor="#236747" android:textStyle="bold" android:textSize="15sp"/>
+ <TextView android:id="@+id/zad_widget_dhikr" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="7dp" android:gravity="center" android:text="سبحان الله وبحمده" android:textColor="#235C42" android:textStyle="bold" android:textSize="19sp"/>
+ <TextView android:id="@+id/zad_widget_count" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="5dp" android:text="تسبيحات اليوم: 0" android:textColor="#1E6242" android:textSize="13sp"/>
+ <TextView android:id="@+id/zad_widget_prayer" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="4dp" android:text="الصلاة القادمة: —" android:textColor="#294B37" android:textSize="13sp"/>
+ <TextView android:id="@+id/zad_widget_countdown" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="المتبقي: —" android:textColor="#294B37" android:textSize="13sp"/>
+ <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="5dp" android:gravity="center" android:text="اضغط لفتح زاد الخير" android:textColor="#6B7E70" android:textSize="10sp"/>
+</LinearLayout>
+''',encoding="utf-8")
+xml=res/"xml";xml.mkdir(parents=True,exist_ok=True)
+(xml/"zad_home_widget_info.xml").write_text(r'''<?xml version="1.0" encoding="utf-8"?>
+<appwidget-provider xmlns:android="http://schemas.android.com/apk/res/android"
+ android:minWidth="220dp" android:minHeight="150dp" android:updatePeriodMillis="0"
+ android:initialLayout="@layout/zad_home_widget" android:resizeMode="horizontal|vertical"
+ android:widgetCategory="home_screen" android:description="@string/app_name"/>
+''',encoding="utf-8")
+manifest=root/"AndroidManifest.xml"
+s=manifest.read_text(encoding="utf-8")
+if "ZadHomeWidgetProvider" not in s:
+ s=s.replace("</application>",'''        <receiver android:name=".ZadHomeWidgetProvider" android:exported="true">
+            <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/zad_home_widget_info" />
+        </receiver>
+    </application>''')
+manifest.write_text(s,encoding="utf-8")
+
 raw=Path("android/app/src/main/res/raw");raw.mkdir(parents=True,exist_ok=True)
 sources={
  "adhan_default.ogg":"https://commons.wikimedia.org/wiki/Special:Redirect/file/Beautiful_adhan.ogg",
