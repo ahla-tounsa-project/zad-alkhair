@@ -64,6 +64,20 @@ assert.ok(app.includes("navigator.share"));
 assert.ok(app.includes("id==='athar')?'tools':id"));
 const serviceWorker = readFileSync('sw.js', 'utf8');
 assert.ok(serviceWorker.includes("'./data/athar-actions.v1.json'"));
-assert.ok(serviceWorker.includes('zad-alkhair-shell-v82'));
+assert.ok(serviceWorker.includes('zad-alkhair-shell-v83'));
 
 console.log(`Hadith safeguards passed; Athar cards checked: ${athar.items.length}; search, categories, sharing and offline precache present.`);
+
+
+// Owner authentication must be isolated from the anonymous khatma session.
+const ownerAuth = readFileSync('athar-owner-auth.js', 'utf8');
+assert.ok(ownerAuth.includes("storageKey: 'zad-athar-owner-auth-v1'"));
+assert.ok(ownerAuth.includes("signInWithPassword"));
+assert.ok(ownerAuth.includes("user.app_metadata"));
+assert.ok(!ownerAuth.includes("user.user_metadata"));
+assert.ok(!ownerAuth.includes("signUp("), 'Owner console must not expose public sign-up');
+assert.ok(!ownerAuth.includes("service_role") && !ownerAuth.includes("sb_secret"), 'No privileged key may ship to the browser');
+assert.ok(ownerAuth.includes("signOut"));
+assert.ok(app.includes("id==='athar-owner'"), 'Owner console must remain under Tools navigation');
+assert.ok(readFileSync('sw.js', 'utf8').includes("'./athar-owner-auth.js'"));
+console.log('Owner authentication isolation safeguards checked.');
