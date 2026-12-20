@@ -97,7 +97,7 @@ INSERT INTO public.athar_local_items (id,title,status,author_id,source_name,refe
 
 -- Database-level publication constraints must reject incomplete references
 -- and self-approval even if a privileged server path bypasses RLS.
-DO $
+DO $$
 BEGIN
   BEGIN
     INSERT INTO public.athar_local_items
@@ -121,7 +121,7 @@ BEGIN
   EXCEPTION WHEN check_violation THEN
     NULL;
   END;
-END $;
+END $$;
 
 INSERT INTO public.athar_local_reviews(id,item_id,reviewer_id,decision)
 VALUES ('30000000-0000-4000-8000-000000000099','10000000-0000-4000-8000-000000000003','20000000-0000-4000-8000-000000000099','request_changes');
@@ -173,7 +173,7 @@ RESET ROLE;
 -- Anonymous visitor cannot mutate any item, including a known published ID.
 SET LOCAL ROLE anon;
 SET LOCAL request.jwt.claims = '{"role":"anon","is_anonymous":false}';
-DO $
+DO $$
 BEGIN
   BEGIN
     UPDATE public.athar_local_items SET title='tampered' WHERE id='10000000-0000-4000-8000-000000000001';
@@ -186,20 +186,20 @@ BEGIN
   EXCEPTION WHEN insufficient_privilege THEN
     NULL;
   END;
-END $;
+END $$;
 RESET ROLE;
 
 -- A permanent ordinary account cannot update or delete even a known published row.
 SET LOCAL ROLE authenticated;
 SET LOCAL request.jwt.claims = '{"sub":"20000000-0000-4000-8000-000000000010","role":"authenticated","is_anonymous":false,"app_metadata":{},"user_metadata":{}}';
-DO $
+DO $$
 BEGIN
   UPDATE public.athar_local_items SET title='ordinary tamper'
   WHERE id='10000000-0000-4000-8000-000000000001';
   IF FOUND THEN RAISE EXCEPTION 'FAIL: ordinary account updated a published row'; END IF;
   DELETE FROM public.athar_local_items WHERE id='10000000-0000-4000-8000-000000000001';
   IF FOUND THEN RAISE EXCEPTION 'FAIL: ordinary account deleted a published row'; END IF;
-END $;
+END $$;
 RESET ROLE;
 
 -- A trusted owner can create and edit own drafts, but cannot publish directly.
@@ -254,7 +254,7 @@ RESET ROLE;
 -- Reviewer can see another author's review queue, never their own material.
 SET LOCAL ROLE authenticated;
 SET LOCAL request.jwt.claims = '{"sub":"20000000-0000-4000-8000-000000000020","role":"authenticated","is_anonymous":false,"app_metadata":{"athar_role":"reviewer"},"user_metadata":{}}';
-DO $
+DO $$
 DECLARE
   visible_count integer;
   changed integer;
