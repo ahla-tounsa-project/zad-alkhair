@@ -85,7 +85,11 @@ INSERT INTO public.athar_local_items (id,title,status,author_id,approved_by,appr
 ('10000000-0000-4000-8000-000000000001','Published fixture','published','20000000-0000-4000-8000-000000000001','20000000-0000-4000-8000-000000000099',now()),
 ('10000000-0000-4000-8000-000000000002','Owner draft fixture','draft','20000000-0000-4000-8000-000000000002',NULL,NULL),
 ('10000000-0000-4000-8000-000000000003','Review queue fixture','submitted','20000000-0000-4000-8000-000000000003',NULL,NULL),
-('10000000-0000-4000-8000-000000000004','Rejected fixture','rejected','20000000-0000-4000-8000-000000000004',NULL,NULL);
+('10000000-0000-4000-8000-000000000004','Rejected fixture','rejected','20000000-0000-4000-8000-000000000004',NULL,NULL),
+('10000000-0000-4000-8000-000000000005','Reviewers own submission','submitted','20000000-0000-4000-8000-000000000020',NULL,NULL);
+
+INSERT INTO public.athar_local_reviews(id,item_id,reviewer_id,decision)
+VALUES ('30000000-0000-4000-8000-000000000099','10000000-0000-4000-8000-000000000003','20000000-0000-4000-8000-000000000099','request_changes');
 
 -- Anonymous visitor: exactly published material is visible.
 SET LOCAL ROLE anon;
@@ -141,13 +145,14 @@ BEGIN
   VALUES ('10000000-0000-4000-8000-000000000020','owner-created draft','draft','20000000-0000-4000-8000-000000000002');
   UPDATE public.athar_local_items SET title='owner edited draft'
   WHERE id='10000000-0000-4000-8000-000000000002';
-  UPDATE public.athar_local_items
-  SET status='published', approved_by=auth.uid(), approved_at=now()
-  WHERE id='10000000-0000-4000-8000-000000000002';
-  GET DIAGNOSTICS changed = ROW_COUNT;
-  IF changed <> 0 THEN
+  BEGIN
+    UPDATE public.athar_local_items
+    SET status='published', approved_by=auth.uid(), approved_at=now()
+    WHERE id='10000000-0000-4000-8000-000000000002';
     RAISE EXCEPTION 'FAIL: owner directly published a draft';
-  END IF;
+  EXCEPTION WHEN insufficient_privilege THEN
+    NULL;
+  END;
 END $$;
 RESET ROLE;
 
@@ -176,7 +181,7 @@ DECLARE changed integer;
 BEGIN
   SELECT count(*) INTO visible_count FROM public.athar_local_items;
   IF visible_count <> 2 THEN
-    RAISE EXCEPTION 'FAIL: reviewer should see published plus one other-author submitted item; saw %', visible_count;
+    RAISE EXCEPTION 'FAIL: reviewer should see published plus one other-author submitted item, not own submission; saw %', visible_count;
   END IF;
   UPDATE public.athar_local_items
   SET status='published', approved_by=auth.uid(), approved_at=now()
@@ -201,7 +206,17 @@ BEGIN
   EXCEPTION WHEN insufficient_privilege THEN
     NULL;
   END;
-END $$;
+  UPDATE public.athar_local_reviews SET decision='approve'
+  WHERE id='30000000-0000-4000-8000-000000000099';
+  IF FOUND THEN
+    RAISE EXCEPTION 'FAIL: audit record was updated directly';
+  END IF;
+  DELETE FROM public.athar_local_reviews
+  WHERE id='30000000-0000-4000-8000-000000000099';
+  IF FOUND THEN
+    RAISE EXCEPTION 'FAIL: audit record was deleted directly';
+  END IF;
+END $;
 RESET ROLE;
 
 ROLLBACK;
