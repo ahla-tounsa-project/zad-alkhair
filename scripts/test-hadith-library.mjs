@@ -74,6 +74,8 @@ const ownerAuth = readFileSync('athar-owner-auth.js', 'utf8');
 assert.ok(ownerAuth.includes("storageKey: 'zad-athar-owner-auth-v1'"));
 assert.ok(ownerAuth.includes("signInWithPassword"));
 assert.ok(ownerAuth.includes("user.app_metadata"));
+assert.ok(ownerAuth.includes("auth.auth.getUser()"), 'Persisted sessions must be revalidated with Auth');
+assert.ok(!ownerAuth.includes("auth.auth.getSession()"), 'Do not authorize from locally cached session data alone');
 assert.ok(!ownerAuth.includes("user.user_metadata"));
 assert.ok(!ownerAuth.includes("signUp("), 'Owner console must not expose public sign-up');
 assert.ok(!ownerAuth.includes("service_role") && !ownerAuth.includes("sb_secret"), 'No privileged key may ship to the browser');
