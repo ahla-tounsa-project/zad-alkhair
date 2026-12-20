@@ -259,13 +259,13 @@ public class AdhanPlaybackService extends Service {
    player=MediaPlayer.create(this,audio);
    if(player==null){stopSelf(startId);return START_NOT_STICKY;}
    player.setWakeMode(this,PowerManager.PARTIAL_WAKE_LOCK);
-   player.setOnCompletionListener(mp->{mp.release();player=null;stopForeground(true);stopSelf();});
-   player.setOnErrorListener((mp,what,extra)->{stopForeground(true);stopSelf();return true;});
+   player.setOnCompletionListener(mp->{mp.release();player=null;stopForegroundCompat();stopSelf();});
+   player.setOnErrorListener((mp,what,extra)->{stopForegroundCompat();stopSelf();return true;});
    player.start();
-  } catch(Exception e){stopForeground(true);stopSelf(startId);}
+  } catch(Exception e){stopForegroundCompat();stopSelf(startId);}
   return START_NOT_STICKY;
  }
- @Override public void onDestroy(){if(player!=null){if(player.isPlaying())player.stop();player.release();player=null;}stopForeground(true);super.onDestroy();}
+ @Override public void onDestroy(){if(player!=null){if(player.isPlaying())player.stop();player.release();player=null;}stopForegroundCompat();super.onDestroy();}
  @Override public android.os.IBinder onBind(Intent i){return null;}
 }
 ''',encoding="utf-8")
