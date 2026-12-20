@@ -2238,6 +2238,7 @@ body.zad-dark .zad-personal-photo-change{background:#263640;color:#d7eafa;border
    </select>
   </div>
   <p id="athar-status" class="athar-status" role="status" aria-live="polite">جاري تحميل بطاقات الخير...</p>
+  <button id="athar-retry" class="athar-retry" type="button" hidden>إعادة تحميل البطاقات</button>
   <div id="athar-list" class="athar-list"></div>
  </div>
 </section>
@@ -5111,14 +5112,24 @@ html[data-theme="dark"] .dhikr-focus-card .arabic{color:#f0e7d5!important}
  }
  search.addEventListener('input',render);
  category.addEventListener('change',render);
- fetch('./data/athar-actions.v1.json',{cache:'no-store'})
-  .then(response=>{if(!response.ok)throw new Error('data_unavailable');return response.json();})
-  .then(data=>{
+ const retry=document.getElementById('athar-retry');
+ async function loadCards(){
+  retry.hidden=true;
+  setStatus('جاري تحميل بطاقات الخير...');
+  try{
+   const response=await fetch('./data/athar-actions.v1.json',{cache:'no-store'});
+   if(!response.ok)throw new Error('data_unavailable');
+   const data=await response.json();
    if(data?.content_type!=='general_practical_guidance'||!Array.isArray(data.items))throw new Error('invalid_data');
    items=data.items.filter(item=>item&&item.id&&item.title&&Array.isArray(item.steps)&&item.steps.length&&item.religious_text===false&&item.editorial_status==='general_guidance');
    render();
-  })
-  .catch(()=>setStatus('تعذّر تحميل بطاقات أثر الخير. تحقق من الاتصال وحاول مرة أخرى.'));
+  }catch(error){
+   setStatus('تعذّر تحميل بطاقات أثر الخير. تحقق من الاتصال ثم اضغط إعادة المحاولة.');
+   retry.hidden=false;
+  }
+ }
+ retry.addEventListener('click',loadCards);
+ loadCards();
 })();
 </script>
 <style id="zad-hadith-library-v1">
