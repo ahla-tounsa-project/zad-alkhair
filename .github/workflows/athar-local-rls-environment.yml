@@ -24,7 +24,7 @@ permissions:
 
 concurrency:
   group: athar-local-rls-${{ github.repository }}
-  cancel-in-progress: true
+  cancel-in-progress: false
 
 jobs:
   local-supabase:
