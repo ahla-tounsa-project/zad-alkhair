@@ -1,0 +1,96 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Zad Al-Khair Hadith Library v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "collection", "items"],
+  "properties": {
+    "schema_version": { "const": "1.0.0" },
+    "collection": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "title_ar", "edition", "language", "publication_state"],
+      "properties": {
+        "id": { "const": "riyad-as-salihin-initial" },
+        "title_ar": { "const": "رياض الصالحين" },
+        "edition": { "type": "string", "minLength": 1 },
+        "language": { "const": "ar" },
+        "publication_state": { "enum": ["draft", "reviewed", "ready_for_app"] },
+        "last_reviewed": { "type": ["string", "null"], "format": "date" }
+      }
+    },
+    "items": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "arabic_text", "narrator", "riyad_reference", "source_references", "editorial"],
+        "properties": {
+          "id": { "type": "string", "pattern": "^RYS-[0-9]{4}(-[A-Z0-9]+)?$" },
+          "arabic_text": { "type": "string", "minLength": 1 },
+          "narrator": { "type": "string", "minLength": 1 },
+          "riyad_reference": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["number", "chapter"],
+            "properties": {
+              "number": { "type": "integer", "minimum": 1 },
+              "chapter": { "type": "string", "minLength": 1 }
+            }
+          },
+          "source_references": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["collection", "reference"],
+              "properties": {
+                "collection": { "enum": ["bukhari", "muslim", "tirmidhi", "abu-dawud", "nasai", "ibn-majah", "ahmad", "other"] },
+                "reference": { "type": "string", "minLength": 1 },
+                "book": { "type": ["string", "null"] },
+                "chapter": { "type": ["string", "null"] },
+                "url": { "type": ["string", "null"], "format": "uri" },
+                "wording_note": { "type": ["string", "null"] }
+              }
+            }
+          },
+          "grading": {
+            "type": ["object", "null"],
+            "additionalProperties": false,
+            "required": ["grade", "attribution"],
+            "properties": {
+              "grade": { "enum": ["sahih", "hasan", "daif", "disputed", "not_established"] },
+              "attribution": { "type": "string", "minLength": 1 },
+              "note": { "type": ["string", "null"] }
+            }
+          },
+          "variants": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["variant_id", "arabic_text", "note"],
+              "properties": {
+                "variant_id": { "type": "string", "minLength": 1 },
+                "arabic_text": { "type": "string", "minLength": 1 },
+                "note": { "type": "string", "minLength": 1 }
+              }
+            }
+          },
+          "editorial": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["status", "reviewed_on", "reviewer_role", "notification_eligible"],
+            "properties": {
+              "status": { "enum": ["research", "initial_check", "needs_specialist", "approved", "excluded"] },
+              "reviewed_on": { "type": ["string", "null"], "format": "date" },
+              "reviewer_role": { "enum": ["research_assistant", "qualified_hadith_reviewer", "editorial_team", "none"] },
+              "notification_eligible": { "type": "boolean" },
+              "notes": { "type": "array", "items": { "type": "string" } }
+            }
+          }
+        }
+      }
+    }
+  }
+}
