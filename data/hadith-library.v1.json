@@ -8,5 +8,129 @@
     "publication_state": "draft",
     "last_reviewed": null
   },
-  "items": []
+  "items": [
+    {
+      "id": "RYS-0002",
+      "arabic_text": "يغزو جيش الكعبة فإذا كانوا ببيداء من الأرض يخسف بأولهم وآخرهم. قالت: قلت: يا رسول الله، كيف يخسف بأولهم وآخرهم وفيهم أسواقهم ومن ليس منهم؟ قال: يخسف بأولهم وآخرهم، ثم يبعثون على نياتهم.",
+      "narrator": "عائشة أم المؤمنين رضي الله عنها",
+      "riyad_reference": {
+        "number": 2,
+        "chapter": "كتاب المقدمات — باب الإخلاص وإحضار النية"
+      },
+      "source_references": [],
+      "grading": null,
+      "editorial": {
+        "status": "needs_specialist",
+        "reviewed_on": null,
+        "reviewer_role": "research_assistant",
+        "notification_eligible": false,
+        "notes": [
+          "النص وارد في فهرسة الدفعة الأولى؛ يلزم مقابلة اللفظ والطريق مع الطبعة المحققة والصحيحين قبل الاعتماد.",
+          "رواية طويلة ذات سياق؛ غير مناسبة للاقتطاع في إشعار."
+        ]
+      }
+    },
+    {
+      "id": "RYS-1376",
+      "arabic_text": "من يرد الله به خيرًا يفقهه في الدين.",
+      "narrator": "معاوية رضي الله عنه",
+      "riyad_reference": {
+        "number": 1376,
+        "chapter": "كتاب العلم — باب فضل العلم تعلماً وتعليماً لله"
+      },
+      "source_references": [
+        {
+          "collection": "bukhari",
+          "reference": "71",
+          "book": "كتاب العلم",
+          "chapter": "باب من يرد الله به خيراً يفقهه في الدين",
+          "url": "https://sunnah.com/bukhari:71",
+          "wording_note": "مطابقة مرجعية أولية؛ يلزم اعتماد اللفظ على الطبعة المحققة."
+        }
+      ],
+      "grading": null,
+      "editorial": {
+        "status": "needs_specialist",
+        "reviewed_on": null,
+        "reviewer_role": "research_assistant",
+        "notification_eligible": false,
+        "notes": [
+          "أوردت فهرسة الدفعة الأولى إحالة البخاري 71؛ يلزم اعتماد المقابلة التحريرية النهائية.",
+          "متن رياض مختصر؛ لا يُدمج مع الرواية الأطول."
+        ]
+      }
+    },
+    {
+      "id": "RYS-1377",
+      "arabic_text": "لا حسد إلا في اثنتين: رجل آتاه الله مالًا فسلطه على هلكته في الحق، ورجل آتاه الله الحكمة فهو يقضي بها ويعلمها.",
+      "narrator": "عبد الله بن مسعود رضي الله عنه",
+      "riyad_reference": {
+        "number": 1377,
+        "chapter": "كتاب العلم — باب فضل العلم تعلماً وتعليماً لله"
+      },
+      "source_references": [],
+      "grading": null,
+      "editorial": {
+        "status": "needs_specialist",
+        "reviewed_on": null,
+        "reviewer_role": "research_assistant",
+        "notification_eligible": false,
+        "notes": [
+          "رياض الصالحين ينسبه إلى الصحيحين؛ أرقام الروايتين الفردية غير مثبتة في الفهرسة الحالية.",
+          "يلزم شرح معنى الحسد الوارد في الحديث منعاً لسوء الفهم."
+        ]
+      }
+    },
+    {
+      "id": "RYS-1378",
+      "arabic_text": "مثل ما بعثني الله به من الهدى والعلم كمثل غيث أصاب أرضًا، فكانت منها طائفة طيبة قبلت الماء فأنبتت الكلأ والعشب الكثير، وكان منها أجادب أمسكت الماء، فنفع الله بها الناس، فشربوا وسقوا وزرعوا، وأصاب طائفة منها أخرى إنما هي قيعان لا تمسك ماء ولا تنبت كلأ؛ فذلك مثل من فقه في دين الله ونفعه ما بعثني الله به فعلم وعلّم، ومثل من لم يرفع بذلك رأسًا ولم يقبل هدى الله الذي أرسلت به.",
+      "narrator": "أبو موسى رضي الله عنه",
+      "riyad_reference": {
+        "number": 1378,
+        "chapter": "كتاب العلم — باب فضل العلم تعلماً وتعليماً لله"
+      },
+      "source_references": [
+        {
+          "collection": "bukhari",
+          "reference": "79",
+          "book": "كتاب العلم",
+          "chapter": "باب فضل من علم وعلّم",
+          "url": "https://sunnah.com/bukhari:79",
+          "wording_note": "مطابقة مرجعية أولية؛ يلزم اعتماد اللفظ على الطبعة المحققة."
+        }
+      ],
+      "grading": null,
+      "editorial": {
+        "status": "needs_specialist",
+        "reviewed_on": null,
+        "reviewer_role": "research_assistant",
+        "notification_eligible": false,
+        "notes": [
+          "أوردت الفهرسة إحالة البخاري 79؛ يلزم مقابلة النص كاملاً مع الطبعة المحققة.",
+          "حديث طويل؛ يعرض للقراءة ولا يقتطع إلى إشعار مبتور."
+        ]
+      }
+    },
+    {
+      "id": "RYS-1379",
+      "arabic_text": "فوالله لأن يهدي الله بك رجلًا واحدًا خير لك من حمر النعم.",
+      "narrator": "سهل بن سعد رضي الله عنه",
+      "riyad_reference": {
+        "number": 1379,
+        "chapter": "كتاب العلم — باب فضل العلم تعلماً وتعليماً لله"
+      },
+      "source_references": [],
+      "grading": null,
+      "editorial": {
+        "status": "needs_specialist",
+        "reviewed_on": null,
+        "reviewer_role": "research_assistant",
+        "notification_eligible": false,
+        "notes": [
+          "رياض الصالحين ينسبه إلى الصحيحين؛ أرقام الروايتين الفردية غير مثبتة في الفهرسة الحالية.",
+          "يحفظ سياق توجيه النبي ﷺ لعلي رضي الله عنه؛ لا يحول إلى وعد آلي بنتيجة."
+        ]
+      }
+    }
+  ]
 }
