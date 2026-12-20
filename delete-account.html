@@ -25,7 +25,7 @@ button,.button{display:inline-block;margin-top:18px;padding:11px 18px;border:0;b
 <div class="notice"><strong>شنوّة يصير بعد الطلب؟</strong><br>نراجع الطلب للتأكد من الحساب المقصود، ثم نحذف معرّف الحساب وعضوياته والبيانات الشخصية المرتبطة به. إذا كان حذف عضويتك سيؤثر على ختمة فيها مشاركون آخرون، نحافظ على بيانات المجموعة اللازمة لبقية المشاركين ونحذف بياناتك الشخصية منها. حذف التطبيق أو مسح بيانات الهاتف وحده لا يحذف بيانات الختمة من الخادم.</div>
 <h2>إرسال طلب الحذف</h2>
 <p>عمّر المعلومات اللي تعرفها. معرّف الحساب اختياري، لكنه يساعدنا على تحديد الحساب بدقة. إذا ما تعرفوش، اكتب اسم العرض واسم الختمة أو أي تفاصيل تساعد على التعرّف على مشاركتك.</p>
-<form id="request-form">
+<form id="request-form" novalidate>
 <label for="account-id">معرّف حساب الختمة (اختياري)</label>
 <input id="account-id" name="account-id" autocomplete="off" placeholder="UUID إذا كان متوفراً">
 <label for="display-name">اسم العرض داخل الختمة</label>
@@ -38,7 +38,8 @@ button,.button{display:inline-block;margin-top:18px;padding:11px 18px;border:0;b
 <textarea id="details" name="details" rows="4" maxlength="1000" placeholder="أي معلومة تساعد على تحديد المشاركة"></textarea>
 <button type="submit">إرسال طلب الحذف بالبريد</button>
 </form>
-<p class="meta">سيفتح تطبيق البريد الإلكتروني عندك برسالة جاهزة إلى فريق زاد الخير. راجعها واضغط «إرسال». إذا لم يفتح البريد، راسلنا مباشرة على <a href="mailto:97976262sa@gmail.com">97976262sa@gmail.com</a> واكتب «طلب حذف حساب زاد الخير» في عنوان الرسالة.</p>
+<p id="form-status" class="notice" role="status" aria-live="polite" hidden></p>
+<p class="meta">يلزمنا معرّف الحساب أو معلومة تساعد على تحديد مشاركتك قبل تجهيز الطلب. عند الضغط على الزر سيفتح تطبيق البريد الإلكتروني برسالة جاهزة؛ الطلب لا يُرسل تلقائياً. راجع الرسالة واضغط «إرسال». إذا لم يفتح البريد، راسلنا مباشرة على <a href="mailto:97976262sa@gmail.com">97976262sa@gmail.com</a> واكتب «طلب حذف حساب زاد الخير» في عنوان الرسالة.</p>
 <h2>ماذا نحذف؟</h2>
 <ul>
 <li>معرّف حساب الختمة المجهول وعضوياتك المرتبطة به.</li>
@@ -64,7 +65,17 @@ button,.button{display:inline-block;margin-top:18px;padding:11px 18px;border:0;b
    ['بريد الرد',document.getElementById('contact').value.trim()],
    ['تفاصيل إضافية',document.getElementById('details').value.trim()]
   ];
-  const body='السلام عليكم،\nأطلب حذف حسابي وبياناتي المرتبطة بميزة الختمة الجماعية في تطبيق زاد الخير.\n\n'+fields.map(([k,v])=>k+': '+(v||'غير متوفر')).join('\n')+'\n\nأؤكد أن هذا طلب حذف بياناتي.';
+  const identifier=fields.slice(0,3).some(([,value])=>value.length>0)||fields[4][1].length>0;
+  const status=document.getElementById('form-status');
+  if(!identifier){
+   status.hidden=false;
+   status.textContent='اكتب معرّف الحساب، أو اسم العرض/المجموعة، أو تفاصيل تساعدنا على تحديد مشاركتك. لا يكفي بريد الرد وحده.';
+   document.getElementById('account-id').focus();
+   return;
+  }
+  const body='السلام عليكم،\\nأطلب حذف حسابي وبياناتي المرتبطة بميزة الختمة الجماعية في تطبيق زاد الخير.\\n\\n'+fields.map(([k,v])=>k+': '+(v||'غير متوفر')).join('\\n')+'\\n\\nأؤكد أن هذا طلب حذف بياناتي.';
+  status.hidden=false;
+  status.textContent='تم تجهيز الرسالة. لم يُرسل الطلب بعد؛ أرسله من تطبيق البريد الإلكتروني بعد مراجعة محتواه.';
   location.href='mailto:97976262sa@gmail.com?subject='+encodeURIComponent('طلب حذف حساب وبيانات زاد الخير')+'&body='+encodeURIComponent(body);
  });
 })();
