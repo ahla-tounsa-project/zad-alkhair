@@ -8,5 +8,6 @@ if (window.Capacitor?.isNativePlatform?.()) {
   window.ZadLocalNotifications = LocalNotifications;
   window.ZadPrayerAlarm = registerPlugin('PrayerAlarm');
   window.ZadCompass = registerPlugin('Compass');
+  window.ZadHomeWidget = registerPlugin('HomeWidget');
   window.ZadNativeShare = Share;
 }
