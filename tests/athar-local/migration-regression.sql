@@ -130,9 +130,11 @@ begin
   if (select count(*) from public.athar_items) <> 2 then
     raise exception 'FAIL: approved item is not publicly visible';
   end if;
-  if (select count(*) from public.athar_reviews) <> 0 then
+  begin
+    perform count(*) from public.athar_reviews;
     raise exception 'FAIL: anon can read review audit records';
-  end if;
+  exception when insufficient_privilege then null;
+  end;
 end $$;
 reset role;
 
