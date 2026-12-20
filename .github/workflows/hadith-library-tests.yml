@@ -1,0 +1,32 @@
+name: Hadith library safety regression
+on:
+  push:
+    branches: ["security-review-free-2026-12-20"]
+    paths:
+      - "data/hadith-library.v1.json"
+      - "data/hadith-library.schema.json"
+      - "index.html"
+      - "scripts/test-hadith-library.mjs"
+      - ".github/workflows/hadith-library-tests.yml"
+  pull_request:
+    branches: ["main"]
+    paths:
+      - "data/hadith-library.v1.json"
+      - "data/hadith-library.schema.json"
+      - "index.html"
+      - "scripts/test-hadith-library.mjs"
+      - ".github/workflows/hadith-library-tests.yml"
+permissions:
+  contents: read
+jobs:
+  hadith-library-regression:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Check hadith library publication and notification safeguards
+        run: node scripts/test-hadith-library.mjs
