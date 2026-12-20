@@ -43,7 +43,7 @@ jobs:
       - name: Build Android debug APK
         run: |
           cd android
-          ./gradlew assembleDebug --no-daemon
+          ./gradlew assembleDebug --no-daemon --init-script ../scripts/gradle-deprecation.init.gradle
 
       - name: Upload installable debug APK
         uses: actions/upload-artifact@v6
