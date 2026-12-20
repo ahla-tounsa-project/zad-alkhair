@@ -50,6 +50,8 @@
     return client;
   }
 
+  window.ZadAtharOwnerApi = { getClient };
+
   function renderSignedIn(role) {
     const form = $('#athar-owner-login');
     const panel = $('#athar-owner-session');
@@ -57,7 +59,8 @@
     if (panel) panel.hidden = false;
     const roleLabel = $('#athar-owner-role');
     if (roleLabel) roleLabel.textContent = role === 'owner' ? 'مالك المحتوى' : 'مراجع محتوى';
-    status('تم التحقق من الهوية. إدارة المحتوى تبقى معطّلة إلى حين تجهيز جداول أثر الخير وسياسات RLS وواجهة المراجعة الآمنة.');
+    status('تم التحقق من الهوية. يمكنك الآن استخدام أدوات إدارة المحتوى وفق صلاحيتك.');
+    window.dispatchEvent(new CustomEvent('zad:athar-owner-ready', { detail: { role } }));
   }
 
   async function acceptUser(user) {
