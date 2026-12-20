@@ -147,11 +147,11 @@ declare
   v_is_anonymous boolean := coalesce((auth.jwt() ->> 'is_anonymous')::boolean, false);
   v_next_status text;
 begin
-  if v_reviewer is null or v_is_anonymous or v_role <> 'reviewer' then
+  if v_reviewer is null or v_is_anonymous or v_role is distinct from 'reviewer' then
     raise exception 'not authorized to review Athar content' using errcode = '42501';
   end if;
 
-  if p_decision not in ('approve','reject','request_changes') then
+  if p_decision is null or p_decision not in ('approve','reject','request_changes') then
     raise exception 'invalid review decision' using errcode = '22023';
   end if;
 
