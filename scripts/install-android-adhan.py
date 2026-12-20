@@ -23,9 +23,8 @@ public class PrayerAlarmPlugin extends Plugin {
    getContext().getSharedPreferences("zad_prayer_alarms",Context.MODE_PRIVATE).edit().putString("times",arr.toString()).apply();
    String sound=call.getString("sound","syria");
    if(!"default".equals(sound)&&!"mecca".equals(sound)&&!"madinah".equals(sound)&&!"general2".equals(sound)&&!"tunisia".equals(sound)&&!"morocco".equals(sound)&&!"syria".equals(sound)&&!"doha".equals(sound))sound="syria";
-   String timezone=call.getString("timezone","Africa/Tunis");
-   getContext().getSharedPreferences("zad_prayer_alarms",Context.MODE_PRIVATE).edit().putString("sound",sound).putString("timezone",timezone).apply();
-   PrayerAlarmReceiver.scheduleAll(getContext(),arr,timezone);
+   getContext().getSharedPreferences("zad_prayer_alarms",Context.MODE_PRIVATE).edit().putString("sound",sound).apply();
+   PrayerAlarmReceiver.scheduleAll(getContext(),arr);
    call.resolve();
   } catch(Exception e) { call.reject("تعذّر ضبط أوقات الأذان: "+e.getMessage()); }
  }
@@ -151,52 +150,50 @@ import android.app.*;
 import android.content.*;
 import android.os.Build;
 import org.json.*;
-import java.util.Calendar;
-import java.util.TimeZone;
 public class PrayerAlarmReceiver extends BroadcastReceiver {
  static final int BASE=82000;
- static PendingIntent pending(Context c,int id,int h,int m,String timezone) {
-  Intent i=new Intent(c,PrayerAlarmReceiver.class).putExtra("hour",h).putExtra("minute",m).putExtra("alarmId",id).putExtra("timezone",timezone);
+ static PendingIntent pending(Context c,int id,int prayerId) {
+  Intent i=new Intent(c,PrayerAlarmReceiver.class).putExtra("prayerId",prayerId).putExtra("alarmId",id);
   return PendingIntent.getBroadcast(c,BASE+id,i,PendingIntent.FLAG_UPDATE_CURRENT|PendingIntent.FLAG_IMMUTABLE);
  }
- static void set(Context c,int id,int h,int m,String timezone) {
+ static void set(Context c,int id,int prayerId,long atMillis) {
   AlarmManager am=(AlarmManager)c.getSystemService(Context.ALARM_SERVICE);
-  if(am==null)return;
-  Calendar at=Calendar.getInstance(TimeZone.getTimeZone(timezone)); at.set(Calendar.HOUR_OF_DAY,h); at.set(Calendar.MINUTE,m); at.set(Calendar.SECOND,0); at.set(Calendar.MILLISECOND,0);
-  if(at.getTimeInMillis()<=System.currentTimeMillis())at.add(Calendar.DAY_OF_YEAR,1);
-  long when=at.getTimeInMillis();
-  PendingIntent pi=pending(c,id,h,m,timezone);
-  if(Build.VERSION.SDK_INT>=23)am.setExactAndAllowWhileIdle(AlarmManager.RTC_WAKEUP,when,pi);
-  else am.setExact(AlarmManager.RTC_WAKEUP,when,pi);
+  if(am==null||atMillis<=System.currentTimeMillis())return;
+  PendingIntent pi=pending(c,id,prayerId);
+  if(Build.VERSION.SDK_INT>=23)am.setExactAndAllowWhileIdle(AlarmManager.RTC_WAKEUP,atMillis,pi);
+  else am.setExact(AlarmManager.RTC_WAKEUP,atMillis,pi);
  }
- static void scheduleAll(Context c,JSONArray a,String timezone) throws Exception {
+ static void scheduleAll(Context c,JSONArray a) throws Exception {
   AlarmManager am=(AlarmManager)c.getSystemService(Context.ALARM_SERVICE);
   if(Build.VERSION.SDK_INT>=31 && am!=null && !am.canScheduleExactAlarms())throw new IllegalStateException("فعّل إذن المنبّهات الدقيقة من إعدادات الهاتف");
+  java.util.HashSet<Integer> ids=new java.util.HashSet<>();
   for(int i=0;i<a.length();i++){
    JSONObject o=a.getJSONObject(i);
-   int hour=o.getInt("hour"),minute=o.getInt("minute");
-   if(hour<0||hour>23||minute<0||minute>59)throw new IllegalArgumentException("وقت صلاة غير صالح");
+   int id=o.getInt("id"),prayerId=o.getInt("prayerId");
+   long at=o.getLong("at");
+   if(id<0||id>=10||prayerId<0||prayerId>4||!ids.add(id))throw new IllegalArgumentException("منبّه صلاة غير صالح");
+   if(at<=0)throw new IllegalArgumentException("توقيت صلاة غير صالح");
   }
   cancelAll(c);
-  for(int i=0;i<a.length();i++){JSONObject o=a.getJSONObject(i);set(c,o.optInt("prayerId",i),o.getInt("hour"),o.getInt("minute"),timezone);}
+  for(int i=0;i<a.length();i++){
+   JSONObject o=a.getJSONObject(i);
+   set(c,o.getInt("id"),o.getInt("prayerId"),o.getLong("at"));
+  }
  }
  static void cancelAll(Context c) {
   AlarmManager am=(AlarmManager)c.getSystemService(Context.ALARM_SERVICE);
-  for(int i=0;i<5;i++){PendingIntent pi=pending(c,i,0,0,"Africa/Tunis");if(am!=null)am.cancel(pi);pi.cancel();}
+  for(int i=0;i<10;i++){PendingIntent pi=pending(c,i,i%5);if(am!=null)am.cancel(pi);pi.cancel();}
  }
  @Override public void onReceive(Context c,Intent i) {
-  int h=i.getIntExtra("hour",-1),m=i.getIntExtra("minute",-1),id=i.getIntExtra("alarmId",-1);
-  String timezone=i.getStringExtra("timezone");if(timezone==null)timezone="Africa/Tunis";
-  if(h<0||m<0)return;
-  set(c,id,h,m,timezone);
-  Intent service=new Intent(c,AdhanPlaybackService.class).putExtra("prayerId",id);
+  int id=i.getIntExtra("alarmId",-1),prayerId=i.getIntExtra("prayerId",-1);
+  if(id<0||prayerId<0||prayerId>4)return;
+  Intent service=new Intent(c,AdhanPlaybackService.class).putExtra("prayerId",prayerId);
   if(Build.VERSION.SDK_INT>=26)c.startForegroundService(service);else c.startService(service);
  }
  static void restore(Context c) {
   try {
    String s=c.getSharedPreferences("zad_prayer_alarms",Context.MODE_PRIVATE).getString("times","[]");
-   String timezone=c.getSharedPreferences("zad_prayer_alarms",Context.MODE_PRIVATE).getString("timezone","Africa/Tunis");
-   scheduleAll(c,new JSONArray(s),timezone);
+   scheduleAll(c,new JSONArray(s));
   } catch(Exception ignored) {}
  }
 }
