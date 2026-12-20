@@ -2210,6 +2210,7 @@ body.zad-dark .zad-personal-photo-change{background:#263640;color:#d7eafa;border
 <div class="tiles tools-grid">
 <div class="tile" data-go="tasbeeh" role="button" tabindex="0"><span class="shortcut-icon" aria-hidden="true">📿</span><span>المسبحة الإلكترونية</span><p class="muted">عدّ التسبيحات واختر الذكر والهدف اليومي.</p></div>
 <div class="tile" data-go="hadith-library" role="button" tabindex="0"><span class="shortcut-icon" aria-hidden="true">📖</span><span>مكتبة الحديث</span><p class="muted">أحاديث من رياض الصالحين بعد المراجعة العلمية.</p></div>
+<div class="tile" data-go="athar" role="button" tabindex="0"><span class="shortcut-icon" aria-hidden="true">🌱</span><span>أثر الخير</span><p class="muted">بطاقات عملية للخير، مع بحث وتصنيف ومشاركة.</p></div>
 </div></div></section>
 <section class="view" id="hadith-library">
  <div class="card hadith-library-card">
@@ -2217,6 +2218,27 @@ body.zad-dark .zad-personal-photo-change{background:#263640;color:#d7eafa;border
   <p class="muted">مجموعة من رياض الصالحين، مع فصل نص الحديث عن الشرح وبيان المراجع وحالة المراجعة.</p>
   <p id="hadith-library-status" class="hadith-library-status" role="status" aria-live="polite">جاري التثبت من توفر الأحاديث المعتمدة...</p>
   <div id="hadith-library-list" class="hadith-library-list"></div>
+ </div>
+</section>
+<section class="view" id="athar">
+ <div class="card athar-card">
+  <h2>🌱 أثر الخير — خطوة قابلة للتطبيق</h2>
+  <p class="muted">أفكار عملية بسيطة تساعدك على نشر النفع في حياتك اليومية.</p>
+  <p class="athar-notice" role="note">تنبيه: البطاقات هنا إرشادات عملية عامة، وليست أحاديث أو فتاوى. النصوص الشرعية لا تظهر إلا بعد مراجعتها واعتمادها في مكتبة الحديث.</p>
+  <div class="athar-controls">
+   <label for="athar-search">ابحث في بطاقات الخير</label>
+   <input id="athar-search" type="search" placeholder="مثال: الأسرة، المساعدة، التعلّم..." autocomplete="off">
+   <label for="athar-category">التصنيف</label>
+   <select id="athar-category">
+    <option value="all">كل المجالات</option>
+    <option value="الأسرة">الأسرة</option>
+    <option value="الجوار">الجوار</option>
+    <option value="البيئة">البيئة</option>
+    <option value="التعلّم">التعلّم</option>
+   </select>
+  </div>
+  <p id="athar-status" class="athar-status" role="status" aria-live="polite">جاري تحميل بطاقات الخير...</p>
+  <div id="athar-list" class="athar-list"></div>
  </div>
 </section>
 <section class="view" id="tasbeeh"><div class="card rosary-card"><h2>📿 السبحة الإلكترونية</h2><p id="zikrLabel" class="rosary-zikr">سبحان الله</p><div class="rosary-shell"><div class="rosary-screen"><span class="rosary-caption">عدد التسبيحات</span><div class="counter" id="count">0</div><span class="rosary-unit">تسبيحة</span></div><button class="big rosary-button" id="add" type="button" aria-label="اضغط للتسبيح"><span>●</span><b>سبّح</b></button></div><div class="rosary-actions actions"><button id="minus" type="button">− أنقص</button><button id="reset" type="button">↺ تصفير</button><button id="change" type="button">✧ غيّر الذكر</button></div><p class="muted">اضغط على زرّ السبحة لكل تسبيحة. العدّاد يحفظ العدد على جهازك.</p><div class="zad-tasbeeh-goal">
@@ -2374,7 +2396,7 @@ body.zad-dark .zad-personal-photo-change{background:#263640;color:#d7eafa;border
 <script src="./native-notifications.js"></script>
 <script src="./extra-features.js"></script>
 <script>
-(()=>{const $=s=>document.querySelector(s);let count=Number(localStorage.getItem('zad-count')||0);function show(id){document.querySelectorAll('.view').forEach(x=>x.classList.toggle('active',x.id===id));document.querySelectorAll('.nav button').forEach(x=>x.classList.toggle('active',x.dataset.page===((id==='tasbeeh'||id==='hadith-library')?'tools':id)));history.replaceState(null,'','#'+id);window.scrollTo(0,0);if(id==='morning'||id==='evening')document.querySelector('#'+id+' .dhikr-start-btn')?.click()}document.querySelectorAll('[data-page]').forEach(b=>b.onclick=()=>show(b.dataset.page));document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>show(b.dataset.go));document.querySelectorAll('.home-shortcuts [data-go],#tools [data-go]').forEach(tile=>{tile.setAttribute('role','button');tile.setAttribute('tabindex','0');tile.addEventListener('keydown',event=>{if(event.key==='Enter'||event.key===' '){event.preventDefault();show(tile.dataset.go)}})});function paint(){$('#count').textContent=count;localStorage.setItem('zad-count',count)}$('#add').onclick=()=>{count++;paint()};$('#minus').onclick=()=>{count=Math.max(0,count-1);paint()};$('#reset').onclick=()=>{count=0;paint()};const zikrNames=['سبحان الله','الحمد لله','الله أكبر','لا إله إلا الله','سبحان الله وبحمده','سبحان الله العظيم','أستغفر الله وأتوب إليه','لا حول ولا قوة إلا بالله','اللهم صل وسلم على نبينا محمد'];let ni=Math.max(0,Math.min(zikrNames.length-1,Number(localStorage.getItem('zad-zikr-index')||0)));const zikrLabel=document.getElementById('zikrLabel'),changeZikr=document.getElementById('change');if(zikrLabel)zikrLabel.textContent=zikrNames[ni];if(changeZikr){changeZikr.onclick=null;changeZikr.addEventListener('click',event=>{event.preventDefault();ni=(ni+1)%zikrNames.length;if(zikrLabel)zikrLabel.textContent=zikrNames[ni];count=0;paint();localStorage.setItem('zad-zikr-index',String(ni));changeZikr.setAttribute('aria-label','الذكر الحالي: '+zikrNames[ni]);});};document.querySelectorAll('[data-task]').forEach(c=>{c.checked=localStorage.getItem('zad-task-'+c.dataset.task)==='1';c.onchange=()=>localStorage.setItem('zad-task-'+c.dataset.task,c.checked?'1':'0')});
+(()=>{const $=s=>document.querySelector(s);let count=Number(localStorage.getItem('zad-count')||0);function show(id){document.querySelectorAll('.view').forEach(x=>x.classList.toggle('active',x.id===id));document.querySelectorAll('.nav button').forEach(x=>x.classList.toggle('active',x.dataset.page===((id==='tasbeeh'||id==='hadith-library'||id==='athar')?'tools':id)));history.replaceState(null,'','#'+id);window.scrollTo(0,0);if(id==='morning'||id==='evening')document.querySelector('#'+id+' .dhikr-start-btn')?.click()}document.querySelectorAll('[data-page]').forEach(b=>b.onclick=()=>show(b.dataset.page));document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>show(b.dataset.go));document.querySelectorAll('.home-shortcuts [data-go],#tools [data-go]').forEach(tile=>{tile.setAttribute('role','button');tile.setAttribute('tabindex','0');tile.addEventListener('keydown',event=>{if(event.key==='Enter'||event.key===' '){event.preventDefault();show(tile.dataset.go)}})});function paint(){$('#count').textContent=count;localStorage.setItem('zad-count',count)}$('#add').onclick=()=>{count++;paint()};$('#minus').onclick=()=>{count=Math.max(0,count-1);paint()};$('#reset').onclick=()=>{count=0;paint()};const zikrNames=['سبحان الله','الحمد لله','الله أكبر','لا إله إلا الله','سبحان الله وبحمده','سبحان الله العظيم','أستغفر الله وأتوب إليه','لا حول ولا قوة إلا بالله','اللهم صل وسلم على نبينا محمد'];let ni=Math.max(0,Math.min(zikrNames.length-1,Number(localStorage.getItem('zad-zikr-index')||0)));const zikrLabel=document.getElementById('zikrLabel'),changeZikr=document.getElementById('change');if(zikrLabel)zikrLabel.textContent=zikrNames[ni];if(changeZikr){changeZikr.onclick=null;changeZikr.addEventListener('click',event=>{event.preventDefault();ni=(ni+1)%zikrNames.length;if(zikrLabel)zikrLabel.textContent=zikrNames[ni];count=0;paint();localStorage.setItem('zad-zikr-index',String(ni));changeZikr.setAttribute('aria-label','الذكر الحالي: '+zikrNames[ni]);});};document.querySelectorAll('[data-task]').forEach(c=>{c.checked=localStorage.getItem('zad-task-'+c.dataset.task)==='1';c.onchange=()=>localStorage.setItem('zad-task-'+c.dataset.task,c.checked?'1':'0')});
 function createDailyDhikrProgress(id,storage,now=()=>new Date()){
  const localDay=()=>{const d=now();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
  let day=localDay(),key='zad-'+id+'-counts-v9-'+day;
@@ -5034,6 +5056,71 @@ html[data-theme="dark"] .dhikr-focus-card .arabic{color:#f0e7d5!important}
 })();
 </script>
 
+<script id="zad-athar-actions-v1">
+(function(){
+ const root=document.getElementById('athar');
+ if(!root)return;
+ const status=document.getElementById('athar-status');
+ const list=document.getElementById('athar-list');
+ const search=document.getElementById('athar-search');
+ const category=document.getElementById('athar-category');
+ let items=[];
+ const setStatus=message=>{status.textContent=message;};
+ function make(tag,className,text){
+  const el=document.createElement(tag);
+  if(className)el.className=className;
+  if(text!==undefined)el.textContent=String(text);
+  return el;
+ }
+ function render(){
+  const q=(search.value||'').trim().toLocaleLowerCase('ar');
+  const selected=category.value;
+  const visible=items.filter(item=>{
+   const matchesCategory=selected==='all'||item.category===selected;
+   const haystack=[item.title,item.category,...item.steps].join(' ').toLocaleLowerCase('ar');
+   return matchesCategory&&(!q||haystack.includes(q));
+  });
+  list.replaceChildren();
+  if(!visible.length){
+   list.append(make('p','athar-empty','ما لقيناش بطاقة تطابق البحث الحالي. جرّب كلمة أخرى أو اختر كل المجالات.'));
+   setStatus('0 بطاقة مطابقة من أصل '+items.length+'.');
+   return;
+  }
+  visible.forEach(item=>{
+   const card=make('article','athar-item');
+   const top=make('div','athar-item-top');
+   top.append(make('span','athar-category',item.category),make('span','athar-kind','إرشاد عملي عام'));
+   card.append(top,make('h3','athar-item-title',item.title));
+   const steps=make('ol','athar-steps');
+   item.steps.forEach(step=>steps.append(make('li','',step)));
+   card.append(steps,make('p','athar-item-note','نوع المحتوى: فكرة تطبيقية عامة — لا تتضمن نصاً شرعياً ولا تمثل فتوى.'));
+   const share=make('button','athar-share','مشاركة البطاقة');
+   share.type='button';
+   share.addEventListener('click',async()=>{
+    const message=item.title+'\n'+item.steps.map((step,index)=>(index+1)+'. '+step).join('\n')+'\n\nإرشاد عملي عام من زاد الخير — ليس حديثاً أو فتوى.';
+    try{
+     if(navigator.share){await navigator.share({title:'أثر الخير — '+item.title,text:message});setStatus('تم فتح نافذة المشاركة.');}
+     else if(navigator.clipboard?.writeText){await navigator.clipboard.writeText(message);setStatus('تم نسخ البطاقة.');}
+     else setStatus('المشاركة غير متاحة في هذا المتصفح حالياً.');
+    }catch(error){if(error?.name!=='AbortError')setStatus('تعذرت المشاركة حالياً.');}
+   });
+   card.append(share);
+   list.append(card);
+  });
+  setStatus('يعرض '+visible.length+' من '+items.length+' بطاقات تطبيقية عامة.');
+ }
+ search.addEventListener('input',render);
+ category.addEventListener('change',render);
+ fetch('./data/athar-actions.v1.json',{cache:'no-store'})
+  .then(response=>{if(!response.ok)throw new Error('data_unavailable');return response.json();})
+  .then(data=>{
+   if(data?.content_type!=='general_practical_guidance'||!Array.isArray(data.items))throw new Error('invalid_data');
+   items=data.items.filter(item=>item&&item.id&&item.title&&Array.isArray(item.steps)&&item.steps.length&&item.religious_text===false&&item.editorial_status==='general_guidance');
+   render();
+  })
+  .catch(()=>setStatus('تعذّر تحميل بطاقات أثر الخير. تحقق من الاتصال وحاول مرة أخرى.'));
+})();
+</script>
 <style id="zad-hadith-library-v1">
 .hadith-library-card>h2{color:#285b43}
 .hadith-library-status{padding:14px;border:1px solid #e3e9df;border-radius:13px;background:#f6f8f3;color:#52665a;line-height:1.9}
@@ -5047,6 +5134,28 @@ body.zad-dark .hadith-library-item{background:#24372f;border-color:#40594b}
 body.zad-dark .hadith-library-item .hadith-text{color:#e7f0e9}
 body.zad-dark .hadith-library-meta,body.zad-dark .hadith-library-meta strong{color:#d1e1d5}
 @media(max-width:480px){.hadith-library-item{padding:12px}.hadith-library-item .hadith-text{font-size:21px}}
+
+.athar-card>h2{color:#285b43}
+.athar-notice,.athar-status{padding:12px 14px;border:1px solid #dce7dd;border-radius:12px;background:#f5f8f4;color:#52665a;line-height:1.9}
+.athar-controls{display:grid;gap:7px;margin:16px 0}
+.athar-controls label{font-weight:700;color:#315a43}
+.athar-controls input,.athar-controls select{width:100%;min-height:44px;padding:10px 12px;border:1px solid #cbd8ce;border-radius:10px;background:#fff;color:#24372f;font:inherit}
+.athar-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:12px;margin-top:14px}
+.athar-item{padding:15px;border:1px solid #dfe8e0;border-radius:15px;background:#fff;min-width:0}
+.athar-item-top{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.athar-category{font-size:12px;font-weight:700;padding:4px 9px;border-radius:20px;background:#eaf2eb;color:#315a43}
+.athar-kind{font-size:11px;color:#6a796f}
+.athar-item-title{font-size:18px;color:#244b37;margin:12px 0 8px}
+.athar-steps{padding-inline-start:22px;line-height:1.9;color:#42564a}
+.athar-steps li{margin:4px 0}
+.athar-item-note{font-size:12px;line-height:1.8;color:#6b786e;border-top:1px solid #edf1ed;padding-top:8px}
+.athar-share{border:0;border-radius:10px;padding:9px 14px;background:#285b43;color:#fff;font:inherit;cursor:pointer}
+.athar-empty{padding:16px;text-align:center;color:#68766d}
+body.zad-dark .athar-notice,body.zad-dark .athar-status{background:#263a32;border-color:#40594b;color:#e3eee6}
+body.zad-dark .athar-item{background:#24372f;border-color:#40594b}
+body.zad-dark .athar-item-title,body.zad-dark .athar-controls label{color:#e7f0e9}
+body.zad-dark .athar-steps,body.zad-dark .athar-item-note,body.zad-dark .athar-kind{color:#d1e1d5}
+body.zad-dark .athar-controls input,body.zad-dark .athar-controls select{background:#1e3028;color:#f0f5f1;border-color:#40594b}
 </style>
 
 <script id="zad-hadith-library-loader-v1">
