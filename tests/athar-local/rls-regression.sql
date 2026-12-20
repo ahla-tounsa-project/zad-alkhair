@@ -1,4 +1,5 @@
 -- Local-only RLS regression harness for Athar.
+-- Security regression suite: read isolation, privilege boundaries, and publication integrity.
 -- This file is executed only inside an ephemeral Supabase stack in GitHub Actions.
 -- It creates uniquely named test tables inside a transaction and rolls everything back.
 -- It must never be applied to the production Supabase project.
