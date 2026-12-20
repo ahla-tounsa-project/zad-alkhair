@@ -1,7 +1,7 @@
-const CACHE='zad-alkhair-shell-v81';
+const CACHE='zad-alkhair-shell-v82';
 const QURAN_TEXT='zad-quran-text-v1';
 const QURAN_AUDIO='zad-quran-audio-v2';
-const FILES=['./','./index.html','./manifest.webmanifest','./icon.svg','./supabase-config.js','./native-notifications.js','./data/hadith-library.v1.json'];
+const FILES=['./','./index.html','./manifest.webmanifest','./icon.svg','./supabase-config.js','./native-notifications.js','./data/hadith-library.v1.json','./data/athar-actions.v1.json'];
 self.addEventListener('install',event=>{
  event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(FILES)).then(()=>self.skipWaiting()));
 });
