@@ -85,15 +85,15 @@ begin
 end $$;
 reset role;
 
--- Reviewer sees another author's submission, not their own, and can approve only via RPC.
+-- Reviewer sees published content and both other-author submissions, not their own, and can approve only via RPC.
 set local role authenticated;
 set local request.jwt.claims = '{"sub":"40000000-0000-4000-8000-000000000002","role":"authenticated","is_anonymous":false,"app_metadata":{"athar_role":"reviewer"},"user_metadata":{}}';
 do $$
 declare visible_count integer;
 begin
   select count(*) into visible_count from public.athar_items;
-  if visible_count <> 2 then
-    raise exception 'FAIL: reviewer should see published plus one other-author submission; saw %',visible_count;
+  if visible_count <> 3 then
+    raise exception 'FAIL: reviewer should see published plus two other-author submissions; saw %',visible_count;
   end if;
 
   begin
