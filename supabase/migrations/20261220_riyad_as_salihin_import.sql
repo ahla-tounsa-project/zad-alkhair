@@ -1,17 +1,14 @@
 -- Full individually indexed Riyad as-Salihin source import.
 -- All rows remain private in status='review'. This is not scholarly approval.
 -- Source: https://raw.githubusercontent.com/osamayy/riyad-salihin/main/riyad-salihin.json
--- Parsed 1761 numbered entries (one pre-existing seed entry excluded) across 362 source chapter sections.
+-- Parsed 1761 numbered entries across 362 source chapter sections.
+-- The first chapter's entry 2 is excluded because it already exists in the initial seed migration.
 -- Narrator and grade are intentionally not guessed from unstructured text.
 
 insert into public.hadith_library
   (collection_reference, hadith_text, narrator, source, reference, grade, category, status, reviewer_note)
 values
 ('Riyad as-Salihin/chapter-1/entry-1','وعن أمير المؤمنين أبي حفص عمر بن الخطاب بن نفيل بن عبد العزى بن رياح بن قرط بن رزاح بن عدى بن لؤى ابن غالب القرشى العدوى رضي الله عنه قال : سمعت رسول الله ﷺ يقول : " إنما الأعمال بالنيات ، وإنما لكل امرىء ما نوى فمن كانت هجرته إلى الله ورسوله فهجرته إلى الله ورسوله ، ومن كانت هجرته لدنيا يصيبها ، أو امرأة ينكحها فهجرته إلى ما هاجر إليه" ((متفق على صحته , رواه إماما المحدثين : أبو الحسين مسلم بن الحجاج بن مسلم القشيرى النيسابورى رضي الله عنهما في صحيحهما اللذين هما أصح الكتب المصنفة)).',NULL,'رياض الصالحين','كتاب: كتاب المقدمات؛ باب: باب الإخلاص وإحضار النية؛ رقم المصدر: 1','غير محدد في بيانات المصدر؛ يتطلب مراجعة مختص','general','review','مستورد من مجموعة بيانات إلكترونية؛ لم تتم مطابقته مع طبعة محققة ولم يراجعه مختص. لا يُنشر قبل المراجعة.'),
-
-قالت : قلت : يارسول الله ، كيف يخسف بأولهم وآخرهم وفيهم أسواقهم ومن ليس منهم ! ؟
-
-قال ﷺ : "يخسف بأولهم وآخرهم ، ثم يبعثون على نياتهم" ((متفق عليه , هذا لفظ البخاري)) .',NULL,'رياض الصالحين','كتاب: كتاب المقدمات؛ باب: باب الإخلاص وإحضار النية؛ رقم المصدر: 2','غير محدد في بيانات المصدر؛ يتطلب مراجعة مختص','general','review','مستورد من مجموعة بيانات إلكترونية؛ لم تتم مطابقته مع طبعة محققة ولم يراجعه مختص. لا يُنشر قبل المراجعة.'),
 ('Riyad as-Salihin/chapter-1/entry-3','وعن عائشة رضي الله عنها قالت قال النبي ﷺ : " لا هجرة بعد الفتح، ولكن جهاد ونية ، وإذا استنفرتم فانفروا" ((متفق عليه)) .
 
 ومعناه : لا هجرة من مكه لأنها صارت دار إسلام .',NULL,'رياض الصالحين','كتاب: كتاب المقدمات؛ باب: باب الإخلاص وإحضار النية؛ رقم المصدر: 3','غير محدد في بيانات المصدر؛ يتطلب مراجعة مختص','general','review','مستورد من مجموعة بيانات إلكترونية؛ لم تتم مطابقته مع طبعة محققة ولم يراجعه مختص. لا يُنشر قبل المراجعة.'),
