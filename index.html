@@ -2794,20 +2794,14 @@ async function scheduleNativePrayerAlerts(){
   const nativeAlarms=[];
   let permission={display:'denied'};
   try{if(Local)permission=await Local.checkPermissions();}catch(permissionError){console.warn('تعذّر التحقق من إذن إشعارات زاد الخير',permissionError);}
-  if(permission.display!=='granted'){
-   adhanMessage(adhanMode.value==='audio'&&Native
-    ?'تم ضبط الأذان الكامل في الخلفية. فعّل الإشعارات فقط إذا تحب تنبيهات ما قبل الصلاة.'
-    :'اسمح بإشعارات زاد الخير أولاً حتى نضبط التنبيه قبل الصلاة.');
-   return;
-  }
-  if(Local){
+  const notificationsAllowed=permission.display==='granted'&&!!Local;
+  if(notificationsAllowed){
    const alertStyle=adhanBeforeStyle.value;
    const channelId='zad-prayer-'+alertStyle;
    await Local.createChannel({id:'zad-prayer-alerts',name:'تنبيهات الصلاة عند دخول الوقت',description:'إشعار عند دخول وقت الصلاة',importance:5});
    await Local.createChannel({id:channelId,name:'تنبيهات الصلاة - '+({sound:'صوت الهاتف',vibrate:'اهتزاز',silent:'صامت',both:'صوت واهتزاز'}[alertStyle]||'عادية'),description:'تنبيهات قبل الصلاة',importance:5,sound:(alertStyle==='sound'||alertStyle==='both')?'default':null,vibration:(alertStyle==='vibrate'||alertStyle==='both')});
    await Local.cancel({notifications:[...prayerIds,...beforeIds].map(id=>({id}))});
   }
-  if(!Local){adhanMessage('تم ضبط الأذان الكامل، لكن إشعارات ما قبل الصلاة غير متاحة على هذا الجهاز.');return;}
   const now=new Date(),nowParts=cityClockParts(now),alerts=[],lead=Number(adhanBefore.value);
   const reminderTexts={tasbeeh:'سبحان الله والحمد لله ولا إله إلا الله والله أكبر',salawat:'اللهم صل وسلم على نبينا محمد',istighfar:'أستغفر الله وأتوب إليه',tahlil:'لا إله إلا الله',dua:'اللهم أعنّي على ذكرك وشكرك وحسن عبادتك'};
   const reminderText=adhanReminder.value==='custom'?(adhanCustomReminder.value.trim()||reminderTexts.tasbeeh):(reminderTexts[adhanReminder.value]||reminderTexts.tasbeeh);
@@ -2856,6 +2850,12 @@ async function scheduleNativePrayerAlerts(){
   if(adhanMode.value==='audio'&&Native){
    await Native.schedule({times:JSON.stringify(nativeAlarms),sound:adhanSound.value});
   }else if(Native){await Native.cancel();}
+  if(!notificationsAllowed){
+   adhanMessage(adhanMode.value==='audio'&&Native
+    ?'تم ضبط الأذان الكامل لليوم والغد في الخلفية. فعّل الإشعارات إذا تحب تنبيهات ما قبل الصلاة.'
+    :'اسمح بإشعارات زاد الخير أولاً حتى نضبط التنبيه قبل الصلاة.');
+   return;
+  }
   if(alerts.length)await Local.schedule({notifications:alerts});
   const beforeCount=alerts.filter(x=>x.extra?.type==='before').length;
   const tomorrowNote=tomorrowTimings?'لليوم والغد':'لليوم فقط؛ تعذّر جلب مواقيت الغد';
