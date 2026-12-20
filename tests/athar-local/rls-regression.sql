@@ -95,6 +95,34 @@ INSERT INTO public.athar_local_items (id,title,status,author_id,source_name,refe
 ('10000000-0000-4000-8000-000000000004','Rejected fixture','rejected','20000000-0000-4000-8000-000000000004',NULL,NULL),
 ('10000000-0000-4000-8000-000000000005','Reviewers own submission','submitted','20000000-0000-4000-8000-000000000020',NULL,NULL);
 
+-- Database-level publication constraints must reject incomplete references
+-- and self-approval even if a privileged server path bypasses RLS.
+DO $
+BEGIN
+  BEGIN
+    INSERT INTO public.athar_local_items
+      (id,title,status,author_id,approved_by,approved_at)
+    VALUES
+      ('10000000-0000-4000-8000-000000000040','missing source and reference','published',
+       '20000000-0000-4000-8000-000000000040','20000000-0000-4000-8000-000000000041',now());
+    RAISE EXCEPTION 'FAIL: published content without source/reference was accepted';
+  EXCEPTION WHEN check_violation THEN
+    NULL;
+  END;
+
+  BEGIN
+    INSERT INTO public.athar_local_items
+      (id,title,status,author_id,source_name,reference_text,approved_by,approved_at)
+    VALUES
+      ('10000000-0000-4000-8000-000000000041','self approved','published',
+       '20000000-0000-4000-8000-000000000041','مصدر تجريبي','مرجع تجريبي',
+       '20000000-0000-4000-8000-000000000041',now());
+    RAISE EXCEPTION 'FAIL: self-approved content was accepted';
+  EXCEPTION WHEN check_violation THEN
+    NULL;
+  END;
+END $;
+
 INSERT INTO public.athar_local_reviews(id,item_id,reviewer_id,decision)
 VALUES ('30000000-0000-4000-8000-000000000099','10000000-0000-4000-8000-000000000003','20000000-0000-4000-8000-000000000099','request_changes');
 
