@@ -1,0 +1,45 @@
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+
+const library = JSON.parse(readFileSync('data/hadith-library.v1.json', 'utf8'));
+const schema = JSON.parse(readFileSync('data/hadith-library.schema.json', 'utf8'));
+const app = readFileSync('index.html', 'utf8');
+
+assert.equal(library.schema_version, schema.properties.schema_version.const);
+assert.equal(library.collection.id, schema.properties.collection.properties.id.const);
+assert.ok(['draft', 'reviewed', 'ready_for_app'].includes(library.collection.publication_state));
+assert.ok(Array.isArray(library.items));
+
+const ids = new Set();
+for (const item of library.items) {
+  assert.match(item.id, /^RYS-[0-9]{4}(-[A-Z0-9]+)?$/);
+  assert.ok(!ids.has(item.id), `Duplicate hadith id: ${item.id}`);
+  ids.add(item.id);
+  assert.ok(item.arabic_text.trim(), `${item.id}: empty Arabic text`);
+  assert.ok(item.narrator.trim(), `${item.id}: missing narrator`);
+  assert.ok(Number.isInteger(item.riyad_reference.number) && item.riyad_reference.number > 0);
+  assert.ok(item.riyad_reference.chapter.trim());
+  assert.ok(Array.isArray(item.source_references));
+  assert.ok(['research', 'initial_check', 'needs_specialist', 'approved', 'excluded'].includes(item.editorial.status));
+  assert.ok(['research_assistant', 'qualified_hadith_reviewer', 'editorial_team', 'none'].includes(item.editorial.reviewer_role));
+  assert.equal(typeof item.editorial.notification_eligible, 'boolean');
+
+  if (item.editorial.status === 'approved') {
+    assert.equal(item.editorial.reviewer_role, 'qualified_hadith_reviewer', `${item.id}: approval requires qualified reviewer`);
+    assert.ok(item.editorial.reviewed_on, `${item.id}: approved item needs review date`);
+    assert.ok(['reviewed', 'ready_for_app'].includes(library.collection.publication_state), 'Approved records require a reviewed collection state');
+  } else {
+    assert.equal(item.editorial.notification_eligible, false, `${item.id}: unapproved record cannot be notification eligible`);
+  }
+  if (item.editorial.notification_eligible) {
+    assert.equal(item.editorial.status, 'approved', `${item.id}: notification requires approval`);
+    assert.equal(item.editorial.reviewer_role, 'qualified_hadith_reviewer');
+    assert.ok(item.editorial.reviewed_on);
+  }
+}
+
+assert.ok(app.includes("item?.editorial?.status==='approved'"));
+assert.ok(app.includes("item.editorial.reviewer_role==='qualified_hadith_reviewer'"));
+assert.ok(app.includes("item.editorial.reviewed_on"));
+assert.ok(app.includes("data?.collection?.publication_state"));
+console.log(`Hadith library regression passed: ${library.items.length} records checked; approved-only display and notification safeguards present.`);
