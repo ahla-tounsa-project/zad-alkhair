@@ -36,7 +36,11 @@ for (const selector of [
 assert.match(placementCss, /display:\s*none\s*!important/, 'Tasbeeh-only widget elements must be hidden');
 assert.match(home, /id="zad-widget-prayer"/, 'Next prayer must remain in the home widget');
 assert.match(home, /id="zad-widget-countdown"/, 'Prayer countdown must remain in the home widget');
-assert.match(html, /x\\.dataset\\.page\\s*===\\s*\\(\\(id\\s*===\\s*'tasbeeh'[\\s\\S]*?id\\s*===\\s*'hadith-library'[\\s\\S]*?id\\s*===\\s*'athar'[\\s\\S]*?\\?\\s*'tools'\\s*:\\s*id\\)/, 'Tools navigation must stay active for all tool subpages');
+const navigationLogic = html.slice(html.indexOf('function show(id)'), html.indexOf('function show(id)') + 700);
+for (const toolPage of ["id==='tasbeeh'", "id==='hadith-library'", "id==='athar'", "id==='athar-owner'"]) {
+  assert.ok(navigationLogic.includes(toolPage), 'Tools navigation mapping is missing ' + toolPage);
+}
+assert.ok(navigationLogic.includes("?'tools':id"), 'Tools navigation must stay active for all tool subpages');
 assert.match(html, /\.home-shortcuts \[data-go\],#tools \[data-go\]/, 'Tools shortcut must support keyboard navigation');
 
 console.log('Tasbeeh placement regression tests passed.');
