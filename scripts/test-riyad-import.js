@@ -1,0 +1,15 @@
+const fs = require('fs');
+const assert = require('assert');
+const data = JSON.parse(fs.readFileSync('data/riyad-as-salihin-hadiths.json', 'utf8'));
+const sql = fs.readFileSync('supabase/migrations/20261220_riyad_as_salihin_import.sql', 'utf8');
+assert.strictEqual(data.collection, 'رياض الصالحين');
+assert.strictEqual(data.count, 1762);
+assert.strictEqual(data.records.length, data.count);
+assert(data.records.every(x => x.status === 'review'));
+assert(data.records.every(x => x.hadith_text && x.reference && x.source_chapter_index && x.source_entry_index));
+assert.strictEqual(new Set(data.records.map(x => x.source_chapter_index + ':' + x.source_entry_index)).size, data.count);
+assert(sql.includes("'review'"));
+assert(!/\(.*'published'.*\)/s.test(sql));
+const inserts = (sql.match(/\('Riyad as-Salihin\/chapter-/g) || []).length;
+assert.strictEqual(inserts, data.count);
+console.log('PASS: 1762 unique Riyad as-Salihin entries; all review-only; SQL insert count matches.');
