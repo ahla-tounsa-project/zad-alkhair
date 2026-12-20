@@ -91,10 +91,10 @@ WITH CHECK (
 
 INSERT INTO public.athar_local_items (id,title,status,author_id,source_name,reference_text,approved_by,approved_at) VALUES
 ('10000000-0000-4000-8000-000000000001','Published fixture','published','20000000-0000-4000-8000-000000000001','مصدر تجريبي','مرجع تجريبي','20000000-0000-4000-8000-000000000099',now()),
-('10000000-0000-4000-8000-000000000002','Owner draft fixture','draft','20000000-0000-4000-8000-000000000002',NULL,NULL),
-('10000000-0000-4000-8000-000000000003','Review queue fixture','submitted','20000000-0000-4000-8000-000000000003',NULL,NULL),
-('10000000-0000-4000-8000-000000000004','Rejected fixture','rejected','20000000-0000-4000-8000-000000000004',NULL,NULL),
-('10000000-0000-4000-8000-000000000005','Reviewers own submission','submitted','20000000-0000-4000-8000-000000000020',NULL,NULL);
+('10000000-0000-4000-8000-000000000002','Owner draft fixture','draft','20000000-0000-4000-8000-000000000002',NULL,NULL,NULL,NULL),
+('10000000-0000-4000-8000-000000000003','Review queue fixture','submitted','20000000-0000-4000-8000-000000000003',NULL,NULL,NULL,NULL),
+('10000000-0000-4000-8000-000000000004','Rejected fixture','rejected','20000000-0000-4000-8000-000000000004',NULL,NULL,NULL,NULL),
+('10000000-0000-4000-8000-000000000005','Reviewers own submission','submitted','20000000-0000-4000-8000-000000000020',NULL,NULL,NULL,NULL);
 
 -- Database-level publication constraints must reject incomplete references
 -- and self-approval even if a privileged server path bypasses RLS.
