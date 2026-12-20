@@ -8,6 +8,7 @@ on:
       - "docs/ATHAR_SECURITY_DESIGN.md"
       - "docs/ATHAR_OWNER_AUTH_PLAN.md"
       - ".github/workflows/athar-local-rls-environment.yml"
+      - "tests/athar-local/**"
   pull_request:
     branches: ["main"]
     paths:
@@ -21,7 +22,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: athar-local-rls-${{ github.ref }}
+  group: athar-local-rls-${{ github.head_ref || github.ref_name }}
   cancel-in-progress: true
 
 jobs:
@@ -51,6 +52,6 @@ jobs:
           npx --yes supabase@latest status
           docker ps --format "table {{.Names}}\t{{.Status}}"
 
-      - name: Stop local Supabase stack
+      - name: Run isolated Athar RLS regression tests\n        run: |\n          DB_CONTAINER="$(docker ps --filter \"name=supabase_db_\" --format \"{{.Names}}\" | head -n 1)"\n          test -n "$DB_CONTAINER"\n          docker exec -i "$DB_CONTAINER" psql -U postgres -d postgres -v ON_ERROR_STOP=1 < tests/athar-local/rls-regression.sql\n\n      - name: Stop local Supabase stack
         if: always()
         run: npx --yes supabase@latest stop --no-backup
