@@ -26,6 +26,8 @@ jobs:
           node-version: 22
       - name: Run daily adhkar regression tests
         run: node scripts/test-adhkar-progress.js
+      - name: Validate new feature script syntax
+        run: node --check extra-features.js
       - name: Validate inline JavaScript syntax
         run: |
           python3 - <<'PY'
