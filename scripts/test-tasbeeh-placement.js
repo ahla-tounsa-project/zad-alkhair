@@ -4,8 +4,8 @@ const assert = require('node:assert/strict');
 const html = fs.readFileSync('index.html', 'utf8');
 
 function section(id) {
-  const start = html.indexOf(\`id="\${id}"\`);
-  assert.notEqual(start, -1, \`Missing section or element: \${id}\`);
+  const start = html.indexOf('id="' + id + '"');
+  assert.notEqual(start, -1, 'Missing section or element: ' + id);
   return html.slice(start, html.indexOf('</section>', start) + '</section>'.length);
 }
 
@@ -31,7 +31,7 @@ for (const selector of [
   '#zad-home-widget .zad-widget-actions',
   '#zad-home-widget .zad-widget-note'
 ]) {
-  assert.ok(placementCss.includes(selector), \`Home widget should hide: \${selector}\`);
+  assert.ok(placementCss.includes(selector), 'Home widget should hide: ' + selector);
 }
 assert.match(placementCss, /display:\s*none\s*!important/, 'Tasbeeh-only widget elements must be hidden');
 assert.match(home, /id="zad-widget-prayer"/, 'Next prayer must remain in the home widget');
