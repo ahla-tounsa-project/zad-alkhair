@@ -61,7 +61,7 @@ assert.ok(app.includes('id="athar-retry"'));
 assert.ok(app.includes('retry.addEventListener(\'click\',loadCards)'));
 assert.ok(app.includes("fetch('./data/athar-actions.v1.json'"));
 assert.ok(app.includes("navigator.share"));
-assert.ok(app.includes("id==='athar')?'tools':id"));
+assert.match(app, /x\\.dataset\\.page\\s*===\\s*\\(\\(id\\s*===\\s*'tasbeeh'[\\s\\S]*?id\\s*===\\s*'athar'[\\s\\S]*?\\?\\s*'tools'\\s*:\\s*id\\)/, 'Tool subpages must keep Tools active, including owner management');
 const serviceWorker = readFileSync('sw.js', 'utf8');
 assert.ok(serviceWorker.includes("'./data/athar-actions.v1.json'"));
 assert.ok(serviceWorker.includes('zad-alkhair-shell-v83'));
