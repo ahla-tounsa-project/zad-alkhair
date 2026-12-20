@@ -61,7 +61,11 @@ assert.ok(app.includes('id="athar-retry"'));
 assert.ok(app.includes('retry.addEventListener(\'click\',loadCards)'));
 assert.ok(app.includes("fetch('./data/athar-actions.v1.json'"));
 assert.ok(app.includes("navigator.share"));
-assert.match(app, /x\\.dataset\\.page\\s*===\\s*\\(\\(id\\s*===\\s*'tasbeeh'[\\s\\S]*?id\\s*===\\s*'athar'[\\s\\S]*?\\?\\s*'tools'\\s*:\\s*id\\)/, 'Tool subpages must keep Tools active, including owner management');
+const navigationLogic = app.slice(app.indexOf('function show(id)'), app.indexOf('function show(id)') + 700);
+for (const toolPage of ["id==='tasbeeh'", "id==='hadith-library'", "id==='athar'", "id==='athar-owner'"]) {
+  assert.ok(navigationLogic.includes(toolPage), 'Tools navigation mapping is missing ' + toolPage);
+}
+assert.ok(navigationLogic.includes("?'tools':id"), 'Tool subpages must map to Tools navigation');
 const serviceWorker = readFileSync('sw.js', 'utf8');
 assert.ok(serviceWorker.includes("'./data/athar-actions.v1.json'"));
 assert.ok(serviceWorker.includes('zad-alkhair-shell-v83'));
