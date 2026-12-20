@@ -10,10 +10,17 @@ CREATE TABLE public.athar_local_items (
   title text NOT NULL,
   status text NOT NULL CHECK (status IN ('draft','submitted','in_review','published','rejected','archived')),
   author_id uuid NOT NULL,
+  source_name text,
+  reference_text text,
   approved_by uuid,
   approved_at timestamptz,
   CHECK (
-    (status = 'published' AND approved_by IS NOT NULL AND approved_at IS NOT NULL)
+    (status = 'published'
+      AND approved_by IS NOT NULL
+      AND approved_at IS NOT NULL
+      AND approved_by <> author_id
+      AND nullif(btrim(source_name), '') IS NOT NULL
+      AND nullif(btrim(reference_text), '') IS NOT NULL)
     OR status <> 'published'
   )
 );
@@ -81,8 +88,8 @@ WITH CHECK (
   AND approved_at IS NULL
 );
 
-INSERT INTO public.athar_local_items (id,title,status,author_id,approved_by,approved_at) VALUES
-('10000000-0000-4000-8000-000000000001','Published fixture','published','20000000-0000-4000-8000-000000000001','20000000-0000-4000-8000-000000000099',now()),
+INSERT INTO public.athar_local_items (id,title,status,author_id,source_name,reference_text,approved_by,approved_at) VALUES
+('10000000-0000-4000-8000-000000000001','Published fixture','published','20000000-0000-4000-8000-000000000001','مصدر تجريبي','مرجع تجريبي','20000000-0000-4000-8000-000000000099',now()),
 ('10000000-0000-4000-8000-000000000002','Owner draft fixture','draft','20000000-0000-4000-8000-000000000002',NULL,NULL),
 ('10000000-0000-4000-8000-000000000003','Review queue fixture','submitted','20000000-0000-4000-8000-000000000003',NULL,NULL),
 ('10000000-0000-4000-8000-000000000004','Rejected fixture','rejected','20000000-0000-4000-8000-000000000004',NULL,NULL),
@@ -135,6 +142,38 @@ BEGIN
 END $$;
 RESET ROLE;
 
+-- Anonymous visitor cannot mutate any item, including a known published ID.
+SET LOCAL ROLE anon;
+SET LOCAL request.jwt.claims = '{"role":"anon","is_anonymous":false}';
+DO $
+BEGIN
+  BEGIN
+    UPDATE public.athar_local_items SET title='tampered' WHERE id='10000000-0000-4000-8000-000000000001';
+    IF FOUND THEN RAISE EXCEPTION 'FAIL: anon updated published content'; END IF;
+    DELETE FROM public.athar_local_items WHERE id='10000000-0000-4000-8000-000000000001';
+    IF FOUND THEN RAISE EXCEPTION 'FAIL: anon deleted published content'; END IF;
+    INSERT INTO public.athar_local_items(id,title,status,author_id)
+    VALUES ('10000000-0000-4000-8000-000000000030','anon insert','draft','20000000-0000-4000-8000-000000000030');
+    RAISE EXCEPTION 'FAIL: anon insert unexpectedly succeeded';
+  EXCEPTION WHEN insufficient_privilege THEN
+    NULL;
+  END;
+END $;
+RESET ROLE;
+
+-- A permanent ordinary account cannot update or delete even a known published row.
+SET LOCAL ROLE authenticated;
+SET LOCAL request.jwt.claims = '{"sub":"20000000-0000-4000-8000-000000000010","role":"authenticated","is_anonymous":false,"app_metadata":{},"user_metadata":{}}';
+DO $
+BEGIN
+  UPDATE public.athar_local_items SET title='ordinary tamper'
+  WHERE id='10000000-0000-4000-8000-000000000001';
+  IF FOUND THEN RAISE EXCEPTION 'FAIL: ordinary account updated a published row'; END IF;
+  DELETE FROM public.athar_local_items WHERE id='10000000-0000-4000-8000-000000000001';
+  IF FOUND THEN RAISE EXCEPTION 'FAIL: ordinary account deleted a published row'; END IF;
+END $;
+RESET ROLE;
+
 -- A trusted owner can create and edit own drafts, but cannot publish directly.
 SET LOCAL ROLE authenticated;
 SET LOCAL request.jwt.claims = '{"sub":"20000000-0000-4000-8000-000000000002","role":"authenticated","is_anonymous":false,"app_metadata":{"athar_role":"owner"},"user_metadata":{}}';
@@ -145,9 +184,19 @@ BEGIN
   VALUES ('10000000-0000-4000-8000-000000000020','owner-created draft','draft','20000000-0000-4000-8000-000000000002');
   UPDATE public.athar_local_items SET title='owner edited draft'
   WHERE id='10000000-0000-4000-8000-000000000002';
+  IF NOT FOUND THEN
+    RAISE EXCEPTION 'FAIL: owner could not edit own draft';
+  END IF;
+  UPDATE public.athar_local_items
+  SET author_id='20000000-0000-4000-8000-000000000099'
+  WHERE id='10000000-0000-4000-8000-000000000002';
+  IF FOUND THEN
+    RAISE EXCEPTION 'FAIL: owner reassigned draft ownership';
+  END IF;
   BEGIN
     UPDATE public.athar_local_items
-    SET status='published', approved_by=auth.uid(), approved_at=now()
+    SET status='published', source_name='مصدر تجريبي', reference_text='مرجع تجريبي',
+        approved_by=auth.uid(), approved_at=now()
     WHERE id='10000000-0000-4000-8000-000000000002';
     RAISE EXCEPTION 'FAIL: owner directly published a draft';
   EXCEPTION WHEN insufficient_privilege THEN
@@ -184,7 +233,8 @@ BEGIN
     RAISE EXCEPTION 'FAIL: reviewer should see published plus one other-author submitted item, not own submission; saw %', visible_count;
   END IF;
   UPDATE public.athar_local_items
-  SET status='published', approved_by=auth.uid(), approved_at=now()
+  SET status='published', source_name='مصدر تجريبي', reference_text='مرجع تجريبي',
+      approved_by=auth.uid(), approved_at=now()
   WHERE id='10000000-0000-4000-8000-000000000003';
   GET DIAGNOSTICS changed = ROW_COUNT;
   IF changed <> 0 THEN
