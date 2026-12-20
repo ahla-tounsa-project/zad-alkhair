@@ -7,6 +7,7 @@
   let client = null;
   let libraryPromise = null;
   let initialized = false;
+  let activeRole = null;
 
   function status(message, isError=false) {
     const node = $('#athar-owner-status');
@@ -50,9 +51,10 @@
     return client;
   }
 
-  window.ZadAtharOwnerApi = { getClient };
+  window.ZadAtharOwnerApi = { getClient, getRole: () => activeRole };
 
   function renderSignedIn(role) {
+    activeRole = role;
     const form = $('#athar-owner-login');
     const panel = $('#athar-owner-session');
     if (form) form.hidden = true;
@@ -135,6 +137,8 @@
         const auth = await getClient();
         const { error } = await auth.auth.signOut({ scope: 'local' });
         if (error) throw error;
+        activeRole = null;
+        window.dispatchEvent(new CustomEvent('zad:athar-owner-logout'));
         $('#athar-owner-session').hidden = true;
         $('#athar-owner-login').hidden = false;
         status('تم تسجيل الخروج من حساب الإدارة فقط. جلسة الختمة لم تتأثر.');
