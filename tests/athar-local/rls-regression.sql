@@ -216,7 +216,7 @@ BEGIN
   IF FOUND THEN
     RAISE EXCEPTION 'FAIL: audit record was deleted directly';
   END IF;
-END $;
+END $$;
 RESET ROLE;
 
 ROLLBACK;
