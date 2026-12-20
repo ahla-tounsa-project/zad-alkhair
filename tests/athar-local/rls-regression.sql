@@ -210,6 +210,15 @@ DECLARE changed integer;
 BEGIN
   INSERT INTO public.athar_local_items(id,title,status,author_id)
   VALUES ('10000000-0000-4000-8000-000000000020','owner-created draft','draft','20000000-0000-4000-8000-000000000002');
+  IF (SELECT count(*) FROM public.athar_local_items) <> 3 THEN
+    RAISE EXCEPTION 'FAIL: owner should see published plus only own two drafts';
+  END IF;
+  IF EXISTS (
+    SELECT 1 FROM public.athar_local_items
+    WHERE id='10000000-0000-4000-8000-000000000003'
+  ) THEN
+    RAISE EXCEPTION 'FAIL: owner saw another author submitted item';
+  END IF;
   UPDATE public.athar_local_items SET title='owner edited draft'
   WHERE id='10000000-0000-4000-8000-000000000002';
   IF NOT FOUND THEN
