@@ -20,6 +20,19 @@
   if(text!==undefined)el.textContent=String(text);
   return el;
  }
+ let supabaseLibraryPromise=null;
+ function loadSupabaseLibrary(){
+  if(window.supabase?.createClient)return Promise.resolve();
+  if(supabaseLibraryPromise)return supabaseLibraryPromise;
+  supabaseLibraryPromise=new Promise((resolve,reject)=>{
+   const script=document.createElement('script');
+   script.src='https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.80.0/dist/umd/supabase.min.js';
+   script.onload=resolve;
+   script.onerror=()=>{supabaseLibraryPromise=null;reject(new Error('تعذّر تحميل مكتبة الاتصال.'))};
+   document.head.appendChild(script);
+  });
+  return supabaseLibraryPromise;
+ }
  function render(){
   list.replaceChildren();
   const q=state.query.trim().toLocaleLowerCase('ar');
@@ -50,7 +63,7 @@
   if(state.loading)return;
   state.loading=true;reload.disabled=true;status.textContent='جاري تحميل الأحاديث المنشورة…';
   try{
-   const cfg=window.ZAD_SUPABASE_CONFIG;
+   await loadSupabaseLibrary();\n   const cfg=window.ZAD_SUPABASE_CONFIG;
    if(!cfg?.url||!cfg?.publishableKey||!window.supabase?.createClient)throw new Error('Supabase client unavailable');
    const client=window.supabase.createClient(cfg.url,cfg.publishableKey,{auth:{persistSession:false,autoRefreshToken:false,detectSessionInUrl:false}});
    const {data,error}=await client.from('hadith_library')
