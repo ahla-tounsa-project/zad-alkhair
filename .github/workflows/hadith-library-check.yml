@@ -1,0 +1,31 @@
+name: Hadith library safety checks
+on:
+  pull_request:
+    branches: ["main"]
+    paths:
+      - "hadith-library.js"
+      - "index.html"
+      - "package.json"
+      - "supabase/migrations/**"
+      - "scripts/test-hadith-library.js"
+      - ".github/workflows/hadith-library-check.yml"
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Check hadith reader syntax
+        run: node --check hadith-library.js
+      - name: Install web build dependencies
+        run: npm install --no-audit --no-fund
+      - name: Build Android web assets
+        run: npm run build:web
+      - name: Verify hadith reader is packaged
+        run: test -s www/hadith-library.js
+      - name: Verify review-only data and public access rules
+        run: npm run test:hadith
