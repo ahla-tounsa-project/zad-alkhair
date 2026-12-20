@@ -187,12 +187,14 @@ BEGIN
   IF NOT FOUND THEN
     RAISE EXCEPTION 'FAIL: owner could not edit own draft';
   END IF;
-  UPDATE public.athar_local_items
-  SET author_id='20000000-0000-4000-8000-000000000099'
-  WHERE id='10000000-0000-4000-8000-000000000002';
-  IF FOUND THEN
+  BEGIN
+    UPDATE public.athar_local_items
+    SET author_id='20000000-0000-4000-8000-000000000099'
+    WHERE id='10000000-0000-4000-8000-000000000002';
     RAISE EXCEPTION 'FAIL: owner reassigned draft ownership';
-  END IF;
+  EXCEPTION WHEN insufficient_privilege THEN
+    NULL;
+  END;
   BEGIN
     UPDATE public.athar_local_items
     SET status='published', source_name='مصدر تجريبي', reference_text='مرجع تجريبي',
