@@ -5,6 +5,13 @@
  const save=(key,value)=>{try{localStorage.setItem(key,String(value));}catch(_){}};
  const dayKey=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');};
  const dailyKey='zad-tasbeeh-daily-v1';
+ let lastNativeWidgetSync=0;
+ function syncNativeWidget(force){
+  if(!window.ZadHomeWidget?.update)return;
+  const now=Date.now();if(!force&&now-lastNativeWidgetSync<60000)return;lastNativeWidgetSync=now;
+  window.ZadHomeWidget.update({dhikr:$('zad-widget-dhikr')?.textContent||'سبحان الله وبحمده',count:String(daily),prayer:$('home-next-name')?.textContent?.trim()||'—',countdown:$('home-next-countdown')?.textContent?.trim()||'—'}).catch(()=>{});
+ }
+
  const goalKey='zad-tasbeeh-goal-v1';
  const goalSelect=$('zad-tasbeeh-goal-select');
  const countEl=$('count');
@@ -21,6 +28,7 @@
   if(dailyEl)dailyEl.textContent=String(daily);
   const w=$('zad-widget-count');if(w)w.textContent=String(daily);
   const wf=$('zad-widget-progress-fill');if(wf)wf.style.width=Math.min(100,daily/g*100)+'%';
+  syncNativeWidget(true);
  }
  function dailyDelta(delta){loadDaily();daily=Math.max(0,daily+delta);saveDaily();renderTasbeeh();}
  if(goalSelect){goalSelect.value=safe(goalKey,'100');goalSelect.addEventListener('change',()=>{save(goalKey,goalSelect.value);renderTasbeeh();});}
@@ -34,8 +42,8 @@
  $('zad-widget-tasbeeh')?.addEventListener('click',()=>document.querySelector('[data-page="tasbeeh"]')?.click());
  $('zad-widget-add')?.addEventListener('click',()=>{if(add)add.click();});
  const prayerName=$('home-next-name'),countdown=$('home-next-countdown');
- const mirrorPrayer=()=>{const p=$('zad-widget-prayer'),c=$('zad-widget-countdown');if(p&&prayerName)p.textContent=prayerName.textContent.trim()||'—';if(c&&countdown)c.textContent=countdown.textContent.trim()||'—';};
- mirrorPrayer();
+ const mirrorPrayer=()=>{const p=$('zad-widget-prayer'),c=$('zad-widget-countdown');if(p&&prayerName)p.textContent=prayerName.textContent.trim()||'—';if(c&&countdown)c.textContent=countdown.textContent.trim()||'—';syncNativeWidget(false);};
+ mirrorPrayer();syncNativeWidget(true);
  if(window.MutationObserver){const observer=new MutationObserver(mirrorPrayer);if(prayerName)observer.observe(prayerName,{childList:true,subtree:true,characterData:true});if(countdown)observer.observe(countdown,{childList:true,subtree:true,characterData:true});}
  const ideas=[
   'اتصل بقريب أو اسأل عليه واطمئنّ على أحواله.',
