@@ -57,6 +57,8 @@ for (const item of athar.items) {
 assert.ok(app.includes('id="athar"'));
 assert.ok(app.includes('id="athar-search"'));
 assert.ok(app.includes('id="athar-category"'));
+assert.ok(app.includes('id="athar-retry"'));
+assert.ok(app.includes('retry.addEventListener(\'click\',loadCards)'));
 assert.ok(app.includes("fetch('./data/athar-actions.v1.json'"));
 assert.ok(app.includes("navigator.share"));
 assert.ok(app.includes("id==='athar')?'tools':id"));
