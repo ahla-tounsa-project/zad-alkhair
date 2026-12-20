@@ -1,0 +1,49 @@
+name: Athar local RLS environment check
+
+on:
+  pull_request:
+    branches: ["main"]
+    paths:
+      - "docs/ATHAR_RLS_TEST_PLAN.md"
+      - "docs/ATHAR_SECURITY_DESIGN.md"
+      - "docs/ATHAR_OWNER_AUTH_PLAN.md"
+      - ".github/workflows/athar-local-rls-environment.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: athar-local-rls-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  local-supabase:
+    name: Start isolated local Supabase stack
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Initialize temporary local Supabase configuration
+        env:
+          CI: "true"
+        run: npx --yes supabase@latest init
+
+      - name: Start isolated local services
+        run: npx --yes supabase@latest start -x studio,imgproxy,edge-runtime,logflare,vector,supavisor
+
+      - name: Verify local database and API status
+        run: |
+          npx --yes supabase@latest status
+          docker ps --format "table {{.Names}}\t{{.Status}}"
+
+      - name: Stop local Supabase stack
+        if: always()
+        run: npx --yes supabase@latest stop --no-backup
