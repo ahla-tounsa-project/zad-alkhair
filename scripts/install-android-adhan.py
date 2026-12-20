@@ -67,7 +67,7 @@ public class WelcomeVoicePlugin extends Plugin {
   if(tts==null) {
    tts=new TextToSpeech(getContext(),status->{
     if(status==TextToSpeech.SUCCESS) {
-     int lang=tts.setLanguage(new Locale("ar"));
+     int lang=tts.setLanguage(Locale.forLanguageTag("ar"));
      ready=lang!=TextToSpeech.LANG_MISSING_DATA && lang!=TextToSpeech.LANG_NOT_SUPPORTED;
      if(ready) speakNow(call); else call.reject("Arabic speech voice is not installed on this phone. Install Arabic voice data in Android Text-to-Speech settings.");
     } else call.reject("Android speech engine is unavailable.");
@@ -120,8 +120,7 @@ public class CompassPlugin extends Plugin implements SensorEventListener {
   SensorManager.getRotationMatrixFromVector(matrix,event.values);
   int rotation=Surface.ROTATION_0;
   try {
-   WindowManager wm=(WindowManager)getContext().getSystemService(Context.WINDOW_SERVICE);
-   if(wm!=null)rotation=wm.getDefaultDisplay().getRotation();
+   rotation=getDisplayRotation();
   } catch(Exception ignored){}
   int axisX=SensorManager.AXIS_X,axisY=SensorManager.AXIS_Y;
   if(rotation==Surface.ROTATION_90){axisX=SensorManager.AXIS_Y;axisY=SensorManager.AXIS_MINUS_X;}
@@ -133,6 +132,15 @@ public class CompassPlugin extends Plugin implements SensorEventListener {
   double heading=(Math.toDegrees(orientation[0])+360.0)%360.0;
   JSObject data=new JSObject();data.put("heading",heading);
   notifyListeners("heading",data);
+ }
+ @SuppressWarnings("deprecation")
+ private int getDisplayRotation() {
+  if(android.os.Build.VERSION.SDK_INT>=30) {
+   android.view.Display display=getContext().getDisplay();
+   if(display!=null)return display.getRotation();
+  }
+  WindowManager wm=(WindowManager)getContext().getSystemService(Context.WINDOW_SERVICE);
+  return wm==null?Surface.ROTATION_0:wm.getDefaultDisplay().getRotation();
  }
  @Override public void onAccuracyChanged(Sensor sensor,int accuracy){}
  @Override protected void handleOnDestroy(){if(manager!=null)manager.unregisterListener(this);running=false;super.handleOnDestroy();}
@@ -207,12 +215,25 @@ import android.os.*;
 public class AdhanPlaybackService extends Service {
  private MediaPlayer player;
  private static final String CHANNEL="zad-full-adhan";
+ @SuppressWarnings("deprecation")
+ private Notification buildAdhanNotification(PendingIntent pi) {
+  Notification.Builder builder=Build.VERSION.SDK_INT>=26
+   ?new Notification.Builder(this,CHANNEL):new Notification.Builder(this);
+  return builder.setSmallIcon(getApplicationInfo().icon)
+   .setContentTitle("زاد الخير")
+   .setContentText("حان وقت الصلاة — الأذان يعمل")
+   .setContentIntent(pi).setOngoing(true).build();
+ }
+ @SuppressWarnings("deprecation")
+ private void stopForegroundCompat() {
+  if(Build.VERSION.SDK_INT>=24)stopForeground(Service.STOP_FOREGROUND_REMOVE);
+  else stopForegroundCompat();
+ }
  @Override public void onCreate(){super.onCreate();if(Build.VERSION.SDK_INT>=26){NotificationChannel ch=new NotificationChannel(CHANNEL,"أذان زاد الخير",NotificationManager.IMPORTANCE_HIGH);ch.setDescription("تشغيل الأذان الكامل عند دخول وقت الصلاة");((NotificationManager)getSystemService(NOTIFICATION_SERVICE)).createNotificationChannel(ch);}}
  @Override public int onStartCommand(Intent intent,int flags,int startId){
   Intent open=getPackageManager().getLaunchIntentForPackage(getPackageName());
   PendingIntent pi=PendingIntent.getActivity(this,0,open,PendingIntent.FLAG_UPDATE_CURRENT|PendingIntent.FLAG_IMMUTABLE);
-  Notification.Builder b=Build.VERSION.SDK_INT>=26?new Notification.Builder(this,CHANNEL):new Notification.Builder(this);
-  startForeground(82090,b.setSmallIcon(getApplicationInfo().icon).setContentTitle("زاد الخير").setContentText("حان وقت الصلاة — الأذان يعمل").setContentIntent(pi).setOngoing(true).build());
+  startForeground(82090,buildAdhanNotification(pi));
   try {
    if(player!=null){player.release();player=null;}
    String selected=getSharedPreferences("zad_prayer_alarms",MODE_PRIVATE).getString("sound","syria");
