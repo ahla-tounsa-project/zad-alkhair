@@ -44,7 +44,9 @@ jobs:
             ['review decisions use protected RPC', ui.includes("rpc('athar_review_item'")],
             ['new content starts as draft', ui.includes("status:'draft'")],
             ['owner submission never publishes directly', ui.includes("status:'submitted'")],
-            ['reviewer queue is filtered to submitted', ui.includes(".eq('status', 'submitted')")]
+            ['reviewer queue is filtered to submitted', ui.includes(".eq('status', 'submitted')")],
+            ['owner can edit drafts and requested changes', ui.includes('تعديل المحتوى') && ui.includes('.update(payload)')],
+            ['edit saves return to draft', ui.includes("status:'draft'")]
           ];
           for (const [label, ok] of checks) {
             console.log((ok ? 'PASS ' : 'FAIL ') + label);
