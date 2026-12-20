@@ -1,0 +1,12 @@
+{
+  "schema_version": "1.0.0",
+  "collection": {
+    "id": "riyad-as-salihin-initial",
+    "title_ar": "رياض الصالحين",
+    "edition": "تحقيق وتعليق د. ماهر ياسين الفحل، دار ابن كثير، الطبعة الأولى 1428هـ/2007م",
+    "language": "ar",
+    "publication_state": "draft",
+    "last_reviewed": null
+  },
+  "items": []
+}
