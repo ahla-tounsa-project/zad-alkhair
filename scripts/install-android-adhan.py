@@ -227,7 +227,7 @@ public class AdhanPlaybackService extends Service {
  @SuppressWarnings("deprecation")
  private void stopForegroundCompat() {
   if(Build.VERSION.SDK_INT>=24)stopForeground(Service.STOP_FOREGROUND_REMOVE);
-  else stopForegroundCompat();
+  else stopForeground(true);
  }
  @Override public void onCreate(){super.onCreate();if(Build.VERSION.SDK_INT>=26){NotificationChannel ch=new NotificationChannel(CHANNEL,"أذان زاد الخير",NotificationManager.IMPORTANCE_HIGH);ch.setDescription("تشغيل الأذان الكامل عند دخول وقت الصلاة");((NotificationManager)getSystemService(NOTIFICATION_SERVICE)).createNotificationChannel(ch);}}
  @Override public int onStartCommand(Intent intent,int flags,int startId){
