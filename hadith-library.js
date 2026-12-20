@@ -63,7 +63,8 @@
   if(state.loading)return;
   state.loading=true;reload.disabled=true;status.textContent='جاري تحميل الأحاديث المنشورة…';
   try{
-   await loadSupabaseLibrary();\n   const cfg=window.ZAD_SUPABASE_CONFIG;
+   await loadSupabaseLibrary();
+   const cfg=window.ZAD_SUPABASE_CONFIG;
    if(!cfg?.url||!cfg?.publishableKey||!window.supabase?.createClient)throw new Error('Supabase client unavailable');
    const client=window.supabase.createClient(cfg.url,cfg.publishableKey,{auth:{persistSession:false,autoRefreshToken:false,detectSessionInUrl:false}});
    const {data,error}=await client.from('hadith_library')
