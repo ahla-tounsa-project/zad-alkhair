@@ -2052,7 +2052,16 @@ body.zad-dark .zad-personal-photo-change{background:#263640;color:#d7eafa;border
 .zad-khair-item.done{background:#f2f8f2;color:#53715c}.zad-khair-item.done span{text-decoration:line-through}
 @media(max-width:420px){.zad-widget-actions{flex-direction:column}.zad-widget-dhikr{font-size:20px!important}}
 </style>
-</head>
+
+<style id="zad-hadith-library-v1">
+#hadith input,#hadith select{display:block;width:100%;margin:7px 0 13px;padding:12px;border:1px solid #d9e2dc;border-radius:11px;background:#fff;color:#29463a;font:600 15px Tajawal,Arial,sans-serif}
+.zad-hadith-list{display:grid;gap:12px;margin-top:12px}
+.zad-hadith-card{padding:15px;border:1px solid #e4e9e2;border-radius:15px;background:#fff}
+.zad-hadith-text{margin:0 0 12px;color:#263d32;font:24px/2 Amiri,serif;white-space:pre-wrap}
+.zad-hadith-meta{display:grid;gap:4px;padding-top:9px;border-top:1px solid #edf0e9;color:#65766a;font-size:13px}
+.zad-hadith-empty{padding:18px;text-align:center;color:#758278;background:#f6f7f3;border-radius:12px}
+</style>
+\n</head>
 <body>
 <div class="live-clock-bar" role="timer" aria-label="الساعة والتاريخ بتوقيت تونس"><span class="live-clock-label">الوقت الآن</span><span class="live-clock-time" id="zad-live-clock">--:--:--</span><span class="live-clock-date" id="zad-live-date">جاري تحديث التاريخ</span></div>
 <header class="hero"><div class="hero-photo-layer" aria-hidden="true"><img id="hero-photo-a" class="is-active" src="https://commons.wikimedia.org/wiki/Special:FilePath/Kaaba%2C_Masjid_Al-Haram%2C_Mecca%2C_Saudi_Arabia_-_panoramio.jpg?width=1600" alt=""><img id="hero-photo-b" src="" alt=""></div><div class="brand">زاد الخير</div><p class="tag">ذكرٌ يطمئنّ به القلب، وخيرٌ نرجو به رضا الله</p><p class="dua-request" id="saudi-dua-request" hidden>من فضلكم، دعوة خير في ظهر الغيب لأخي عايض، ولكم بالمثل</p>
@@ -2082,7 +2091,7 @@ body.zad-dark .zad-personal-photo-change{background:#263640;color:#d7eafa;border
 </div>
 
 <nav class="nav" aria-label="أقسام الموقع">
-<button class="active" data-page="home">الرئيسية</button><button data-page="morning">أذكار الصباح</button><button data-page="evening">أذكار المساء</button><button data-page="hisn">حصن المسلم</button><button data-page="parents">برّ الوالدين</button><button data-page="prayer">بعد الصلاة</button><button data-page="sleep">قبل النوم</button><button data-page="duas">الأدعية</button><button data-page="names">الأسماء الحسنى</button><button data-page="tasbeeh">التسبيح</button><button data-page="khair">باب الخير</button><button data-page="tracker">متابعتي</button><button data-page="prayer-times">مواقيت الصلاة</button><button data-page="quran">القرآن الكريم</button><button data-page="qibla">القبلة</button><button data-page="khatma">الختمة</button><button data-page="calendar">الرزنامة</button><button data-page="settings">⚙️ الإعدادات</button>
+<button class="active" data-page="home">الرئيسية</button><button data-page="hadith">مكتبة الحديث</button><button data-page="morning">أذكار الصباح</button><button data-page="evening">أذكار المساء</button><button data-page="hisn">حصن المسلم</button><button data-page="parents">برّ الوالدين</button><button data-page="prayer">بعد الصلاة</button><button data-page="sleep">قبل النوم</button><button data-page="duas">الأدعية</button><button data-page="names">الأسماء الحسنى</button><button data-page="tasbeeh">التسبيح</button><button data-page="khair">باب الخير</button><button data-page="tracker">متابعتي</button><button data-page="prayer-times">مواقيت الصلاة</button><button data-page="quran">القرآن الكريم</button><button data-page="qibla">القبلة</button><button data-page="khatma">الختمة</button><button data-page="calendar">الرزنامة</button><button data-page="settings">⚙️ الإعدادات</button>
 </nav>
 <main>
 <section class="view active" id="home">
@@ -2342,12 +2351,28 @@ body.zad-dark .zad-personal-photo-change{background:#263640;color:#d7eafa;border
   <p>برّ الوالدين ليس كلمات تُقال فقط؛ هو دعاء صادق، وإحسان، ورحمة، ووفاء في حياتهما وبعد وفاتهما.</p>
  </div>
 </section>
+
+<section class="view" id="hadith">
+ <div class="card">
+  <h2>📚 مكتبة الحديث النبوي</h2>
+  <p class="muted">أحاديث مع المصدر والراوي والدرجة. لا يُعرض للزوار إلا ما تمّت مراجعته واعتماده للنشر.</p>
+  <label for="zad-hadith-search">ابحث في نص الحديث أو المصدر أو الراوي</label>
+  <input id="zad-hadith-search" type="search" placeholder="اكتب كلمة للبحث…" autocomplete="off">
+  <label for="zad-hadith-category">التصنيف</label>
+  <select id="zad-hadith-category">
+   <option value="all">كل التصنيفات</option><option value="general">عام</option><option value="faith">الإيمان</option><option value="worship">العبادات</option><option value="manners">الأخلاق والآداب</option><option value="family">الأسرة</option><option value="knowledge">العلم</option>
+  </select>
+  <div class="actions"><button id="zad-hadith-reload" type="button">تحديث المكتبة</button></div>
+  <p id="zad-hadith-status" class="muted" role="status" aria-live="polite">جاري التحضير…</p>
+  <div id="zad-hadith-list" class="zad-hadith-list"></div>
+ </div>
+</section>
 </main>
 <footer>زاد الخير • نسأل الله القبول والإخلاص • المحتوى قابل للمراجعة والتطوير<br><a href="./privacy-policy.html">سياسة الخصوصية</a> • <a href="mailto:97976262sa@gmail.com">اتصل بنا</a></footer>
 <!-- مكتبة الختمة الجماعية تتحمّل عند طلب استعمالها فقط -->
 <script src="./supabase-config.js"></script>
 <script src="./native-notifications.js"></script>
-<script src="./extra-features.js"></script>
+<script src="./extra-features.js"></script>\n<script src="./hadith-library.js"></script>
 <script>
 (()=>{const $=s=>document.querySelector(s);let count=Number(localStorage.getItem('zad-count')||0);function show(id){document.querySelectorAll('.view').forEach(x=>x.classList.toggle('active',x.id===id));document.querySelectorAll('.nav button').forEach(x=>x.classList.toggle('active',x.dataset.page===id));history.replaceState(null,'','#'+id);window.scrollTo(0,0);if(id==='morning'||id==='evening')document.querySelector('#'+id+' .dhikr-start-btn')?.click()}document.querySelectorAll('[data-page]').forEach(b=>b.onclick=()=>show(b.dataset.page));document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>show(b.dataset.go));document.querySelectorAll('.home-shortcuts [data-go]').forEach(tile=>{tile.setAttribute('role','button');tile.setAttribute('tabindex','0');tile.addEventListener('keydown',event=>{if(event.key==='Enter'||event.key===' '){event.preventDefault();show(tile.dataset.go)}})});function paint(){$('#count').textContent=count;localStorage.setItem('zad-count',count)}$('#add').onclick=()=>{count++;paint()};$('#minus').onclick=()=>{count=Math.max(0,count-1);paint()};$('#reset').onclick=()=>{count=0;paint()};const zikrNames=['سبحان الله','الحمد لله','الله أكبر','لا إله إلا الله','سبحان الله وبحمده','سبحان الله العظيم','أستغفر الله وأتوب إليه','لا حول ولا قوة إلا بالله','اللهم صل وسلم على نبينا محمد'];let ni=Math.max(0,Math.min(zikrNames.length-1,Number(localStorage.getItem('zad-zikr-index')||0)));const zikrLabel=document.getElementById('zikrLabel'),changeZikr=document.getElementById('change');if(zikrLabel)zikrLabel.textContent=zikrNames[ni];if(changeZikr){changeZikr.onclick=null;changeZikr.addEventListener('click',event=>{event.preventDefault();ni=(ni+1)%zikrNames.length;if(zikrLabel)zikrLabel.textContent=zikrNames[ni];count=0;paint();localStorage.setItem('zad-zikr-index',String(ni));changeZikr.setAttribute('aria-label','الذكر الحالي: '+zikrNames[ni]);});};document.querySelectorAll('[data-task]').forEach(c=>{c.checked=localStorage.getItem('zad-task-'+c.dataset.task)==='1';c.onchange=()=>localStorage.setItem('zad-task-'+c.dataset.task,c.checked?'1':'0')});
 function createDailyDhikrProgress(id,storage,now=()=>new Date()){
