@@ -23,7 +23,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: athar-local-rls-${{ github.event.pull_request.number || github.ref }}
+  group: athar-local-rls-${{ github.repository }}
   cancel-in-progress: true
 
 jobs:
