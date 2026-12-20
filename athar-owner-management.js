@@ -4,6 +4,7 @@
   const $ = (selector, root=document) => root.querySelector(selector);
   let role = null;
   let busy = false;
+  let editingItemId = null;
   const esc = value => String(value ?? '');
   const make = (tag, cls, value) => {
     const node = document.createElement(tag);
@@ -45,7 +46,7 @@
           <input id="athar-new-url" type="url" maxlength="2000" placeholder="https://...">
           <label for="athar-new-reference">المرجع / بيانات التوثيق</label>
           <textarea id="athar-new-reference" maxlength="3000" rows="3"></textarea>
-          <button type="submit" id="athar-owner-save">حفظ كمسودة</button>
+          <div class="athar-management-actions"><button type="submit" id="athar-owner-save">حفظ كمسودة</button><button type="button" id="athar-owner-cancel-edit" hidden>إلغاء التعديل</button></div>
         </form>
       </div>
       <div id="athar-review-note-wrap" hidden>
@@ -99,6 +100,23 @@
           field('نوع المحتوى', item.content_type), field('المصدر', item.source_name),
           field('الرابط', item.source_url), field('المرجع', item.reference_text));
         if (role === 'owner' && ['draft','changes_requested'].includes(item.status)) {
+          const edit = make('button', 'athar-management-action', 'تعديل المحتوى');
+          edit.type = 'button';
+          edit.addEventListener('click', () => {
+            editingItemId = item.id;
+            $('#athar-new-title').value = item.title || '';
+            $('#athar-new-body').value = item.body || '';
+            $('#athar-new-category').value = item.category || '';
+            $('#athar-new-type').value = item.content_type || 'benefit';
+            $('#athar-new-source').value = item.source_name || '';
+            $('#athar-new-url').value = item.source_url || '';
+            $('#athar-new-reference').value = item.reference_text || '';
+            $('#athar-owner-save').textContent = 'حفظ التعديلات كمسودة';
+            $('#athar-owner-cancel-edit').hidden = false;
+            $('#athar-new-title').focus();
+            setStatus('تعدّل في المحتوى، وبعد الحفظ تنجم ترسلو للمراجعة من جديد.');
+          });
+          card.append(edit);
           const submit = make('button', 'athar-management-action', 'إرسال للمراجعة');
           submit.type = 'button';
           submit.addEventListener('click', async () => {
@@ -182,6 +200,14 @@
     body.zad-dark .athar-editor-form input,body.zad-dark .athar-editor-form textarea,body.zad-dark .athar-editor-form select,body.zad-dark .athar-review-note{background:#1e3039;color:#f0f5f1;border-color:#526572}
   `;
   document.head.append(style);
+  document.addEventListener('click', event => {
+    if (event.target?.id !== 'athar-owner-cancel-edit') return;
+    editingItemId = null;
+    $('#athar-owner-create')?.reset();
+    $('#athar-owner-save').textContent = 'حفظ كمسودة';
+    event.target.hidden = true;
+    setStatus('تم إلغاء التعديل.');
+  });
   document.addEventListener('submit', async event => {
     if (event.target?.id !== 'athar-owner-create') return;
     event.preventDefault();
@@ -197,12 +223,18 @@
         category:value('athar-new-category'), content_type:value('athar-new-type'),
         source_name:value('athar-new-source') || null, source_url:value('athar-new-url') || null,
         reference_text:value('athar-new-reference') || null,
-        author_id:userData.user.id, status:'draft'
+        author_id:userData.user.id, status:'draft', approved_by:null, approved_at:null, published_at:null,
+        updated_at:new Date().toISOString()
       };
-      const { error } = await client.from('athar_items').insert(payload);
-      if (error) throw error;
+      const result = editingItemId
+        ? await client.from('athar_items').update(payload).eq('id', editingItemId).eq('author_id', userData.user.id)
+        : await client.from('athar_items').insert(payload);
+      if (result.error) throw result.error;
+      editingItemId = null;
       event.target.reset();
-      setStatus('تم حفظ المسودة. ما زالت غير منشورة وتحتاج إرسالها للمراجعة.');
+      $('#athar-owner-save').textContent = 'حفظ كمسودة';
+      $('#athar-owner-cancel-edit').hidden = true;
+      setStatus('تم حفظ المحتوى كمسودة. ما زال غير منشور ويحتاج إرسالاً جديداً للمراجعة.');
       await load();
     } catch (error) { setStatus('تعذّر حفظ المسودة: ' + (error.message || 'خطأ غير معروف')); }
     finally { button.disabled = false; }
