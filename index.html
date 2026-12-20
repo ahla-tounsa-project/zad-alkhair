@@ -2791,9 +2791,7 @@ async function scheduleNativePrayerAlerts(){
   // Schedule the native full adhan independently of notification permission.
   // Android exact alarms + the foreground playback service must not be blocked
   // by the optional local-notification permission/channel.
-  if(adhanMode.value==='audio'&&Native){
-   await Native.schedule({times:JSON.stringify(times.map(x=>({hour:x.hour,minute:x.minute}))),sound:adhanSound.value,timezone:prayerTimezone});
-  }else if(Native){await Native.cancel();}
+  const nativeAlarms=[];
   let permission={display:'denied'};
   try{if(Local)permission=await Local.checkPermissions();}catch(permissionError){console.warn('تعذّر التحقق من إذن إشعارات زاد الخير',permissionError);}
   if(permission.display!=='granted'){
@@ -2843,6 +2841,7 @@ async function scheduleNativePrayerAlerts(){
     const at=cityLocalToDate(day.getUTCFullYear(),day.getUTCMonth()+1,day.getUTCDate(),hm[0],hm[1]);
     const prayerId=81001+dayOffset*10+prayerIndex;
     const beforeId=81101+dayOffset*10+prayerIndex;
+    if(at>now)nativeAlarms.push({id:dayOffset*5+prayerIndex,prayerId:prayerIndex,at:at.getTime()});
     if(adhanMode.value==='notice'&&at>now){
      alerts.push({id:prayerId,title:'حان وقت صلاة '+prayerNames[x.key],body:'حيّ على الصلاة • زاد الخير',schedule:{at,allowWhileIdle:true},channelId:'zad-prayer-alerts',isExactNotification:true,extra:{prayer:x.key,type:'prayer'}});
     }
@@ -2854,6 +2853,9 @@ async function scheduleNativePrayerAlerts(){
     }
    }
   });
+  if(adhanMode.value==='audio'&&Native){
+   await Native.schedule({times:JSON.stringify(nativeAlarms),sound:adhanSound.value});
+  }else if(Native){await Native.cancel();}
   if(alerts.length)await Local.schedule({notifications:alerts});
   const beforeCount=alerts.filter(x=>x.extra?.type==='before').length;
   const tomorrowNote=tomorrowTimings?'لليوم والغد':'لليوم فقط؛ تعذّر جلب مواقيت الغد';
