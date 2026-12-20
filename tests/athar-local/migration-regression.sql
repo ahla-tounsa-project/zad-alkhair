@@ -69,6 +69,13 @@ begin
   exception when insufficient_privilege then null;
   end;
 end $$;
+  -- Ordinary authenticated users must not be able to invoke the SECURITY DEFINER review RPC.
+  begin
+    perform public.athar_review_item('41000000-0000-4000-8000-000000000003','approve','ordinary user attempt');
+    raise exception 'FAIL: ordinary user invoked reviewer RPC';
+  exception when insufficient_privilege then null;
+  end;
+end $;
 reset role;
 
 -- An anonymous Auth session cannot use an owner-looking app_metadata claim.
