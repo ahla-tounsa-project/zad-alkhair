@@ -77,7 +77,7 @@ console.log(`Hadith safeguards passed; Athar cards checked: ${athar.items.length
 const ownerAuth = readFileSync('athar-owner-auth.js', 'utf8');
 assert.ok(ownerAuth.includes("storageKey: 'zad-athar-owner-auth-v1'"));
 assert.ok(ownerAuth.includes("signInWithPassword"));
-assert.ok(ownerAuth.includes("user.app_metadata"));
+assert.ok(ownerAuth.includes("user?.app_metadata?.athar_role"), 'Authorization must use trusted app_metadata role');
 assert.ok(ownerAuth.includes("auth.auth.getSession()"), 'Check whether an admin session exists before validation');
 assert.ok(ownerAuth.includes("auth.auth.getUser()"), 'Persisted sessions must be revalidated with Auth');
 assert.ok(ownerAuth.includes("if (data.user) await acceptUser(data.user)"), 'Only the Auth-verified user may be authorized');
