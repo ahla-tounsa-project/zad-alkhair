@@ -142,9 +142,13 @@
 
     try {
       const auth = await getClient();
-      const { data, error } = await auth.auth.getUser();
-      if (error) throw error;
-      if (data.user) await acceptUser(data.user);
+      const { data: sessionData, error: sessionError } = await auth.auth.getSession();
+      if (sessionError) throw sessionError;
+      if (sessionData.session) {
+        const { data, error } = await auth.auth.getUser();
+        if (error) throw error;
+        if (data.user) await acceptUser(data.user);
+      }
     } catch (error) {
       status(error?.message || 'تعذّر التحقق من الجلسة المحفوظة.', true);
     }
