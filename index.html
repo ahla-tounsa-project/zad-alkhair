@@ -2209,7 +2209,16 @@ body.zad-dark .zad-personal-photo-change{background:#263640;color:#d7eafa;border
 <div class="card"><h2>الأدوات</h2><p class="muted">أدوات مساعدة تستعملها وقت الحاجة.</p>
 <div class="tiles tools-grid">
 <div class="tile" data-go="tasbeeh" role="button" tabindex="0"><span class="shortcut-icon" aria-hidden="true">📿</span><span>المسبحة الإلكترونية</span><p class="muted">عدّ التسبيحات واختر الذكر والهدف اليومي.</p></div>
+<div class="tile" data-go="hadith-library" role="button" tabindex="0"><span class="shortcut-icon" aria-hidden="true">📖</span><span>مكتبة الحديث</span><p class="muted">أحاديث من رياض الصالحين بعد المراجعة العلمية.</p></div>
 </div></div></section>
+<section class="view" id="hadith-library">
+ <div class="card hadith-library-card">
+  <h2>📖 مكتبة الحديث — رفيق الحديث</h2>
+  <p class="muted">مجموعة من رياض الصالحين، مع فصل نص الحديث عن الشرح وبيان المراجع وحالة المراجعة.</p>
+  <p id="hadith-library-status" class="hadith-library-status" role="status" aria-live="polite">جاري التثبت من توفر الأحاديث المعتمدة...</p>
+  <div id="hadith-library-list" class="hadith-library-list"></div>
+ </div>
+</section>
 <section class="view" id="tasbeeh"><div class="card rosary-card"><h2>📿 السبحة الإلكترونية</h2><p id="zikrLabel" class="rosary-zikr">سبحان الله</p><div class="rosary-shell"><div class="rosary-screen"><span class="rosary-caption">عدد التسبيحات</span><div class="counter" id="count">0</div><span class="rosary-unit">تسبيحة</span></div><button class="big rosary-button" id="add" type="button" aria-label="اضغط للتسبيح"><span>●</span><b>سبّح</b></button></div><div class="rosary-actions actions"><button id="minus" type="button">− أنقص</button><button id="reset" type="button">↺ تصفير</button><button id="change" type="button">✧ غيّر الذكر</button></div><p class="muted">اضغط على زرّ السبحة لكل تسبيحة. العدّاد يحفظ العدد على جهازك.</p><div class="zad-tasbeeh-goal">
  <label for="zad-tasbeeh-goal-select">هدفك للتسبيح</label>
  <select id="zad-tasbeeh-goal-select"><option value="33">33 تسبيحة</option><option value="100" selected>100 تسبيحة</option><option value="500">500 تسبيحة</option><option value="1000">1000 تسبيحة</option></select>
@@ -2365,7 +2374,7 @@ body.zad-dark .zad-personal-photo-change{background:#263640;color:#d7eafa;border
 <script src="./native-notifications.js"></script>
 <script src="./extra-features.js"></script>
 <script>
-(()=>{const $=s=>document.querySelector(s);let count=Number(localStorage.getItem('zad-count')||0);function show(id){document.querySelectorAll('.view').forEach(x=>x.classList.toggle('active',x.id===id));document.querySelectorAll('.nav button').forEach(x=>x.classList.toggle('active',x.dataset.page===(id==='tasbeeh'?'tools':id)));history.replaceState(null,'','#'+id);window.scrollTo(0,0);if(id==='morning'||id==='evening')document.querySelector('#'+id+' .dhikr-start-btn')?.click()}document.querySelectorAll('[data-page]').forEach(b=>b.onclick=()=>show(b.dataset.page));document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>show(b.dataset.go));document.querySelectorAll('.home-shortcuts [data-go],#tools [data-go]').forEach(tile=>{tile.setAttribute('role','button');tile.setAttribute('tabindex','0');tile.addEventListener('keydown',event=>{if(event.key==='Enter'||event.key===' '){event.preventDefault();show(tile.dataset.go)}})});function paint(){$('#count').textContent=count;localStorage.setItem('zad-count',count)}$('#add').onclick=()=>{count++;paint()};$('#minus').onclick=()=>{count=Math.max(0,count-1);paint()};$('#reset').onclick=()=>{count=0;paint()};const zikrNames=['سبحان الله','الحمد لله','الله أكبر','لا إله إلا الله','سبحان الله وبحمده','سبحان الله العظيم','أستغفر الله وأتوب إليه','لا حول ولا قوة إلا بالله','اللهم صل وسلم على نبينا محمد'];let ni=Math.max(0,Math.min(zikrNames.length-1,Number(localStorage.getItem('zad-zikr-index')||0)));const zikrLabel=document.getElementById('zikrLabel'),changeZikr=document.getElementById('change');if(zikrLabel)zikrLabel.textContent=zikrNames[ni];if(changeZikr){changeZikr.onclick=null;changeZikr.addEventListener('click',event=>{event.preventDefault();ni=(ni+1)%zikrNames.length;if(zikrLabel)zikrLabel.textContent=zikrNames[ni];count=0;paint();localStorage.setItem('zad-zikr-index',String(ni));changeZikr.setAttribute('aria-label','الذكر الحالي: '+zikrNames[ni]);});};document.querySelectorAll('[data-task]').forEach(c=>{c.checked=localStorage.getItem('zad-task-'+c.dataset.task)==='1';c.onchange=()=>localStorage.setItem('zad-task-'+c.dataset.task,c.checked?'1':'0')});
+(()=>{const $=s=>document.querySelector(s);let count=Number(localStorage.getItem('zad-count')||0);function show(id){document.querySelectorAll('.view').forEach(x=>x.classList.toggle('active',x.id===id));document.querySelectorAll('.nav button').forEach(x=>x.classList.toggle('active',x.dataset.page===((id==='tasbeeh'||id==='hadith-library')?'tools':id)));history.replaceState(null,'','#'+id);window.scrollTo(0,0);if(id==='morning'||id==='evening')document.querySelector('#'+id+' .dhikr-start-btn')?.click()}document.querySelectorAll('[data-page]').forEach(b=>b.onclick=()=>show(b.dataset.page));document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>show(b.dataset.go));document.querySelectorAll('.home-shortcuts [data-go],#tools [data-go]').forEach(tile=>{tile.setAttribute('role','button');tile.setAttribute('tabindex','0');tile.addEventListener('keydown',event=>{if(event.key==='Enter'||event.key===' '){event.preventDefault();show(tile.dataset.go)}})});function paint(){$('#count').textContent=count;localStorage.setItem('zad-count',count)}$('#add').onclick=()=>{count++;paint()};$('#minus').onclick=()=>{count=Math.max(0,count-1);paint()};$('#reset').onclick=()=>{count=0;paint()};const zikrNames=['سبحان الله','الحمد لله','الله أكبر','لا إله إلا الله','سبحان الله وبحمده','سبحان الله العظيم','أستغفر الله وأتوب إليه','لا حول ولا قوة إلا بالله','اللهم صل وسلم على نبينا محمد'];let ni=Math.max(0,Math.min(zikrNames.length-1,Number(localStorage.getItem('zad-zikr-index')||0)));const zikrLabel=document.getElementById('zikrLabel'),changeZikr=document.getElementById('change');if(zikrLabel)zikrLabel.textContent=zikrNames[ni];if(changeZikr){changeZikr.onclick=null;changeZikr.addEventListener('click',event=>{event.preventDefault();ni=(ni+1)%zikrNames.length;if(zikrLabel)zikrLabel.textContent=zikrNames[ni];count=0;paint();localStorage.setItem('zad-zikr-index',String(ni));changeZikr.setAttribute('aria-label','الذكر الحالي: '+zikrNames[ni]);});};document.querySelectorAll('[data-task]').forEach(c=>{c.checked=localStorage.getItem('zad-task-'+c.dataset.task)==='1';c.onchange=()=>localStorage.setItem('zad-task-'+c.dataset.task,c.checked?'1':'0')});
 function createDailyDhikrProgress(id,storage,now=()=>new Date()){
  const localDay=()=>{const d=now();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
  let day=localDay(),key='zad-'+id+'-counts-v9-'+day;
@@ -5022,5 +5031,62 @@ html[data-theme="dark"] .dhikr-focus-card .arabic{color:#f0e7d5!important}
   deferredPrompt=null;
   hide();
  });
+})();
+</script>
+
+<style id="zad-hadith-library-v1">
+.hadith-library-card>h2{color:#285b43}
+.hadith-library-status{padding:14px;border:1px solid #e3e9df;border-radius:13px;background:#f6f8f3;color:#52665a;line-height:1.9}
+.hadith-library-list{display:grid;gap:12px;margin-top:14px}
+.hadith-library-item{padding:16px;border:1px solid #e1e8df;border-radius:15px;background:#fff}
+.hadith-library-item .hadith-text{font:700 23px/2 Amiri,serif;color:#244b37;text-align:center;margin:4px 0 14px}
+.hadith-library-meta{font-size:13px;line-height:1.9;color:#617267;margin:5px 0}
+.hadith-library-meta strong{color:#315a43}
+body.zad-dark .hadith-library-status{background:#263a32;border-color:#40594b;color:#e3eee6}
+body.zad-dark .hadith-library-item{background:#24372f;border-color:#40594b}
+body.zad-dark .hadith-library-item .hadith-text{color:#e7f0e9}
+body.zad-dark .hadith-library-meta,body.zad-dark .hadith-library-meta strong{color:#d1e1d5}
+@media(max-width:480px){.hadith-library-item{padding:12px}.hadith-library-item .hadith-text{font-size:21px}}
+</style>
+
+<script id="zad-hadith-library-loader-v1">
+/* لا تعرض مكتبة الحديث إلا المواد التي تحمل اعتماداً تحريرياً صريحاً */
+(async function initHadithLibrary(){
+ const status=document.getElementById('hadith-library-status');
+ const list=document.getElementById('hadith-library-list');
+ if(!status||!list)return;
+ const setStatus=message=>{status.textContent=message;};
+ const addMeta=(card,label,value)=>{
+  if(value===undefined||value===null||value==='')return;
+  const line=document.createElement('p');line.className='hadith-library-meta';
+  const strong=document.createElement('strong');strong.textContent=label+' ';
+  line.append(strong,document.createTextNode(String(value)));card.append(line);
+ };
+ try{
+  const response=await fetch('./data/hadith-library.v1.json',{cache:'no-store'});
+  if(!response.ok)throw new Error('library_unavailable');
+  const data=await response.json();
+  const collectionReady=['reviewed','ready_for_app'].includes(data?.collection?.publication_state);
+  const approved=collectionReady&&Array.isArray(data.items)
+   ?data.items.filter(item=>item?.editorial?.status==='approved'&&item.editorial.reviewer_role==='qualified_hadith_reviewer'&&item.editorial.reviewed_on&&item.arabic_text&&item.riyad_reference?.number)
+   :[];
+  if(!approved.length){
+   setStatus('المكتبة قيد الإعداد والمراجعة العلمية. لم ننشر أي حديث بعد؛ وستُضاف الأحاديث تدريجياً بعد التثبت من النص والمراجع واعتمادها.');
+   return;
+  }
+  setStatus('الأحاديث المعروضة هنا اجتازت حالة الاعتماد التحريري المسجلة في ملف المكتبة.');
+  approved.forEach(item=>{
+   const card=document.createElement('article');card.className='hadith-library-item';
+   const text=document.createElement('p');text.className='hadith-text';text.lang='ar';text.dir='rtl';text.textContent=item.arabic_text;card.append(text);
+   addMeta(card,'الراوي:',item.narrator);
+   addMeta(card,'رياض الصالحين:',item.riyad_reference.number+' — '+item.riyad_reference.chapter);
+   (Array.isArray(item.source_references)?item.source_references:[]).forEach(source=>addMeta(card,'المصدر:',source.collection+' — '+source.reference));
+   if(item.grading)addMeta(card,'الدرجة:',item.grading.grade+' — '+item.grading.attribution);
+   addMeta(card,'تاريخ المراجعة:',item.editorial.reviewed_on);
+   list.append(card);
+  });
+ }catch(error){
+  setStatus('تعذّر تحميل ملف المكتبة حالياً. عاود المحاولة وقت يتوفر الاتصال.');
+ }
 })();
 </script>
