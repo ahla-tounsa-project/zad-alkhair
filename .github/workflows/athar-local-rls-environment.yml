@@ -1,6 +1,13 @@
 name: Athar local RLS environment check
 
 on:
+  push:
+    branches: ["security-review-free-2026-12-20"]
+    paths:
+      - "docs/ATHAR_RLS_TEST_PLAN.md"
+      - "docs/ATHAR_SECURITY_DESIGN.md"
+      - "docs/ATHAR_OWNER_AUTH_PLAN.md"
+      - ".github/workflows/athar-local-rls-environment.yml"
   pull_request:
     branches: ["main"]
     paths:
