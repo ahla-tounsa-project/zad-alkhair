@@ -49,31 +49,10 @@ jobs:
           ZAD_VERSION_CODE: ${{ github.run_number }}
           ZAD_VERSION_NAME: 1.0.${{ github.run_number }}
         run: |
-          python3 - <<'PY'
-          import os
-          from pathlib import Path
-
-          path = Path("android/app/build.gradle")
-          lines = path.read_text(encoding="utf-8").splitlines()
-          version_code = int(os.environ["ZAD_VERSION_CODE"])
-          version_name = os.environ["ZAD_VERSION_NAME"]
-          code_count = 0
-          name_count = 0
-          for index, line in enumerate(lines):
-              stripped = line.strip()
-              if stripped.startswith("versionCode "):
-                  lines[index] = f"        versionCode {version_code}"
-                  code_count += 1
-              elif stripped.startswith("versionName "):
-                  lines[index] = f'        versionName "{version_name}"'
-                  name_count += 1
-          if code_count != 1 or name_count != 1:
-              raise SystemExit(
-                  f"Expected one versionCode and versionName; found {code_count} and {name_count}."
-              )
-          path.write_text("\n".join(lines) + "\n", encoding="utf-8")
-          print(f"Configured Google Play versionCode={version_code}, versionName={version_name}")
-          PY
+          sed -i "s/versionCode 1/versionCode ${ZAD_VERSION_CODE}/; s/versionName \\\"1.0\\\"/versionName \\\"${ZAD_VERSION_NAME}\\\"/" android/app/build.gradle
+          grep -q "versionCode ${ZAD_VERSION_CODE}" android/app/build.gradle
+          grep -q "versionName \\\"${ZAD_VERSION_NAME}\\\"" android/app/build.gradle
+          echo "Google Play version: ${ZAD_VERSION_NAME} (${ZAD_VERSION_CODE})"
       - name: Apply Zad Alkhair launcher icon
         run: |
           python3 -m pip install --quiet cairosvg pillow
