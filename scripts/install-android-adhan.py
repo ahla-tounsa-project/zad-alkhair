@@ -195,8 +195,18 @@ public class PrayerAlarmReceiver extends BroadcastReceiver {
 ''',encoding="utf-8")
 (java/"PrayerBootReceiver.java").write_text(r'''package org.zadalkhair.app;
 import android.content.*;
+import android.util.Log;
 public class PrayerBootReceiver extends BroadcastReceiver {
- @Override public void onReceive(Context c,Intent i){PrayerAlarmReceiver.restore(c);}
+ private static final String TAG="ZadPrayerRestore";
+ @Override public void onReceive(Context c,Intent i) {
+  String action=i==null?"unknown":i.getAction();
+  try {
+   PrayerAlarmReceiver.restore(c);
+   Log.i(TAG,"Prayer alarm restore requested after "+action);
+  } catch(RuntimeException e) {
+   Log.e(TAG,"Prayer alarm restore failed after "+action,e);
+  }
+ }
 }
 ''',encoding="utf-8")
 (java/"AdhanPlaybackService.java").write_text(r'''package org.zadalkhair.app;
@@ -256,7 +266,11 @@ if 'AdhanPlaybackService' not in s:
  s=s.replace('    </application>','''        <service android:name=".AdhanPlaybackService" android:exported="false" android:foregroundServiceType="mediaPlayback" />
         <receiver android:name=".PrayerAlarmReceiver" android:enabled="true" android:exported="false" />
         <receiver android:name=".PrayerBootReceiver" android:enabled="true" android:exported="true">
-            <intent-filter><action android:name="android.intent.action.BOOT_COMPLETED" /></intent-filter>
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
+                <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
+                <action android:name="android.app.action.SCHEDULE_EXACT_ALARM_PERMISSION_STATE_CHANGED" />
+            </intent-filter>
         </receiver>
     </application>''')
 manifest.write_text(s,encoding="utf-8")
