@@ -34,7 +34,7 @@
  if(goalSelect){goalSelect.value=safe(goalKey,'100');goalSelect.addEventListener('change',()=>{save(goalKey,goalSelect.value);renderTasbeeh();});}
  const add=$('add'),minus=$('minus'),reset=$('reset');
  add?.addEventListener('click',()=>{dailyDelta(1);setTimeout(renderTasbeeh,0);});
- minus?.addEventListener('click',()=>{dailyDelta(-1);setTimeout(renderTasbeeh,0);});
+ minus?.addEventListener('click',()=>{if(count()>0)dailyDelta(-1);setTimeout(renderTasbeeh,0);});
  reset?.addEventListener('click',()=>{dailyDelta(-count());setTimeout(renderTasbeeh,0);});
  loadDaily();renderTasbeeh();setTimeout(renderTasbeeh,0);
  const dhikrs=['سبحان الله وبحمده','الحمد لله','لا إله إلا الله','الله أكبر','أستغفر الله','سبحان الله العظيم'];
