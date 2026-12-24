@@ -1129,7 +1129,7 @@ body{font-size:17px!important}
 .hero-photo-layer:after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,rgba(4,24,20,.48),rgba(4,24,20,.22) 48%,rgba(4,24,20,.48));z-index:2}
 .hero-photo-layer img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 48%;opacity:0;transform:scale(1.035);transition:opacity 1800ms ease;filter:saturate(1.05)}
 .hero-photo-layer img.is-active{opacity:1;animation:zadSacredKenBurns 9s ease-in-out both}
-@keyframes zadSacredKenBurns{0%{transform:scale(1.035)}100%{transform:scale(1.12)}}
+@keyframes zadSacredKenBurns{0%{transform:scale(1.025) translate3d(0,0,0)}50%{transform:scale(1.055) translate3d(-1.2%,.5%,0)}100%{transform:scale(1.085) translate3d(1.2%,-.5%,0)}}
 .hero .brand,.hero .tag,.hero .dua-request{position:relative;z-index:3}
 @media(prefers-reduced-motion:reduce){.hero-photo-layer img,.hero-photo-layer img.is-active{transition:none;animation:none;transform:none}}
 
@@ -4072,7 +4072,7 @@ header.hero .tag{
  const second=document.getElementById('hero-photo-b');
  if(!first||!second)return;
  let index=0,active=first,inactive=second,busy=false;
- const schedule=()=>window.setTimeout(rotate,8500);
+ const schedule=()=>window.setTimeout(rotate,6000);
  function rotate(){
   if(busy)return;
   busy=true;
