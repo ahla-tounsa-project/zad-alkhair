@@ -5008,3 +5008,60 @@ html[data-theme="dark"] .dhikr-focus-card .arabic{color:#f0e7d5!important}
  });
 })();
 </script>
+
+
+<!-- هوية زاد الخير البصرية: الأسود الفحمي والذهبي -->
+<style id="zad-black-gold-identity">
+:root{
+ --green:#c9a45c;--gold:#e0bd72;--paper:#111214;--ink:#f1eadb;
+ --zad-bg:#111214;--zad-surface:#1c1d20;--zad-surface-2:#252629;
+ --zad-border:#51432c;--zad-muted:#c2b9a8;--zad-gold:#e0bd72;
+ color-scheme:dark;
+}
+html,body{background:var(--zad-bg)!important;color:var(--ink)!important}
+body{background-image:radial-gradient(ellipse at 50% 0%,#3a2b17 0%,transparent 48%)!important}
+.hero{
+ position:relative;isolation:isolate;overflow:hidden;
+ background:linear-gradient(135deg,#090a0b 0%,#211a10 55%,#090a0b 100%)!important;
+ border-bottom:1px solid #8d6b32;
+}
+.hero:before{
+ content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:.22;
+ background-image:repeating-linear-gradient(45deg,transparent 0 22px,#b88a3d 23px,#b88a3d 24px,transparent 25px 46px),repeating-linear-gradient(-45deg,transparent 0 22px,#b88a3d 23px,#b88a3d 24px,transparent 25px 46px);
+ mask-image:linear-gradient(to bottom,black,transparent 90%);
+}
+.hero-photo-layer{opacity:.22!important;filter:grayscale(1) sepia(.35) contrast(1.12)}
+.hero-photo-layer:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#08090bd9,#17130de8)!important}
+.brand{color:#f0cf87!important;text-shadow:0 2px 18px #000!important}
+.tag,.hero p{color:#e5d7b8!important}
+.nav{
+ background:#17181a!important;border-bottom:1px solid #66502c;
+ box-shadow:0 5px 18px #0008!important;
+}
+.nav button{background:#292a2d!important;color:#e8d8b6!important;border:1px solid #51432c!important}
+.nav button.active{background:linear-gradient(135deg,#b68a43,#e2c17b)!important;color:#17130c!important;border-color:#f0d28d!important}
+.card,.tile,.rosary-card,.modal-content,.panel,.section-card{
+ background:linear-gradient(145deg,#222326,#191a1c)!important;
+ color:#f1eadb!important;border:1px solid #51432c!important;
+ box-shadow:0 8px 24px #0005, inset 0 1px #ffffff08!important;
+}
+.card h2,.tile h2,.section-title{color:#e5c47e!important}
+p,.muted,.ref,footer{color:var(--zad-muted)!important}
+a{color:#edcb83!important}
+button,.btn,.action-button{
+ accent-color:#d6b36d;
+}
+button:not(.nav button),.btn,.action-button{
+ border-color:#806438;
+}
+input,select,textarea{
+ background:#17181a!important;color:#f1eadb!important;border-color:#695532!important;
+}
+hr{border-color:#51432c!important}
+.verse{color:#f0d28d!important}
+.ref{color:#c5a66b!important}
+footer{border-top:1px solid #51432c!important}
+@media(prefers-reduced-motion:no-preference){
+ .card,.tile,.nav button{transition:background .2s ease,border-color .2s ease,transform .2s ease}
+}
+</style>
