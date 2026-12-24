@@ -1,13 +1,20 @@
 {
- "name":"زاد الخير",
- "short_name":"زاد الخير",
- "lang":"ar",
- "dir":"rtl",
- "start_url":"./",
- "scope":"./",
- "display":"standalone",
- "background_color":"#f7f5ee",
- "theme_color":"#315f91",
- "description":"القرآن الكريم والأذكار ومواقيت الصلاة واتجاه القبلة",
- "icons":[{"src":"./icon.svg","sizes":"any","type":"image/svg+xml","purpose":"any maskable"}]
+  "name": "زاد الخير",
+  "short_name": "زاد الخير",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#111214",
+  "theme_color": "#111214",
+  "description": "القرآن الكريم والأذكار ومواقيت الصلاة واتجاه القبلة",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
 }
