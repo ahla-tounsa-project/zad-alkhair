@@ -1,5 +1,13 @@
 name: Zad Android widget build check
 on:
+  push:
+    branches: ["design/approved-black-gold-app-icon"]
+    paths:
+      - "icon.svg"
+      - "manifest.webmanifest"
+      - "index.html"
+      - "package.json"
+      - ".github/workflows/android-widget-check.yml"
   pull_request:
     branches: ["main"]
     paths:
