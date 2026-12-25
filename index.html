@@ -1129,7 +1129,7 @@ body{font-size:17px!important}
 .hero-photo-layer:after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,rgba(4,24,20,.48),rgba(4,24,20,.22) 48%,rgba(4,24,20,.48));z-index:2}
 .hero-photo-layer img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 48%;opacity:0;transform:scale(1.035);transition:opacity 1800ms ease;filter:saturate(1.05)}
 .hero-photo-layer img.is-active{opacity:1;animation:zadSacredKenBurns 9s ease-in-out both}
-@keyframes zadSacredKenBurns{0%{transform:scale(1.035)}100%{transform:scale(1.12)}}
+@keyframes zadSacredKenBurns{0%{transform:scale(1.025) translate3d(0,0,0)}50%{transform:scale(1.055) translate3d(-1.2%,.5%,0)}100%{transform:scale(1.085) translate3d(1.2%,-.5%,0)}}
 .hero .brand,.hero .tag,.hero .dua-request{position:relative;z-index:3}
 @media(prefers-reduced-motion:reduce){.hero-photo-layer img,.hero-photo-layer img.is-active{transition:none;animation:none;transform:none}}
 
@@ -2032,7 +2032,6 @@ body.zad-dark .zad-personal-photo-change{background:#263640;color:#d7eafa;border
 @media(max-width:480px){#hisn .hisn-reader-wrap{height:75vh;min-height:520px}}
 </style>
 <style id="zad-extra-features-style">
-.zad-home-widget{background:linear-gradient(145deg,#f4faf5,#fff)!important;border:1px solid #dbe9dd!important}
 .zad-widget-head,.zad-widget-row{display:flex;align-items:center;justify-content:space-between;gap:12px}
 .zad-widget-head{font-weight:900;color:#236747}.zad-widget-chip{font-size:11px;background:#e4f1e6;padding:5px 9px;border-radius:30px}
 .zad-widget-dhikr{font:800 22px/1.8 Amiri,serif!important;text-align:center;color:#235c42;margin:14px 0}
@@ -2082,21 +2081,11 @@ body.zad-dark .zad-personal-photo-change{background:#263640;color:#d7eafa;border
 </div>
 
 <nav class="nav" aria-label="أقسام الموقع">
-<button class="active" data-page="home">الرئيسية</button><button data-page="morning">أذكار الصباح</button><button data-page="evening">أذكار المساء</button><button data-page="hisn">حصن المسلم</button><button data-page="parents">برّ الوالدين</button><button data-page="prayer">بعد الصلاة</button><button data-page="sleep">قبل النوم</button><button data-page="duas">الأدعية</button><button data-page="names">الأسماء الحسنى</button><button data-page="tasbeeh">📿 المسبحة الإلكترونية</button><button data-page="khair">باب الخير</button><button data-page="tracker">متابعتي</button><button data-page="prayer-times">مواقيت الصلاة</button><button data-page="quran">القرآن الكريم</button><button data-page="qibla">القبلة</button><button data-page="khatma">الختمة</button><button data-page="calendar">الرزنامة</button><button data-page="settings">⚙️ الإعدادات</button>
+<button class="active" data-page="home">الرئيسية</button><button data-page="morning">أذكار الصباح</button><button data-page="evening">أذكار المساء</button><button data-page="hisn">حصن المسلم</button><button data-page="parents">برّ الوالدين</button><button data-page="prayer">بعد الصلاة</button><button data-page="sleep">قبل النوم</button><button data-page="duas">الأدعية</button><button data-page="names">الأسماء الحسنى</button><button data-page="khair">باب الخير</button><button data-page="tracker">متابعتي</button><button data-page="prayer-times">مواقيت الصلاة</button><button data-page="quran">القرآن الكريم</button><button data-page="qibla">القبلة</button><button data-page="khatma">الختمة</button><button data-page="calendar">الرزنامة</button><button data-page="tools">الأدوات</button><button data-page="settings">⚙️ الإعدادات</button>
 </nav>
 <main>
 <section class="view active" id="home">
-<div class="card zad-home-widget" id="zad-home-widget" hidden>
- <div class="zad-widget-head"><span>🌿 وردك اليوم</span><span class="zad-widget-chip">زاد الخير</span></div>
- <p id="zad-widget-dhikr" class="zad-widget-dhikr">سبحان الله وبحمده</p>
- <div class="zad-widget-row"><span>تسبيحات اليوم</span><strong id="zad-widget-count">0</strong></div>
- <div class="zad-widget-progress"><span id="zad-widget-progress-fill"></span></div>
- <div class="zad-widget-row"><span>الصلاة القادمة</span><strong id="zad-widget-prayer">—</strong></div>
- <div class="zad-widget-row"><span>الوقت المتبقي</span><strong id="zad-widget-countdown">—</strong></div>
- <div class="zad-widget-actions"><button type="button" id="zad-widget-tasbeeh">📿 افتح المسبحة</button><button type="button" id="zad-widget-add">＋ تسبيحة</button></div>
- <p class="zad-widget-note">بطاقة سريعة داخل التطبيق؛ لا تعمل كودجت مستقل على شاشة Android الرئيسية.</p>
-</div>
-<div class="tiles home-shortcuts"><div class="tile" data-go="morning"><span class="shortcut-icon"><img src="https://images.pexels.com/photos/15694717/pexels-photo-15694717.jpeg?auto=compress&cs=tinysrgb&w=320&h=320&fit=crop" alt="مصحف وسبحة لأذكار الصباح" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='https://images.pexels.com/photos/9325760/pexels-photo-9325760.jpeg?auto=compress&cs=tinysrgb&w=320&h=320&fit=crop'"></span><span>أذكار الصباح</span></div><div class="tile" data-go="evening"><span class="shortcut-icon"><img src="https://alkhaleejonline.net/sites/default/files/styles/facebook_metatag/public/2026-02/ramadan_poetry_1200x675.png?h=5fb83070&itok=zKjUwOSF" alt="فانوس وسبحة" loading="lazy" decoding="async"></span><span>أذكار المساء</span></div><div class="tile" data-go="hisn"><span class="shortcut-icon"><img src="https://images.pexels.com/photos/9325760/pexels-photo-9325760.jpeg?auto=compress&cs=tinysrgb&w=320&h=320&fit=crop" alt="كتاب أذكار مفتوح لقراءة حصن المسلم" loading="lazy" decoding="async"></span><span>حصن المسلم</span></div><div class="tile" data-go="parents"><span class="shortcut-icon"><img src="https://images.pexels.com/photos/8172814/pexels-photo-8172814.jpeg?auto=compress&cs=tinysrgb&w=320&h=320&fit=crop" alt="يد ابن يمسك بيد والده المسن تعبيراً عن بر الوالدين" loading="lazy" decoding="async"></span><span>برّ الوالدين</span></div><div class="tile" data-go="prayer"><span class="shortcut-icon"><img src="https://cdn.shopify.com/s/files/1/2622/0232/files/Screenshot_2026-01-06_at_11.48.20.png?v=1767674932" alt="الدعاء ورفع اليدين" loading="lazy" decoding="async"></span><span>بعد الصلاة</span></div><div class="tile" data-go="sleep"><span class="shortcut-icon"><img src="https://www.reisereporter.de/resizer/v2/ULH3XYAQ7VABPLWUFR63EHKGNM.jpg?auth=c3ba2eaab87753f1d7271d8d2e489a7effccf18b810456366077b153d2e8ac6b&focal=2627%2C1196&height=1441&quality=70&width=1441" alt="مسجد في المساء" loading="lazy" decoding="async"></span><span>قبل النوم</span></div><div class="tile" data-go="duas"><span class="shortcut-icon"><img src="https://www.meamuk.com/cdn/shop/files/5-IslamicWallArt-MEAM-UK-LoungeRoom.jpg?v=1759227698&width=533" alt="لوحة خط عربي" loading="lazy" decoding="async"></span><span>الأدعية</span></div><div class="tile" data-go="names"><span class="shortcut-icon"><img src="https://static.semrush.com/contentshake/articles/ai-images/de7cdf15-6858-4914-a181-512e34316689/4b5a83ed-fcb1-46e3-a7b8-f6182c01dac8" alt="مصحف وسبحة" loading="lazy" decoding="async"></span><span>الأسماء الحسنى</span></div><div class="tile" data-go="tracker"><span class="shortcut-icon"><img src="https://time.now/img/Ramadan_1448_Imsakiah_and_Fasting_Times_81659c5498.jpg" alt="تقويم إسلامي" loading="lazy" decoding="async"></span><span>متابعتي</span></div><div class="tile" data-go="prayer-times"><span class="shortcut-icon"><img src="https://awsimages.detik.net.id/community/media/visual/2025/01/23/ilustrasi-masjid_43.jpeg?w=1200" alt="مئذنة عند الغروب" loading="lazy" decoding="async"></span><span>المواقيت</span></div><div class="tile" data-go="quran"><span class="shortcut-icon"><img src="https://images.pexels.com/photos/9325760/pexels-photo-9325760.jpeg?auto=compress&cs=tinysrgb&w=320&h=320&fit=crop" alt="مصحف على حامل" loading="lazy" decoding="async"></span><span>القرآن الكريم</span></div><div class="tile" data-go="qibla"><span class="shortcut-icon"><img src="https://i.pinimg.com/736x/e3/d8/98/e3d8988c67677e57776b680646411205.jpg" alt="الكعبة المشرفة" loading="lazy" decoding="async"></span><span>القبلة</span></div><div class="tile" data-go="khatma"><span class="shortcut-icon"><img src="https://images.pexels.com/photos/28823661/pexels-photo-28823661.jpeg?auto=compress&cs=tinysrgb&w=320&h=320&fit=crop" alt="مصحف للختمة" loading="lazy" decoding="async"></span><span>الختمة</span></div><div class="tile" data-go="calendar"><span class="shortcut-icon"><img src="https://time.now/img/Ramadan_1448_Imsakiah_and_Fasting_Times_81659c5498.jpg" alt="رزنامة" loading="lazy" decoding="async"></span><span>الرزنامة</span></div><div class="tile" data-go="tasbeeh"><span class="shortcut-icon"><img src="https://static.semrush.com/contentshake/articles/ai-images/de7cdf15-6858-4914-a181-512e34316689/4b5a83ed-fcb1-46e3-a7b8-f6182c01dac8" alt="مسبحة إلكترونية وحبات تسبيح" loading="lazy" decoding="async"></span><span>المسبحة الإلكترونية</span></div><div class="tile" data-go="settings"><span class="shortcut-icon"><img src="https://cdn.mos.cms.futurecdn.net/aggBr2jSDwSzVeex56iBtF.jpg" alt="الهاتف والإعدادات" loading="lazy" decoding="async"></span><span>الإعدادات</span></div></div>
+<div class="tiles home-shortcuts"><div class="tile" data-go="morning"><span class="shortcut-icon"><img src="https://images.pexels.com/photos/15694717/pexels-photo-15694717.jpeg?auto=compress&cs=tinysrgb&w=320&h=320&fit=crop" alt="مصحف وسبحة لأذكار الصباح" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='https://images.pexels.com/photos/9325760/pexels-photo-9325760.jpeg?auto=compress&cs=tinysrgb&w=320&h=320&fit=crop'"></span><span>أذكار الصباح</span></div><div class="tile" data-go="evening"><span class="shortcut-icon"><img src="https://alkhaleejonline.net/sites/default/files/styles/facebook_metatag/public/2026-02/ramadan_poetry_1200x675.png?h=5fb83070&itok=zKjUwOSF" alt="فانوس وسبحة" loading="lazy" decoding="async"></span><span>أذكار المساء</span></div><div class="tile" data-go="hisn"><span class="shortcut-icon"><img src="https://images.pexels.com/photos/9325760/pexels-photo-9325760.jpeg?auto=compress&cs=tinysrgb&w=320&h=320&fit=crop" alt="كتاب أذكار مفتوح لقراءة حصن المسلم" loading="lazy" decoding="async"></span><span>حصن المسلم</span></div><div class="tile" data-go="parents"><span class="shortcut-icon"><img src="https://images.pexels.com/photos/8172814/pexels-photo-8172814.jpeg?auto=compress&cs=tinysrgb&w=320&h=320&fit=crop" alt="يد ابن يمسك بيد والده المسن تعبيراً عن بر الوالدين" loading="lazy" decoding="async"></span><span>برّ الوالدين</span></div><div class="tile" data-go="prayer"><span class="shortcut-icon"><img src="https://cdn.shopify.com/s/files/1/2622/0232/files/Screenshot_2026-01-06_at_11.48.20.png?v=1767674932" alt="الدعاء ورفع اليدين" loading="lazy" decoding="async"></span><span>بعد الصلاة</span></div><div class="tile" data-go="sleep"><span class="shortcut-icon"><img src="https://www.reisereporter.de/resizer/v2/ULH3XYAQ7VABPLWUFR63EHKGNM.jpg?auth=c3ba2eaab87753f1d7271d8d2e489a7effccf18b810456366077b153d2e8ac6b&focal=2627%2C1196&height=1441&quality=70&width=1441" alt="مسجد في المساء" loading="lazy" decoding="async"></span><span>قبل النوم</span></div><div class="tile" data-go="duas"><span class="shortcut-icon"><img src="https://www.meamuk.com/cdn/shop/files/5-IslamicWallArt-MEAM-UK-LoungeRoom.jpg?v=1759227698&width=533" alt="لوحة خط عربي" loading="lazy" decoding="async"></span><span>الأدعية</span></div><div class="tile" data-go="names"><span class="shortcut-icon"><img src="https://static.semrush.com/contentshake/articles/ai-images/de7cdf15-6858-4914-a181-512e34316689/4b5a83ed-fcb1-46e3-a7b8-f6182c01dac8" alt="مصحف وسبحة" loading="lazy" decoding="async"></span><span>الأسماء الحسنى</span></div><div class="tile" data-go="tracker"><span class="shortcut-icon"><img src="https://time.now/img/Ramadan_1448_Imsakiah_and_Fasting_Times_81659c5498.jpg" alt="تقويم إسلامي" loading="lazy" decoding="async"></span><span>متابعتي</span></div><div class="tile" data-go="prayer-times"><span class="shortcut-icon"><img src="https://awsimages.detik.net.id/community/media/visual/2025/01/23/ilustrasi-masjid_43.jpeg?w=1200" alt="مئذنة عند الغروب" loading="lazy" decoding="async"></span><span>المواقيت</span></div><div class="tile" data-go="quran"><span class="shortcut-icon"><img src="https://images.pexels.com/photos/9325760/pexels-photo-9325760.jpeg?auto=compress&cs=tinysrgb&w=320&h=320&fit=crop" alt="مصحف على حامل" loading="lazy" decoding="async"></span><span>القرآن الكريم</span></div><div class="tile" data-go="qibla"><span class="shortcut-icon"><img src="https://i.pinimg.com/736x/e3/d8/98/e3d8988c67677e57776b680646411205.jpg" alt="الكعبة المشرفة" loading="lazy" decoding="async"></span><span>القبلة</span></div><div class="tile" data-go="khatma"><span class="shortcut-icon"><img src="https://images.pexels.com/photos/28823661/pexels-photo-28823661.jpeg?auto=compress&cs=tinysrgb&w=320&h=320&fit=crop" alt="مصحف للختمة" loading="lazy" decoding="async"></span><span>الختمة</span></div><div class="tile" data-go="calendar"><span class="shortcut-icon"><img src="https://time.now/img/Ramadan_1448_Imsakiah_and_Fasting_Times_81659c5498.jpg" alt="رزنامة" loading="lazy" decoding="async"></span><span>الرزنامة</span></div><div class="tile" data-go="settings"><span class="shortcut-icon"><img src="https://cdn.mos.cms.futurecdn.net/aggBr2jSDwSzVeex56iBtF.jpg" alt="الهاتف والإعدادات" loading="lazy" decoding="async"></span><span>الإعدادات</span></div></div>
 <div class="card"><h2>آية اليوم</h2><p class="verse">﴿فَسَبِّحْ بِحَمْدِ رَبِّكَ وَكُن مِّنَ السَّاجِدِينَ﴾</p><p class="ref">سورة الحجر: 98</p></div>
 <div class="card"><h2>ابدأ بخير اليوم</h2><p>اجعل لك ورداً من الذكر والقرآن، وحافظ على الصلاة، ولو بالقليل الدائم.</p></div>
 </section>
@@ -2194,6 +2183,7 @@ body.zad-dark .zad-personal-photo-change{background:#263640;color:#d7eafa;border
  </div>
 </section>
 <section class="view" id="names"><div class="card"><h2>أسماء الله الحسنى</h2><p class="muted">تصفّح الأسماء الـ99 بالترتيب المشهور في سرد الترمذي. اضغط على أي اسم لقراءة معناه.</p><div id="allah-names-grid" class="tiles" aria-live="polite"></div><p class="muted">تنبيه علمي: حديث «إن لله تسعة وتسعين اسماً» صحيح، أمّا سرد الأسماء بهذا الترتيب فقد اختلف أهل العلم في ثبوته وتعيينه؛ وأسماء الله الحسنى ليست محصورة في 99 اسماً.</p></div></section>
+<section class="view" id="tools"><div class="card"><h2>الأدوات</h2><p class="muted">أدوات تساعدك على الذكر والعبادة.</p><div class="tiles"><div class="tile" data-go="tasbeeh"><span class="shortcut-icon" aria-hidden="true">📿</span><span>المسبحة الإلكترونية</span></div></div></div></section>
 <section class="view" id="tasbeeh"><div class="card rosary-card"><h2>📿 السبحة الإلكترونية</h2><p id="zikrLabel" class="rosary-zikr">سبحان الله</p><div class="rosary-shell"><div class="rosary-screen"><span class="rosary-caption">عدد التسبيحات</span><div class="counter" id="count">0</div><span class="rosary-unit">تسبيحة</span></div><button class="big rosary-button" id="add" type="button" aria-label="اضغط للتسبيح"><span>●</span><b>سبّح</b></button></div><div class="rosary-actions actions"><button id="minus" type="button">− أنقص</button><button id="reset" type="button">↺ تصفير</button><button id="change" type="button">✧ غيّر الذكر</button></div><p class="muted">اضغط على زرّ السبحة لكل تسبيحة. العدّاد يحفظ العدد على جهازك.</p><div class="zad-tasbeeh-goal">
  <label for="zad-tasbeeh-goal-select">هدفك للتسبيح</label>
  <select id="zad-tasbeeh-goal-select"><option value="33">33 تسبيحة</option><option value="100" selected>100 تسبيحة</option><option value="500">500 تسبيحة</option><option value="1000">1000 تسبيحة</option></select>
@@ -2343,7 +2333,7 @@ body.zad-dark .zad-personal-photo-change{background:#263640;color:#d7eafa;border
  </div>
 </section>
 </main>
-<footer>زاد الخير • نسأل الله القبول والإخلاص • المحتوى قابل للمراجعة والتطوير<br><a href="./privacy-policy.html">سياسة الخصوصية</a> • <a href="mailto:97976262sa@gmail.com">اتصل بنا</a></footer>
+<footer>زاد الخير • نسأل الله القبول والإخلاص • المحتوى قابل للمراجعة والتطوير<br><a href="https://github.com/ahla-tounsa-project/zad-alkhair/releases" target="_blank" rel="noopener" style="display:inline-block;margin:10px auto;padding:10px 18px;border-radius:12px;background:#d9b66d;color:#17372c;font-weight:800;text-decoration:none">⬇ تحميل تطبيق زاد الخير للأندرويد</a><br><a href="./privacy-policy.html">سياسة الخصوصية</a> • <a href="mailto:97976262sa@gmail.com">اتصل بنا</a></footer>
 <!-- مكتبة الختمة الجماعية تتحمّل عند طلب استعمالها فقط -->
 <script src="./supabase-config.js"></script>
 <script src="./native-notifications.js"></script>
@@ -4072,7 +4062,7 @@ header.hero .tag{
  const second=document.getElementById('hero-photo-b');
  if(!first||!second)return;
  let index=0,active=first,inactive=second,busy=false;
- const schedule=()=>window.setTimeout(rotate,8500);
+ const schedule=()=>window.setTimeout(rotate,6000);
  function rotate(){
   if(busy)return;
   busy=true;
@@ -5008,3 +4998,60 @@ html[data-theme="dark"] .dhikr-focus-card .arabic{color:#f0e7d5!important}
  });
 })();
 </script>
+
+
+<!-- هوية زاد الخير البصرية: الأسود الفحمي والذهبي -->
+<style id="zad-black-gold-identity">
+:root{
+ --green:#c9a45c;--gold:#e0bd72;--paper:#111214;--ink:#f1eadb;
+ --zad-bg:#111214;--zad-surface:#1c1d20;--zad-surface-2:#252629;
+ --zad-border:#51432c;--zad-muted:#c2b9a8;--zad-gold:#e0bd72;
+ color-scheme:dark;
+}
+html,body{background:var(--zad-bg)!important;color:var(--ink)!important}
+body{background-image:radial-gradient(ellipse at 50% 0%,#3a2b17 0%,transparent 48%)!important}
+.hero{
+ position:relative;isolation:isolate;overflow:hidden;
+ background:linear-gradient(135deg,#090a0b 0%,#211a10 55%,#090a0b 100%)!important;
+ border-bottom:1px solid #8d6b32;
+}
+.hero:before{
+ content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:.22;
+ background-image:repeating-linear-gradient(45deg,transparent 0 22px,#b88a3d 23px,#b88a3d 24px,transparent 25px 46px),repeating-linear-gradient(-45deg,transparent 0 22px,#b88a3d 23px,#b88a3d 24px,transparent 25px 46px);
+ mask-image:linear-gradient(to bottom,black,transparent 90%);
+}
+.hero-photo-layer{opacity:1!important;filter:none!important}
+.hero-photo-layer:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,9,11,.10),rgba(17,19,20,.20))!important}
+.brand{color:#f0cf87!important;text-shadow:0 2px 18px #000!important}
+.tag,.hero p{color:#e5d7b8!important}
+.nav{
+ background:#17181a!important;border-bottom:1px solid #66502c;
+ box-shadow:0 5px 18px #0008!important;
+}
+.nav button{background:#292a2d!important;color:#e8d8b6!important;border:1px solid #51432c!important}
+.nav button.active{background:linear-gradient(135deg,#b68a43,#e2c17b)!important;color:#17130c!important;border-color:#f0d28d!important}
+.card,.tile,.rosary-card,.modal-content,.panel,.section-card{
+ background:linear-gradient(145deg,#222326,#191a1c)!important;
+ color:#f1eadb!important;border:1px solid #51432c!important;
+ box-shadow:0 8px 24px #0005, inset 0 1px #ffffff08!important;
+}
+.card h2,.tile h2,.section-title{color:#e5c47e!important}
+p,.muted,.ref,footer{color:var(--zad-muted)!important}
+a{color:#edcb83!important}
+button,.btn,.action-button{
+ accent-color:#d6b36d;
+}
+button:not(.nav button),.btn,.action-button{
+ border-color:#806438;
+}
+input,select,textarea{
+ background:#17181a!important;color:#f1eadb!important;border-color:#695532!important;
+}
+hr{border-color:#51432c!important}
+.verse{color:#f0d28d!important}
+.ref{color:#c5a66b!important}
+footer{border-top:1px solid #51432c!important}
+@media(prefers-reduced-motion:no-preference){
+ .card,.tile,.nav button{transition:background .2s ease,border-color .2s ease,transform .2s ease}
+}
+</style>

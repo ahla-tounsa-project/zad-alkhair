@@ -4,6 +4,8 @@ on:
     branches: ["main"]
     paths:
       - "index.html"
+      - "icon.svg"
+      - "manifest.webmanifest"
       - "extra-features.js"
       - "scripts/native-notifications.js"
       - "scripts/install-android-adhan.py"
@@ -34,6 +36,44 @@ jobs:
         run: npx cap add android
       - name: Sync Capacitor
         run: npx cap sync android
+      - name: Apply Zad Alkhair launcher icon
+        run: |
+          python3 -m pip install --quiet cairosvg pillow
+          python3 - <<'PY'
+          from pathlib import Path
+          import cairosvg
+          from PIL import Image
+
+          source = Path("icon.svg")
+          if not source.exists():
+              raise SystemExit("icon.svg is missing; cannot create the app launcher icon")
+
+          rendered = Path("/tmp/zad-alkhair-icon.png")
+          cairosvg.svg2png(url=str(source), write_to=str(rendered), output_width=512, output_height=512)
+          image = Image.open(rendered).convert("RGBA")
+
+          root = Path("android/app/src/main/res")
+          densities = {
+              "mipmap-mdpi": 48,
+              "mipmap-hdpi": 72,
+              "mipmap-xhdpi": 96,
+              "mipmap-xxhdpi": 144,
+              "mipmap-xxxhdpi": 192,
+          }
+          for folder, size in densities.items():
+              target = root / folder
+              target.mkdir(parents=True, exist_ok=True)
+              icon = image.resize((size, size), Image.Resampling.LANCZOS)
+              icon.save(target / "ic_launcher.png", optimize=True)
+              icon.save(target / "ic_launcher_round.png", optimize=True)
+
+          adaptive = root / "mipmap-anydpi-v26"
+          for name in ("ic_launcher.xml", "ic_launcher_round.xml"):
+              file = adaptive / name
+              if file.exists():
+                  file.unlink()
+          print("Generated branded launcher icons for all Android densities.")
+          PY
       - name: Install audio conversion tools
         run: |
           sudo apt-get update
@@ -44,3 +84,10 @@ jobs:
         run: |
           cd android
           ./gradlew assembleDebug --no-daemon
+      - name: Upload Android debug APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: zad-alkhair-android-debug
+          path: android/app/build/outputs/apk/debug/app-debug.apk
+          if-no-files-found: error
+          retention-days: 14
