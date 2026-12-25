@@ -142,6 +142,7 @@ public class CompassPlugin extends Plugin implements SensorEventListener {
 import android.app.*;
 import android.content.*;
 import android.os.Build;
+import android.util.Log;
 import org.json.*;
 import java.util.Calendar;
 import java.util.TimeZone;
@@ -180,16 +181,24 @@ public class PrayerAlarmReceiver extends BroadcastReceiver {
   int h=i.getIntExtra("hour",-1),m=i.getIntExtra("minute",-1),id=i.getIntExtra("alarmId",-1);
   String timezone=i.getStringExtra("timezone");if(timezone==null)timezone="Africa/Tunis";
   if(h<0||m<0)return;
-  set(c,id,h,m,timezone);
+  // Try to queue the next occurrence, but never let a permission change
+  // prevent the current prayer's adhan from starting.
+  try { set(c,id,h,m,timezone); }
+  catch(SecurityException e) { Log.e("ZadPrayerAlarm","Cannot reschedule next prayer; exact-alarm permission may be missing",e); }
+  catch(RuntimeException e) { Log.e("ZadPrayerAlarm","Could not reschedule next prayer",e); }
   Intent service=new Intent(c,AdhanPlaybackService.class).putExtra("prayerId",id);
-  if(Build.VERSION.SDK_INT>=26)c.startForegroundService(service);else c.startService(service);
+  try {
+   if(Build.VERSION.SDK_INT>=26)c.startForegroundService(service);else c.startService(service);
+  } catch(RuntimeException e) {
+   Log.e("ZadPrayerAlarm","Could not start adhan playback service",e);
+  }
  }
  static void restore(Context c) {
   try {
    String s=c.getSharedPreferences("zad_prayer_alarms",Context.MODE_PRIVATE).getString("times","[]");
    String timezone=c.getSharedPreferences("zad_prayer_alarms",Context.MODE_PRIVATE).getString("timezone","Africa/Tunis");
    scheduleAll(c,new JSONArray(s),timezone);
-  } catch(Exception ignored) {}
+  } catch(Exception e) { Log.e("ZadPrayerAlarm","Could not restore prayer alarms",e); }
  }
 }
 ''',encoding="utf-8")
