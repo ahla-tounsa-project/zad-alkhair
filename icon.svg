@@ -1,1 +1,41 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><rect width="512" height="512" rx="112" fill="#24496f"/><circle cx="256" cy="256" r="190" fill="none" stroke="#e4c77f" stroke-width="10"/><path d="M130 220 256 145 382 220v150H130Z" fill="#f7f5ee"/><path d="M130 220 256 265 382 220v-22L256 145 130 198Z" fill="#d9b66d"/><path d="M130 260 256 305 382 260v-40L256 265 130 220Z" fill="#315f91"/><path d="M130 260 256 305 382 260v110H130Z" fill="#f7f5ee"/><path d="M130 260 256 305 382 260" fill="none" stroke="#c4a66a" stroke-width="10"/><text x="256" y="430" text-anchor="middle" font-family="serif" font-size="38" fill="#f7f5ee">زاد الخير</text></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+ <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff0ad"/><stop offset=".45" stop-color="#d9ad48"/><stop offset="1" stop-color="#9b6a18"/></linearGradient>
+ <linearGradient id="green" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#267d67"/><stop offset="1" stop-color="#0b382e"/></linearGradient>
+ <radialGradient id="bg"><stop stop-color="#171717"/><stop offset="1" stop-color="#030303"/></radialGradient>
+</defs>
+<rect width="512" height="512" rx="104" fill="url(#bg)"/>
+<rect x="17" y="17" width="478" height="478" rx="91" fill="none" stroke="url(#gold)" stroke-width="5"/>
+<rect x="29" y="29" width="454" height="454" rx="82" fill="none" stroke="#8b672a" stroke-width="1.5"/>
+<g fill="none" stroke="url(#gold)" opacity=".75" stroke-width="2">
+ <path d="M70 58q22 18 0 36q-22-18 0-36Zm372 0q22 18 0 36q-22-18 0-36ZM70 418q22 18 0 36q-22-18 0-36Zm372 0q22 18 0 36q-22-18 0-36Z"/>
+ <circle cx="256" cy="130" r="76"/><circle cx="256" cy="130" r="67" stroke-dasharray="3 8"/>
+ <path d="M256 43v18m0 138v18M169 130h18m138 0h18M194 68l13 13m98 98 13 13m0-160-13 13m-98 98-13 13"/>
+</g>
+<!-- crescent -->
+<path d="M365 64a43 43 0 1 0 42 60a36 36 0 1 1-42-60Z" fill="url(#gold)"/>
+<path d="m420 113 5 12 12 5-12 5-5 12-5-12-12-5 12-5Z" fill="#f4d98c"/>
+<!-- mosque and dome -->
+<g stroke="url(#gold)" stroke-width="4" stroke-linejoin="round">
+ <path d="M121 232v-73h22v73m-27-73 16-28 16 28M369 232v-73h22v73m-27-73 16-28 16 28" fill="#101010"/>
+ <path d="M151 232v-24q0-105 105-130q105 25 105 130v24Z" fill="url(#green)"/>
+ <path d="M256 78v-18m-8 0h16m-8-10v10" fill="none"/>
+ <path d="M177 232v-26h158v26" fill="#17130b"/>
+ <path d="M244 232v-52a12 12 0 0 1 24 0v52" fill="#050505"/>
+ <path d="M121 232h270" fill="none"/>
+</g>
+<!-- open Quran -->
+<g stroke="url(#gold)" stroke-width="4" stroke-linejoin="round">
+ <path d="M105 287q70-25 151 9v91q-81-35-151-9Z" fill="#19140b"/>
+ <path d="M407 287q-70-25-151 9v91q81-35 151-9Z" fill="#19140b"/>
+ <path d="M256 296v91" fill="none"/>
+ <path d="M122 301q57-17 116 7m-116 9q57-17 116 7m-116 9q57-17 116 7M390 301q-57-17-116 7m116 9q-57-17-116 7m116 9q-57-17-116 7" fill="none" stroke-width="2" opacity=".8"/>
+</g>
+<!-- tasbih -->
+<g fill="url(#gold)" stroke="#6f4e18" stroke-width="1">
+ <circle cx="112" cy="397" r="7"/><circle cx="128" cy="408" r="7"/><circle cx="147" cy="414" r="7"/><circle cx="167" cy="416" r="7"/><circle cx="187" cy="414" r="7"/><circle cx="205" cy="407" r="7"/>
+ <circle cx="400" cy="397" r="7"/><circle cx="384" cy="408" r="7"/><circle cx="365" cy="414" r="7"/><circle cx="345" cy="416" r="7"/><circle cx="325" cy="414" r="7"/><circle cx="307" cy="407" r="7"/>
+</g>
+<path d="M112 397q43 49 94 10m194-10q-43 49-94 10" fill="none" stroke="#c99a2e" stroke-width="2"/>
+<image x="46" y="426" width="420" height="90" href="data:image/png;base64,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"/>
+</svg>
