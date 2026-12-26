@@ -71,3 +71,46 @@
  renderKhair();
  $('zad-khair-reset')?.addEventListener('click',()=>{setDone([]);renderKhair();});
 })();
+
+
+/* هوية زاد الخير: الأسود والذهبي */
+(()=>{
+ const css=`
+ :root{--zad-black:#11110f;--zad-black-2:#1c1b18;--zad-gold:#e0bd69;--zad-gold-bright:#f2d98e;--zad-paper:#f6f3ea;--zad-ink:#29261f}
+ body{background:var(--zad-paper)!important;color:var(--zad-ink)!important}
+ .hero{background:linear-gradient(130deg,#0c0c0b,#24221c 72%,#3b301c)!important;color:#fff!important;border-bottom:1px solid #8f7139!important}
+ .brand,.home-prayer-head h2{color:var(--zad-gold-bright)!important}
+ .tag,.home-prayer-head p{color:#e6dfcf!important}
+ .nav{background:#171613f5!important;border-color:#51452d!important}
+ .nav button{color:#e8dfca!important;background:transparent!important}
+ .nav button.active{background:linear-gradient(135deg,#a98437,#e0bd69)!important;color:#17140d!important;box-shadow:0 3px 12px #0005!important}
+ .card{background:#fffdf8!important;border-color:#e5dcc8!important}
+ .card h2{color:#9a762f!important}
+ .tile{background:linear-gradient(145deg,#fffdf8,#f3eddf)!important;border-color:#e4d7b9!important;color:#59451e!important}
+ .tile:active{border-color:#c29b4b!important}
+ .home-prayer-card{background:linear-gradient(145deg,#171613,#28241b)!important;border:1px solid #6e572b!important;color:#f7f0df!important}
+ .home-prayer-head h2{color:var(--zad-gold-bright)!important}
+ .home-eyebrow,.home-prayer-list b,.home-next-prayer b,.home-next-prayer strong{color:var(--zad-gold-bright)!important}
+ .home-prayer-head p,.home-prayer-city{color:#e8dfca!important}
+ .home-prayer-list>div{background:#24221d!important;border-color:#51452d!important}
+ .home-prayer-list span{color:#eee6d5!important}
+ .home-prayer-list .prayer-icon,.prayer-item-name .prayer-icon{background:#302a1e!important;border-color:#786034!important;color:var(--zad-gold-bright)!important}
+ .home-next-prayer{background:#0d0d0c!important;border-color:#6b552c!important;color:#f2ead8!important}
+ .home-prayer-more{color:var(--zad-gold-bright)!important}
+ .prayer-item{background:#f8f4e9!important;border-color:#e6dcc5!important;color:#40351f!important}
+ .prayer-item b{color:#9a762f!important}
+ .prayer-controls select,.adhan-mode{border-color:#d6c49e!important;color:#70551f!important}
+ .adhan-options label{background:#f7f1e4!important;border-color:#e5d8bc!important;color:#5c4925!important}
+ .adhan-options input{accent-color:#a98437!important}
+ .adhan-mode-label,.adhan-card a{color:#96712b!important}
+ .adhan-actions button,.actions button,.smallbtn{background:#eee5d1!important;color:#59451e!important}
+ .dhikr-tools{background:#f3eddf!important;border-color:#e4d7b9!important;color:#594b2e!important}
+ .dhikr-tools button{background:#fffdf8!important;color:#775b22!important}
+ .dhikr-count-progress{background:#29251d!important;color:#f2d98e!important}
+ .dhikr-progress span{background:#c29b4b!important}
+ .big{background:linear-gradient(145deg,#171613,#40331d)!important;color:#f2d98e!important;box-shadow:0 8px 22px #8c6a2b35!important}
+ .prayer-item-name .prayer-icon{color:#9b762f!important}
+ `;
+ const apply=()=>{let node=document.getElementById('zad-black-gold-identity');if(!node){node=document.createElement('style');node.id='zad-black-gold-identity';document.head.appendChild(node)}node.textContent=css};
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',apply,{once:true});else apply();
+})();
