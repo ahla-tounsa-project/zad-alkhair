@@ -24,7 +24,8 @@
 
 - افتح الموقع: https://ahla-tounsa-project.github.io/zad-alkhair/
 - يمكن تثبيت نسخة الويب من قائمة المتصفح كاختصار/تطبيق.
-- يمكن تنزيل APK Android من صفحة الإصدارات: https://github.com/ahla-tounsa-project/zad-alkhair/releases/tag/android-latest
+- **تحميل APK Android التجريبي مباشرة:** [تنزيل app-debug.apk](https://github.com/ahla-tounsa-project/zad-alkhair/releases/download/android-debug-latest/app-debug.apk)
+- هذه نسخة تجريبية قابلة للتثبيت وليست إصداراً موقعاً للنشر على Google Play. قد يطلب Android تأكيد تثبيت التطبيق.
 - ملف AAB يُنتج ضمن artifact الخاص ببناء Android لاستعماله في مسار النشر إلى Google Play بعد استكمال متطلبات المتجر.
 
 ## حدود مهمة
