@@ -1,0 +1,158 @@
+name: Validate Zad Alkhair Android signing (artifact only)
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: zad-alkhair-signing-validation
+  cancel-in-progress: true
+
+jobs:
+  signed-build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Set up Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+
+      - name: Install dependencies
+        run: npm install --no-audit --no-fund
+
+      - name: Prepare web app and Android project
+        run: |
+          npm run build:web
+          npx cap add android
+          npx cap sync android
+
+      - name: Apply Android notification permissions
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          p = Path("android/app/src/main/AndroidManifest.xml")
+          s = p.read_text(encoding="utf-8")
+          marker = "    <application"
+          permissions = (
+              '    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />\\n'
+              '    <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM" />\\n'
+          )
+          if "android.permission.POST_NOTIFICATIONS" not in s:
+              s = s.replace(marker, permissions + marker, 1)
+          p.write_text(s, encoding="utf-8")
+          PY
+
+      - name: Install audio tools and native adhan service
+        timeout-minutes: 8
+        run: |
+          set -euo pipefail
+          sudo apt-get update -o Acquire::Retries=3 -o Acquire::https::Timeout=30
+          sudo apt-get install -y --no-install-recommends ffmpeg
+          ffmpeg -hide_banner -encoders | grep -q libvorbis
+          python3 scripts/install-android-adhan.py
+
+      - name: Validate signing secrets and prepare temporary keystore
+        env:
+          ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+          ANDROID_KEYSTORE_PATH: ${{ github.workspace }}/android/app/zad-alkhair-validation.p12
+        run: |
+          set -euo pipefail
+          test -n "$ANDROID_KEYSTORE_BASE64" || { echo "Missing ANDROID_KEYSTORE_BASE64"; exit 1; }
+          test -n "$ANDROID_KEYSTORE_PASSWORD" || { echo "Missing ANDROID_KEYSTORE_PASSWORD"; exit 1; }
+          test -n "$ANDROID_KEY_ALIAS" || { echo "Missing ANDROID_KEY_ALIAS"; exit 1; }
+          test -n "$ANDROID_KEY_PASSWORD" || { echo "Missing ANDROID_KEY_PASSWORD"; exit 1; }
+          export ANDROID_KEYSTORE_TYPE="$(python3 - <<'PY'
+          import base64, os
+          from pathlib import Path
+          raw = "".join(os.environ["ANDROID_KEYSTORE_BASE64"].split())
+          data = base64.b64decode(raw, validate=True)
+          if len(data) < 100:
+              raise SystemExit("Decoded keystore is unexpectedly small.")
+          if data.startswith(bytes.fromhex("feedfeed")):
+              kind = "JKS"
+          elif data.startswith(b"0"):
+              kind = "PKCS12"
+          else:
+              raise SystemExit("Decoded data is not a recognized JKS/PKCS12 keystore.")
+          Path(os.environ["ANDROID_KEYSTORE_PATH"]).write_bytes(data)
+          print(kind)
+          PY
+          )"
+          echo "ANDROID_KEYSTORE_TYPE=$ANDROID_KEYSTORE_TYPE" >> "$GITHUB_ENV"
+          echo "Temporary keystore decoded; secret values were not printed."
+          keytool -list -storetype "$ANDROID_KEYSTORE_TYPE" -keystore "$ANDROID_KEYSTORE_PATH" -storepass "$ANDROID_KEYSTORE_PASSWORD" -alias "$ANDROID_KEY_ALIAS" >/dev/null
+          echo "Keystore and alias validation passed."
+
+      - name: Configure Gradle release signing
+        env:
+          ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+          ANDROID_KEYSTORE_PATH: ${{ github.workspace }}/android/app/zad-alkhair-validation.p12
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          p = Path("android/app/build.gradle")
+          s = p.read_text(encoding="utf-8")
+          if "signingConfigs {" not in s:
+              block = """
+              signingConfigs {
+                  release {
+                      storeFile file(System.getenv("ANDROID_KEYSTORE_PATH"))
+                      storeType System.getenv("ANDROID_KEYSTORE_TYPE")
+                      storePassword System.getenv("ANDROID_KEYSTORE_PASSWORD")
+                      keyAlias System.getenv("ANDROID_KEY_ALIAS")
+                      keyPassword System.getenv("ANDROID_KEY_PASSWORD")
+                  }
+              }
+              """
+              s = s.replace("android {", "android {" + block, 1)
+          if "signingConfig signingConfigs.release" not in s:
+              start = s.index("buildTypes {")
+              pos = s.index("release {", start)
+              s = s[:pos] + s[pos:].replace(
+                  "release {", "release {\\n            signingConfig signingConfigs.release", 1
+              )
+          p.write_text(s, encoding="utf-8")
+          PY
+
+      - name: Build signed APK and Android App Bundle
+        env:
+          ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+          ANDROID_KEYSTORE_PATH: ${{ github.workspace }}/android/app/zad-alkhair-validation.p12
+        run: |
+          cd android
+          ./gradlew assembleRelease bundleRelease --no-daemon
+          cd ..
+          jarsigner -verify -verbose -certs android/app/build/outputs/apk/release/app-release.apk >/dev/null
+          echo "Signed release APK build completed and signature verification command passed."
+
+      - name: Upload private validation artifacts (no public release)
+        uses: actions/upload-artifact@v4
+        with:
+          name: zad-alkhair-signed-validation
+          path: |
+            android/app/build/outputs/apk/release/app-release.apk
+            android/app/build/outputs/bundle/release/app-release.aab
+          if-no-files-found: error
+          retention-days: 7
+
+      - name: Remove temporary signing key
+        if: always()
+        run: rm -f android/app/zad-alkhair-validation.p12
