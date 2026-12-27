@@ -140,8 +140,10 @@ jobs:
           cd android
           ./gradlew assembleRelease bundleRelease --no-daemon
           cd ..
-          jarsigner -verify -verbose -certs android/app/build/outputs/apk/release/app-release.apk >/dev/null
-          echo "Signed release APK build completed and signature verification command passed."
+          APKSIGNER="$(find "$ANDROID_HOME/build-tools" -type f -name apksigner | sort -V | tail -n 1)"
+          test -x "$APKSIGNER"
+          "$APKSIGNER" verify --verbose android/app/build/outputs/apk/release/app-release.apk
+          echo "Signed release APK build completed and Android signature verification passed."
 
       - name: Upload private validation artifacts (no public release)
         uses: actions/upload-artifact@v4
