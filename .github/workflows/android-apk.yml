@@ -127,16 +127,6 @@ jobs:
           if-no-files-found: error
           retention-days: 30
 
-      - name: Publish direct debug APK download
-        uses: softprops/action-gh-release@v2
-        with:
-          tag_name: android-debug-latest
-          name: Zad Alkhair Android - Installable APK
-          body: "نسخة أندرويد قابلة للتثبيت للتجربة. تتضمن خدمة الأذان في الخلفية والتنبيهات بعد إغلاق التطبيق. يلزم السماح بالإشعارات والمنبّهات الدقيقة."
-          files: android/app/build/outputs/apk/debug/app-debug.apk
-          overwrite_files: true
-          make_latest: false
-
       # Skip the separate debug build; the signed release build below is the deliverable.
 
       - name: Check release signing secrets
@@ -285,25 +275,6 @@ jobs:
         run: |
           cp android/app/build/outputs/apk/release/app-release.apk zad-alkhair.apk
           cp android/app/build/outputs/bundle/release/app-release.aab zad-alkhair.aab
-
-      - name: Move android-latest tag to this build
-        if: ${{ steps.signing_check.outputs.enabled == 'true' }}
-        run: |
-          git tag --force android-latest "$GITHUB_SHA"
-          git push --force origin refs/tags/android-latest
-
-      - name: Publish signed APK as the direct download
-        if: ${{ steps.signing_check.outputs.enabled == 'true' }}
-        uses: softprops/action-gh-release@v2
-        with:
-          tag_name: android-latest
-          name: Zad Alkhair - Latest APK
-          body: "آخر نسخة APK موقعة من تطبيق زاد الخير. حمّل الملف وثبّته على هاتف Android."
-          files: |
-            zad-alkhair.apk
-            zad-alkhair.aab
-          overwrite_files: true
-          make_latest: true
 
       - name: Remove temporary signing key
         if: always()
