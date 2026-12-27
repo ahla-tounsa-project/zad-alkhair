@@ -24,7 +24,8 @@
 
 - افتح الموقع: https://ahla-tounsa-project.github.io/zad-alkhair/
 - يمكن تثبيت نسخة الويب من قائمة المتصفح كاختصار/تطبيق.
-- يمكن تنزيل APK Android من صفحة الإصدارات: https://github.com/ahla-tounsa-project/zad-alkhair/releases/tag/android-latest
+- **تنبيه أمان:** لا توزّع نسخة Debug APK الحالية ولا تثبّتها؛ فهي مبنية بشهادة Android Debug وليست إصداراً موقعاً بمفتاح نشر موثوق. لن ننشر نسخ Debug كرابط عام في البناءات القادمة.
+- إصدار Android الموقّع غير متاح بعد. يلزم إعداد مفتاح توقيع خاص وحفظه كأسرار GitHub Actions قبل إنتاج APK/AAB موقّع.
 - ملف AAB يُنتج ضمن artifact الخاص ببناء Android لاستعماله في مسار النشر إلى Google Play بعد استكمال متطلبات المتجر.
 
 ## حدود مهمة

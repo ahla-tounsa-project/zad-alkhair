@@ -3,7 +3,7 @@ name: Build Zad Alkhair Android APK
 on:
   workflow_dispatch:
   push:
-    branches: ["main"]
+    branches: ["main", "design/approved-black-gold-app-icon"]
     tags:
       - "android-v*"
 
@@ -104,9 +104,16 @@ jobs:
           PY
 
       - name: Install audio conversion and probing tools
+        timeout-minutes: 8
         run: |
-          sudo apt-get update
-          sudo apt-get install -y ffmpeg
+          set -euo pipefail
+          if ! command -v ffmpeg >/dev/null 2>&1 || ! command -v ffprobe >/dev/null 2>&1; then
+            sudo apt-get update \
+              -o Acquire::Retries=3 \
+              -o Acquire::http::Timeout=30 \
+              -o Acquire::https::Timeout=30
+            sudo apt-get install -y --no-install-recommends ffmpeg
+          fi
           ffmpeg -version | head -n 1
           ffprobe -version | head -n 1
           ffmpeg -hide_banner -encoders | grep -q libvorbis
@@ -128,6 +135,7 @@ jobs:
           retention-days: 30
 
       - name: Publish direct debug APK download
+        if: false # Do not publish unsigned/debug APKs as public downloads.
         uses: softprops/action-gh-release@v2
         with:
           tag_name: android-debug-latest
@@ -140,6 +148,7 @@ jobs:
       # Skip the separate debug build; the signed release build below is the deliverable.
 
       - name: Check release signing secrets
+        if: github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/tags/android-v')
         id: signing_check
         env:
           ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
