@@ -98,6 +98,7 @@ jobs:
         env:
           ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
           ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          ANDROID_KEYSTORE_TYPE: ${{ env.ANDROID_KEYSTORE_TYPE }}
           ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
           ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
         run: |
@@ -114,29 +115,46 @@ jobs:
           ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
           ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
           ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
-          ANDROID_KEYSTORE_PATH: ${{ github.workspace }}/android/app/zad-alkhair-release.p12
+          ANDROID_KEYSTORE_PATH: ${{ github.workspace }}/android/app/zad-alkhair-release.keystore
         run: |
           set -euo pipefail
           python3 - <<'PY'
-          import base64, os, re
+          import base64, io, os, re, zipfile
           from pathlib import Path
           raw = os.environ["ANDROID_KEYSTORE_BASE64"].strip()
           raw = re.sub(r"^data:[^,]*;base64,", "", raw, flags=re.I)
-          raw = re.sub(r"\s+", "", raw).replace("-", "+").replace("_", "/")
-          raw = re.sub(r"[^A-Za-z0-9+/=]", "", raw)
+          raw = re.sub(r"\\s+", "", raw).replace("-", "+").replace("_", "/")
+          raw = re.sub(r"[^A-Za-z0-9+/]", "", raw)
+          if len(raw) % 4 == 1:
+              raise SystemExit("Signing keystore data has an invalid Base64 length; check the existing GitHub secret.")
           data = base64.b64decode(raw + "=" * ((4-len(raw)%4)%4), validate=True)
-          if len(data) < 100 or not data.startswith(b"0"):
-              raise SystemExit("Configured signing key is not a valid PKCS12 keystore.")
+          if data.startswith(b"PK\\x03\\x04"):
+              with zipfile.ZipFile(io.BytesIO(data)) as archive:
+                  candidates = [n for n in archive.namelist() if n.lower().endswith((".jks", ".keystore", ".p12", ".pfx"))]
+                  if not candidates:
+                      raise SystemExit("The decoded archive contains no recognized keystore file.")
+                  data = archive.read(candidates[0])
+          if len(data) < 100:
+              raise SystemExit("Decoded signing keystore is unexpectedly small.")
+          if data.startswith(bytes.fromhex("feedfeed")):
+              store_type = "JKS"
+          elif data.startswith(b"0"):
+              store_type = "PKCS12"
+          else:
+              raise SystemExit("The existing GitHub secret does not decode to a recognized JKS/PKCS12 keystore. No secret values were displayed.")
           Path(os.environ["ANDROID_KEYSTORE_PATH"]).write_bytes(data)
-          print("Existing PKCS12 keystore decoded; contents and passwords were not printed.")
+          Path("/tmp/zad-keystore-type").write_text(store_type, encoding="ascii")
+          print(f"Existing keystore decoded ({store_type}); secret contents were not printed.")
           PY
-          keytool -list -storetype PKCS12 -keystore "$ANDROID_KEYSTORE_PATH" -storepass "$ANDROID_KEYSTORE_PASSWORD" -alias "$ANDROID_KEY_ALIAS"
+          export ANDROID_KEYSTORE_TYPE="$(cat /tmp/zad-keystore-type)"
+          echo "ANDROID_KEYSTORE_TYPE=$ANDROID_KEYSTORE_TYPE" >> "$GITHUB_ENV"
+          keytool -list -storetype "$ANDROID_KEYSTORE_TYPE" -keystore "$ANDROID_KEYSTORE_PATH" -storepass "$ANDROID_KEYSTORE_PASSWORD" -alias "$ANDROID_KEY_ALIAS"
       - name: Configure release signing
         env:
           ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
           ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
           ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
-          ANDROID_KEYSTORE_PATH: ${{ github.workspace }}/android/app/zad-alkhair-release.p12
+          ANDROID_KEYSTORE_PATH: ${{ github.workspace }}/android/app/zad-alkhair-release.keystore
         run: |
           python3 - <<'PY'
           from pathlib import Path
@@ -146,7 +164,7 @@ jobs:
               signingConfigs {
                   release {
                       storeFile file(System.getenv("ANDROID_KEYSTORE_PATH"))
-                      storeType "PKCS12"
+                      storeType System.getenv("ANDROID_KEYSTORE_TYPE")
                       storePassword System.getenv("ANDROID_KEYSTORE_PASSWORD")
                       keyAlias System.getenv("ANDROID_KEY_ALIAS")
                       keyPassword System.getenv("ANDROID_KEY_PASSWORD")
@@ -185,4 +203,4 @@ jobs:
           retention-days: 14
       - name: Remove temporary signing key
         if: always()
-        run: rm -f android/app/zad-alkhair-release.p12
+        run: rm -f android/app/zad-alkhair-release.keystore
