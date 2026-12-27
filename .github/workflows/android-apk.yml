@@ -135,7 +135,7 @@ jobs:
           retention-days: 30
 
       - name: Publish direct debug APK download
-        if: github.ref == 'refs/heads/main' || github.ref == 'refs/heads/design/approved-black-gold-app-icon' || startsWith(github.ref, 'refs/tags/android-v')
+        if: false # Do not publish unsigned/debug APKs as public downloads.
         uses: softprops/action-gh-release@v2
         with:
           tag_name: android-debug-latest
