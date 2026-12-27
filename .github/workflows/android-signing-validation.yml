@@ -45,8 +45,8 @@ jobs:
           s = p.read_text(encoding="utf-8")
           marker = "    <application"
           permissions = (
-              '    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />\\n'
-              '    <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM" />\\n'
+              '    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />\n'
+              '    <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM" />\n'
           )
           if "android.permission.POST_NOTIFICATIONS" not in s:
               s = s.replace(marker, permissions + marker, 1)
@@ -125,7 +125,7 @@ jobs:
               start = s.index("buildTypes {")
               pos = s.index("release {", start)
               s = s[:pos] + s[pos:].replace(
-                  "release {", "release {\\n            signingConfig signingConfigs.release", 1
+                  "release {", "release {\n            signingConfig signingConfigs.release", 1
               )
           p.write_text(s, encoding="utf-8")
           PY
