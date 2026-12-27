@@ -92,3 +92,97 @@ jobs:
           path: android/app/build/outputs/apk/debug/app-debug.apk
           if-no-files-found: error
           retention-days: 14
+
+      - name: Check release signing secrets
+        id: signing_check
+        env:
+          ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+        run: |
+          if [ -n "$ANDROID_KEYSTORE_BASE64" ] && [ -n "$ANDROID_KEYSTORE_PASSWORD" ] && [ -n "$ANDROID_KEY_ALIAS" ] && [ -n "$ANDROID_KEY_PASSWORD" ]; then
+            echo "enabled=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "enabled=false" >> "$GITHUB_OUTPUT"
+            echo "::error::One or more Android signing secrets are missing."
+            exit 1
+          fi
+      - name: Decode and validate existing release keystore
+        env:
+          ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+          ANDROID_KEYSTORE_PATH: ${{ github.workspace }}/android/app/zad-alkhair-release.p12
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import base64, os, re
+          from pathlib import Path
+          raw = os.environ["ANDROID_KEYSTORE_BASE64"].strip()
+          raw = re.sub(r"^data:[^,]*;base64,", "", raw, flags=re.I)
+          raw = re.sub(r"\s+", "", raw).replace("-", "+").replace("_", "/")
+          raw = re.sub(r"[^A-Za-z0-9+/=]", "", raw)
+          data = base64.b64decode(raw + "=" * ((4-len(raw)%4)%4), validate=True)
+          if len(data) < 100 or not data.startswith(b"0"):
+              raise SystemExit("Configured signing key is not a valid PKCS12 keystore.")
+          Path(os.environ["ANDROID_KEYSTORE_PATH"]).write_bytes(data)
+          print("Existing PKCS12 keystore decoded; contents and passwords were not printed.")
+          PY
+          keytool -list -storetype PKCS12 -keystore "$ANDROID_KEYSTORE_PATH" -storepass "$ANDROID_KEYSTORE_PASSWORD" -alias "$ANDROID_KEY_ALIAS"
+      - name: Configure release signing
+        env:
+          ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+          ANDROID_KEYSTORE_PATH: ${{ github.workspace }}/android/app/zad-alkhair-release.p12
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          p = Path("android/app/build.gradle")
+          s = p.read_text(encoding="utf-8")
+          block = '''
+              signingConfigs {
+                  release {
+                      storeFile file(System.getenv("ANDROID_KEYSTORE_PATH"))
+                      storeType "PKCS12"
+                      storePassword System.getenv("ANDROID_KEYSTORE_PASSWORD")
+                      keyAlias System.getenv("ANDROID_KEY_ALIAS")
+                      keyPassword System.getenv("ANDROID_KEY_PASSWORD")
+                  }
+              }
+          '''
+          if "signingConfigs {" not in s:
+              s = s.replace("android {", "android {\n" + block, 1)
+          if "signingConfig signingConfigs.release" not in s:
+              start = s.index("buildTypes {")
+              pos = s.index("release {", start)
+              s = s[:pos] + s[pos:].replace("release {", "release {\n            signingConfig signingConfigs.release", 1)
+          p.write_text(s, encoding="utf-8")
+          PY
+      - name: Build signed release APK
+        env:
+          ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+          ANDROID_KEYSTORE_PATH: ${{ github.workspace }}/android/app/zad-alkhair-release.p12
+        run: |
+          cd android
+          ./gradlew assembleRelease --no-daemon
+      - name: Verify APK signature
+        run: |
+          APK="android/app/build/outputs/apk/release/app-release.apk"
+          test -s "$APK"
+          apksigner verify --verbose "$APK"
+          echo "Signed APK verified; no public release was created."
+      - name: Upload signed test APK (private workflow artifact only)
+        uses: actions/upload-artifact@v4
+        with:
+          name: zad-alkhair-signed-apk-test
+          path: android/app/build/outputs/apk/release/app-release.apk
+          if-no-files-found: error
+          retention-days: 14
+      - name: Remove temporary signing key
+        if: always()
+        run: rm -f android/app/zad-alkhair-release.p12
