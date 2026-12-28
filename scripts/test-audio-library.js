@@ -33,6 +33,8 @@ assert.ok(source.includes("link.setAttribute('aria-label',label+' — يفتح �
 assert.ok(source.includes('https://samirmoustafa.com/audio'));
 assert.ok(source.includes('https://samirmoustafa.com/podcast.xml'));
 assert.ok(source.includes('https://www.youtube.com/@Dr.Mahmoud_Shaban'));
+assert.ok(source.includes('https://audio.islamweb.net/audio/index.php/audio/index.php?page=lecview&sid=452'), 'Huwaini archive catalogue must remain available as a distinct non-official source');
+assert.ok(source.includes('فهرس 865 مادة صوتية (أرشيف مستقل)'), 'Huwaini archive must be labelled with its source type and catalogue count');
 assert.ok(source.includes('https://audio.islamweb.org/audio/lectures/2102/'));
 assert.ok(source.includes('https://www.al-eman.com/'));
 assert.ok(source.includes('مصادر منشورة — يلزم فحص التسجيلات'));
