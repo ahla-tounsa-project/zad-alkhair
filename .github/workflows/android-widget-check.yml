@@ -4,6 +4,8 @@ on:
     branches: ["main"]
     paths:
       - "index.html"
+      - "matn-reader.js"
+      - "audio-matn-library.js"
       - "extra-features.js"
       - "scripts/native-notifications.js"
       - "scripts/install-android-adhan.py"
@@ -34,13 +36,25 @@ jobs:
         run: npx cap add android
       - name: Sync Capacitor
         run: npx cap sync android
-      - name: Install audio conversion tools
+      - name: Ensure audio conversion tools are available
         run: |
-          sudo apt-get update
-          sudo apt-get install -y ffmpeg
+          if command -v ffmpeg >/dev/null 2>&1; then
+            ffmpeg -version | head -n 1
+          else
+            sudo apt-get update
+            sudo apt-get install -y ffmpeg
+          fi
       - name: Generate native prayer and home-widget components
         run: python3 scripts/install-android-adhan.py
       - name: Build Android debug APK
         run: |
           cd android
           ./gradlew assembleDebug --no-daemon
+
+      - name: Upload Android debug APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: zad-alkhair-android-debug
+          path: android/app/build/outputs/apk/debug/app-debug.apk
+          if-no-files-found: error
+          retention-days: 14

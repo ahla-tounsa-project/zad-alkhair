@@ -10,18 +10,25 @@
   {id:'abbas-battawi',name:'الشيخ عباس بتاوي رحمه الله',note:'لم نعثر بعد على قناة رسمية أو مصدر موثوق يمكن اعتماده؛ نواصل البحث دون اعتماد قنوات إعادة النشر.'}
  ];
  const matnItems=[
-  {name:'الأصول الثلاثة',category:'العقيدة',sourceUrl:'https://islamhouse.com/ar/books/2842662/',sourceLabel:'إسلام هاوس — نسخة عربية'},
-  {name:'القواعد الأربع',category:'العقيدة',sourceUrl:'https://islamhouse.com/ar/books/497019',sourceLabel:'إسلام هاوس — نسخة عربية'},
-  {name:'العقيدة الواسطية',category:'العقيدة',sourceUrl:'https://islamhouse.com/ar/books/1880/',sourceLabel:'إسلام هاوس — نسخة محققة'},
-  {name:'الأربعون النووية',category:'الحديث',sourceUrl:'https://islamhouse.com/ar/books/5271',sourceLabel:'إسلام هاوس — النص والملفات'},
-  {name:'البيقونية',category:'الحديث',sourceUrl:'https://ar.wikisource.org/wiki/البيقونية',sourceLabel:'ويكي مصدر — نص المنظومة'},
-  {name:'تحفة الأطفال',category:'التجويد',sourceUrl:'https://islamhouse.com/ar/books/2101',sourceLabel:'إسلام هاوس — نسخ محققة'},
-  {name:'المقدمة الجزرية',category:'التجويد',sourceUrl:'https://quranpedia.net/book/254',sourceLabel:'موسوعة قرآنية — النص ومقارنة المطبوع'},
-  {name:'الآجرومية',category:'اللغة',sourceUrl:'https://ar.wikisource.org/wiki/ملف:الآجرومية.pdf',sourceLabel:'ويكي مصدر — نسخة ملكية عامة'},
-  {name:'ألفية ابن مالك',category:'اللغة',sourceUrl:'https://islamhouse.com/ar/books/2794460/',sourceLabel:'إسلام هاوس — طبعات محققة'},
-  {name:'متن ابن عاشر',category:'الفقه',sourceUrl:'https://walidshawish.com/الفِقْه-المالكي/متن-ابن-عاشر/',sourceLabel:'مشروع إحياء المتون العملية'},
-  {name:'رسالة ابن أبي زيد القيرواني',category:'الفقه',sourceUrl:'https://ar.wikisource.org/wiki/ملف:متن_الرسالة_لابن_أبي_زيد_القيرواني.pdf',sourceLabel:'ويكي مصدر — نسخة ملكية عامة'}
+  {name:'الأصول الثلاثة',readingStatus:'المصدر الخارجي فقط — لم يُدرج النص الكامل داخل التطبيق بعد.',category:'العقيدة',sourceUrl:'https://islamhouse.com/ar/books/2842662/',sourceLabel:'إسلام هاوس — نسخة عربية',keywords:["التوحيد","العقيدة","أصول الدين"]},
+  {name:'القواعد الأربع',readingStatus:'المصدر الخارجي فقط — لم يُدرج النص الكامل داخل التطبيق بعد.',category:'العقيدة',sourceUrl:'https://islamhouse.com/ar/books/497019',sourceLabel:'إسلام هاوس — نسخة عربية',keywords:["التوحيد","الشرك","العقيدة"]},
+  {name:'العقيدة الواسطية',readingStatus:'المصدر الخارجي فقط — لم يُدرج النص الكامل داخل التطبيق بعد.',category:'العقيدة',sourceUrl:'https://islamhouse.com/ar/books/1880/',sourceLabel:'إسلام هاوس — نسخة محققة',keywords:["أسماء الله وصفاته","السلف","العقيدة"]},
+  {name:'الأربعون النووية',readingStatus:'المصدر الخارجي فقط — لم يُدرج النص الكامل داخل التطبيق بعد.',category:'الحديث',sourceUrl:'https://islamhouse.com/ar/books/5271',sourceLabel:'إسلام هاوس — النص والملفات',keywords:["حديث","أحاديث","النووي","الأربعين"]},
+  {name:'البيقونية',readingStatus:'قارئ كامل داخل التطبيق متاح — 34 بيتاً.',category:'الحديث',sourceUrl:'https://ar.wikisource.org/wiki/البيقونية',sourceLabel:'ويكي مصدر — نص المنظومة',keywords:["مصطلح الحديث","علوم الحديث","الصحيح","الحسن","الضعيف"]},
+  {name:'تحفة الأطفال',readingStatus:'قارئ كامل داخل التطبيق متاح — 61 بيتاً. أُدرج النص من ضبط منشور، وتبقى المقابلة والمراجعة العلمية داخل التطبيق مطلوبة.',category:'التجويد',sourceUrl:'https://d1.islamhouse.com/data/ar/ih_books/single_01/ar_Tuhfat_Alatfal1.pdf',sourceLabel:'إسلام هاوس — ضبط حسن الوراقي، مدرس القراءات وعلومها',keywords:["التجويد","النون الساكنة","التنوين","الميم الساكنة"],referenceLinks:[{label:'سجل طبعة صفاقس 2016 — المكتبة الوطنية التونسية',url:'https://www.bibliotheque.nat.tn/KHNU/doc/SYRACUSE/1615752/%D9%85%D8%AA%D9%86-%D8%AA%D8%AD%D9%81%D8%A9-%D8%A7%D9%84%D8%A7%D8%B7%D9%81%D8%A7%D9%84-%D9%88%D8%A7%D9%84%D8%BA%D9%84%D9%85%D8%A7%D9%86?_lg=ar-TN'}]},
+  {name:'المقدمة الجزرية',readingStatus:'المصدر الخارجي فقط — لم يُدرج النص الكامل داخل التطبيق بعد.',category:'التجويد',sourceUrl:'https://quranpedia.net/book/254',sourceLabel:'موسوعة قرآنية — النص ومقارنة المطبوع',keywords:["التجويد","مخارج الحروف","صفات الحروف","ابن الجزري"]},
+  {name:'الآجرومية',readingStatus:'المصدر الخارجي فقط — لم يُدرج النص الكامل داخل التطبيق بعد. توجد طبعتان تاريخيتان موصوفتان بالملكية العامة (مصر 1324هـ و1343هـ)، وتبقى مقابلة النص الرقمي بينهما قبل إدراجه.',category:'اللغة',sourceUrl:'https://ar.wikisource.org/wiki/ملف:الآجرومية.pdf',sourceLabel:'ويكي مصدر — طبعة مصر 1343هـ موصوفة بالملكية العامة',keywords:["النحو","اللغة العربية","الإعراب","ابن آجروم"],referenceLinks:[{label:'طبعة مصر 1324هـ بتصحيح أحمد الأمين الشنقيطي — ويكي مصدر',url:'https://ar.wikisource.org/wiki/ملف:الآجرومية_في_علم_العربية.pdf'},{label:'سجل طبعة تونس 1873 — المكتبة الوطنية التونسية',url:'https://www.bibliotheque.nat.tn/BNT/detailstatic.aspx?RSC_BASE=SYRACUSE&RSC_DOCID=1346634&TITLE=&_lg=en-US'}]},
+  {name:'ألفية ابن مالك',readingStatus:'المصدر الخارجي فقط — لم يُدرج النص الكامل داخل التطبيق بعد.',category:'اللغة',sourceUrl:'https://islamhouse.com/ar/books/2794460/',sourceLabel:'إسلام هاوس — طبعات محققة',keywords:["النحو","الصرف","اللغة العربية","ابن مالك"]},
+  {name:'متن ابن عاشر',readingStatus:'المصدر الخارجي فقط — لم يُعتمد النص الرقمي الكامل بعد، وحقوق النسخة الرقمية قيد التثبت.',category:'الفقه',sourceUrl:'https://walidshawish.com/الفِقْه-المالكي/متن-ابن-عاشر/',sourceLabel:'مشروع إحياء المتون العملية',keywords:["فقه مالكي","المالكية","العبادات","ابن عاشر"],referenceLinks:[{label:'فهرس المخطوطات — المكتبة الوطنية التونسية',url:'https://www.bibliotheque.nat.tn/BNT/doc/SYRACUSE/5539144'},{label:'طبعة تاريخية 1907/1908 — مكتبة بيت الحكمة',url:'https://www.bibliotheque.beitalhikma.tn/books/متن-ابن-عاشر-المسمى-بالمرشد-المعين-على/'}],contentStatus:'المؤلف متوفى سنة 1040هـ؛ توجد سجلات مخطوطات وطبعة تاريخية، لكن لم يُعتمد بعد نص رقمي كامل داخل التطبيق أو تُحسم شروط إعادة استخدام النسخة الرقمية.'},
+  {name:'رسالة ابن أبي زيد القيرواني',readingStatus:'المصدر الخارجي فقط — لم يُدرج النص الكامل داخل التطبيق بعد.',category:'الفقه',sourceUrl:'https://ar.wikisource.org/wiki/ملف:متن_الرسالة_لابن_أبي_زيد_القيرواني.pdf',sourceLabel:'ويكي مصدر — نسخة ملكية عامة',keywords:["فقه مالكي","المالكية","العبادات","القيرواني"]}
  ];
+ const normalizeArabic=value=>String(value||'').normalize('NFKC').replace(/[\u064B-\u065F\u0670\u0640]/g,'').replace(/[أإآٱ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه').toLowerCase().trim();
+ const matchesMatnSearch=(item,query,category='الكل')=>{
+  const haystack=[item.name,item.category,...(item.keywords||[])].join(' ');
+  return (!query||normalizeArabic(haystack).includes(normalizeArabic(query)))&&(category==='الكل'||item.category===category);
+ };
+ window.zadNormalizeArabicSearch=normalizeArabic;
+ window.zadMatnMatchesSearch=matchesMatnSearch;
  const audioGrid=$('zad-audio-scholars'),audioSearch=$('zad-audio-search'),audioNotice=$('zad-audio-notice'),audioDetail=$('zad-audio-detail');
  const matnList=$('zad-matn-list'),matnSearch=$('zad-matn-search'),matnFilter=$('zad-matn-filter');
  const savedKey='zad-library-bookmarks-v1';
@@ -38,7 +45,7 @@
    const card=document.createElement('article');card.className='zad-library-card';
    const title=document.createElement('h3');title.textContent=x.name;
    const note=document.createElement('p');note.textContent=x.note;
-   const status=document.createElement('span');status.className='zad-library-status';status.textContent=x.sources?'مصادر منشورة موثقة':'قيد التثبت';
+   const status=document.createElement('span');status.className='zad-library-status';status.textContent=x.sources?'روابط منشورة — يلزم فحص كل تسجيل':'قيد التثبت';
    card.append(title,note,status);card.tabIndex=0;card.setAttribute('role','button');card.addEventListener('click',()=>openScholar(x));card.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openScholar(x)}});audioGrid.append(card);
   });
   if(audioNotice)audioNotice.textContent='نربط بالمصادر الأصلية للاستماع الخارجي. لا نستضيف التسجيلات ولا نعيد نشرها دون إذن واضح.';
@@ -65,7 +72,7 @@
   if(!matnList)return;
   const q=(matnSearch?.value||'').trim().toLowerCase(),cat=matnFilter?.value||'الكل',saved=readSaved();
   matnList.replaceChildren();
-  matnItems.filter(x=>(x.name.toLowerCase().includes(q)||x.category.includes(q))&&(cat==='الكل'||x.category===cat)).forEach(x=>{
+  matnItems.filter(x=>matchesMatnSearch(x,q,cat)).forEach(x=>{
    const row=document.createElement('article');row.className='zad-matn-item';
    const info=document.createElement('div'),title=document.createElement('strong'),category=document.createElement('span'),actions=document.createElement('div'),button=document.createElement('button');
    title.textContent=x.name;category.textContent=x.category;category.className='zad-matn-category';
@@ -73,7 +80,13 @@
    button.setAttribute('aria-pressed',saved.includes(x.name)?'true':'false');
    button.addEventListener('click',()=>{const next=readSaved();const i=next.indexOf(x.name);if(i>=0)next.splice(i,1);else next.push(x.name);writeSaved(next);renderMatn()});
    actions.className='zad-matn-actions';actions.append(button);
+   if(x.name==='البيقونية'||x.name==='تحفة الأطفال'){
+    const readButton=document.createElement('button');readButton.type='button';readButton.textContent='اقرأ داخل التطبيق';
+    readButton.addEventListener('click',()=>window.zadOpenMatnReader?.(x.name));actions.append(readButton);
+   }
    if(x.sourceUrl)actions.append(makeLink('فتح المصدر',x.sourceUrl));
+   (x.referenceLinks||[]).forEach(reference=>actions.append(makeLink(reference.label,reference.url)));
+   if(x.readingStatus||x.contentStatus){const note=document.createElement('p');note.className='zad-library-note';note.textContent=[x.readingStatus,x.contentStatus].filter(Boolean).join(' ');info.append(note);}
    row.append(info,actions);matnList.append(row);
   });
  }
