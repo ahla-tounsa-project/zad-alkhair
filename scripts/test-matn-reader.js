@@ -48,6 +48,9 @@ assert.ok(verses.every(v => typeof v === 'string' && v.split('\n').length === 2 
 assert.equal(verses[14], 'وَمَا أَضَفْتَهُ إِلَى الأَصْحَابِ مِنْ\nقَوْلٍ وَفِعْلٍ فَهْوَ مَوْقُوفٌ زُكِنْ', 'verse 15 order must match the checked source');
 assert.equal(verses[30], 'مَتْرُوكُهُ مَا وَاحِدٌ بِهِ انْفَرَدْ\nوَأَجْمَعُوا لِضَعْفِهِ فَهْوَ يُرَدْ', 'verse 31 ending must match the checked source');
 assert.ok(source.includes('zad-matn-search'), 'reader must provide an in-reader search control');
+assert.ok(source.includes('const visibleVerseIndexes=new Set(filtered.map(item=>item.index))'), 'initial render must derive visible verses from the active search');
+assert.ok(source.includes('item.hidden=!visibleVerseIndexes.has(index)'), 'rerendering after selecting a verse must keep non-matching verses hidden');
+assert.ok(source.includes('const found=filterMatnVerses(activeVerses,searchQuery)'), 'live search must use the same normalized verse filter');
 assert.ok(source.includes('نتائج البحث'), 'reader must display search result counts');
 assert.ok(source.includes('zad-matn-progress-v1'), 'reading progress key must remain stable');
 assert.ok(source.includes('maqraah.net/corpus/library/28'), 'reader must link to the cited checked edition');
