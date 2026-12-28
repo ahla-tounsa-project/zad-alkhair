@@ -1529,7 +1529,7 @@ import { FileTransfer } from '@capacitor/file-transfer';
 ]}
  ];
  const audioGrid=$('zad-audio-scholars'),audioSearch=$('zad-audio-search'),audioNotice=$('zad-audio-notice'),audioDetail=$('zad-audio-detail');
- const matnList=$('zad-matn-list'),matnSearch=$('zad-matn-search'),matnFilter=$('zad-matn-filter');
+ const matnList=$('zad-matn-list'),matnSearch=$('zad-matn-search'),matnClearSearch=$('zad-matn-clear-search'),matnFilter=$('zad-matn-filter');
  const matnFontSizeKey='zad-matn-font-size-v1';
  function zadMatnReadFontSize(name){
   try{
@@ -1716,6 +1716,7 @@ import { FileTransfer } from '@capacitor/file-transfer';
  function renderMatn(){
   if(!matnList)return;
   const q=normalizeMatnSearch(matnSearch?.value||''),cat=matnFilter?.value||'الكل',saved=readSaved();
+  if(matnClearSearch)matnClearSearch.hidden=!q;
   matnList.replaceChildren();
   const availability=document.createElement('p');
   availability.className='zad-library-note';
@@ -1751,6 +1752,7 @@ import { FileTransfer } from '@capacitor/file-transfer';
   });
  }
  matnSearch?.addEventListener('input',renderMatn);
+ matnClearSearch?.addEventListener('click',()=>{if(matnSearch)matnSearch.value='';renderMatn();matnSearch?.focus()});
  matnFilter?.addEventListener('change',renderMatn);
 
  renderScholars();renderMatn();
