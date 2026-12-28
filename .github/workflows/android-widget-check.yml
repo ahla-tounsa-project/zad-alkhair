@@ -5,6 +5,7 @@ on:
     paths:
       - "index.html"
       - "audio-matn-library.js"
+      - "sw.js"
       - "scripts/test-adhkar-progress.js"
       - "extra-features.js"
       - "scripts/native-notifications.js"
@@ -16,6 +17,7 @@ on:
     paths:
       - "index.html"
       - "audio-matn-library.js"
+      - "sw.js"
       - "scripts/test-adhkar-progress.js"
       - "extra-features.js"
       - "scripts/native-notifications.js"
