@@ -11,7 +11,7 @@ vm.runInNewContext(source, {
 });
 assert.equal(window.zadAudioRecordingCounts.find(x=>x.id==='abu-ishaq-al-huwaini').count, 18, 'Huwaini player must contain eighteen individually indexed recordings');
 assert.equal(window.zadAudioRecordingCounts.find(x=>x.id==='samir-mustafa').count, 9, 'Samir Mustafa must have nine individually indexed listening pages');
-assert.equal(window.zadAudioRecordingCounts.reduce((sum,x)=>sum+x.count,0), 50, 'audio catalogue must include 46 individually indexed listening pages');
+assert.equal(window.zadAudioRecordingCounts.reduce((sum,x)=>sum+x.count,0), 50, 'audio catalogue must include 50 individually indexed listening pages');
 assert.equal(window.zadAudioRecordingCounts.find(x=>x.id==='mahmoud-shaaban').count, 9, 'Mahmoud Shaban must have nine individually indexed listening pages');
 assert.equal(window.zadAudioRecordingPageUrls.length, 50, 'all 50 indexed listening pages must be exposed to regression checks');
 assert.equal(new Set(window.zadAudioRecordingPageUrls).size, 50, 'every indexed listening page URL must be unique; duplicates are forbidden');
