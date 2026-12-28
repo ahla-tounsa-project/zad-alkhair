@@ -153,6 +153,17 @@ assert.doesNotMatch(source, /النص:\s*ويكي مصدر\s*[—-]\s*رخصة C
 
 // The in-app audio library must not regress to social/video link lists.
 assert.ok(source.includes("const ZAD_AUDIO_FEED='https://samirmoustafa.com/podcast.xml'"), 'Audio library must use the official RSS feed');
+const feedResponseHelper = source.match(/function zadAudioIsSafeFeedResponse\\(response\\)\\{[\\s\\S]*?\\n \\}/);
+assert.ok(feedResponseHelper, 'RSS response validator must reject unsafe redirects and error documents');
+const isSafeFeedResponse = vm.runInNewContext('(' + feedResponseHelper[0] + ')', {URL});
+const feedResponse = (url, type, ok=true) => ({ok, url, headers:{get:()=>type}});
+assert.equal(isSafeFeedResponse(feedResponse('https://samirmoustafa.com/podcast.xml','application/rss+xml')), true, 'Valid HTTPS RSS responses must be accepted');
+assert.equal(isSafeFeedResponse(feedResponse('https://samirmoustafa.com/podcast.xml','text/xml; charset=utf-8')), true, 'XML content types with charset must be accepted');
+assert.equal(isSafeFeedResponse(feedResponse('http://samirmoustafa.com/podcast.xml','application/rss+xml')), false, 'Insecure HTTP redirects must be rejected');
+assert.equal(isSafeFeedResponse(feedResponse('https://samirmoustafa.com/podcast.xml','text/html')), false, 'HTML error pages must not be parsed as RSS');
+assert.equal(isSafeFeedResponse(feedResponse('https://samirmoustafa.com/podcast.xml','application/json')), false, 'JSON error responses must not be parsed as RSS');
+assert.equal(isSafeFeedResponse(feedResponse('https://samirmoustafa.com/podcast.xml','',false)), false, 'Non-success HTTP responses must be rejected');
+assert.equal(isSafeFeedResponse(feedResponse('https://samirmoustafa.com/podcast.xml','')), true, 'Valid HTTPS feeds without a declared content type remain compatible');
 const audioTypeHelper = source.match(/function zadAudioIsAudioEnclosure\(url,mimeType\)\{[\s\S]*?\n \}/);
 assert.ok(audioTypeHelper, 'Audio RSS parser must include a reusable enclosure-type validator');
 const isAudioEnclosure = vm.runInNewContext('(' + audioTypeHelper[0] + ')');
