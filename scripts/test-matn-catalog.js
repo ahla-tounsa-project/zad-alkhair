@@ -8,7 +8,7 @@ const catalogPath = 'audio-matn-library.js';
 const source = fs.readFileSync(catalogPath, 'utf8');
 const app = fs.readFileSync('index.html', 'utf8');
 const serviceWorker = fs.readFileSync('sw.js', 'utf8');
-assert.match(serviceWorker, /const CACHE='zad-alkhair-shell-v83'/, 'Bump the PWA shell cache when bundled app assets change');
+assert.match(serviceWorker, /const CACHE='zad-alkhair-shell-v84'/, 'Bump the PWA shell cache when bundled app assets change');
 assert.match(serviceWorker, /'\.\/audio-matn-library\.js'/, 'Keep the audio and matn library in the precached app shell');
 assert.match(serviceWorker, /!\[CACHE,QURAN_TEXT,QURAN_AUDIO,'zad-quran-audio-v1'\]\.includes\(key\)/, 'Updating the shell cache must preserve downloaded Quran text and audio caches');
 const names = [...source.matchAll(/\{name:'([^']+)'/g)].map(match => match[1]);
@@ -72,20 +72,27 @@ assert.equal(normalizeMatnSearch('الهدى'), 'الهدي', 'Search must norma
 assert.equal(normalizeMatnSearch('  آدابُ  '), 'اداب', 'Search must normalize alef variants and trim surrounding spaces');
 assert.equal(normalizeMatnSearch(null), '', 'Search normalizer must safely handle empty values');
 assert.match(source, /const filteredAudioItems=zadAudioItems\.filter[\s\S]*?ما لقيناش تسجيل يطابق البحث\.[\s\S]*?إظهار جميع التسجيلات[\s\S]*?search\.value='';renderList\(\)/, 'Audio searches with no matches must offer an accessible reset action');
-assert.match(source, /normalizeMatnSearch\(\[x\.name,x\.category,x\.sourceLabel,x\.text\]\.filter\(Boolean\)\.join\(' '\)\)\.includes\(q\)/, 'Matn search must index titles, categories, source attribution and embedded text with Arabic normalization');
+assert.match(source, /function buildMatnSearchIndex\(items\)\{return items\.map\(item=>\(\{item,searchText:normalizeMatnSearch\(\[item\.name,item\.category,item\.sourceLabel,item\.text\]\.filter\(Boolean\)\.join\(' '\)\)\}\)\)\}/, 'Matn search index must normalize titles, categories, source attribution and embedded text once when built');
+assert.match(source, /const matnSearchIndex=buildMatnSearchIndex\(matnItems\)/, 'The normalized matn index must be built once from the catalog');
 assert.match(app, /id="zad-matn-search"[^>]*placeholder="ابحث في اسم المتن أو مصدره أو نصه\.\.\."/, 'Search placeholder must explain that titles, sources and full text are searchable');
-const filterExpression = source.match(/const filteredItems=matnItems\.filter\(x=>([\s\S]*?)\);/);
-assert.ok(filterExpression, 'Matn filtering expression must be extractable for behavior tests');
-const filterMatnItems = new Function('matnItems','q','cat','normalizeMatnSearch','return matnItems.filter(x=>' + filterExpression[1] + ');');
+const indexBuilderMatch = source.match(/function buildMatnSearchIndex\(items\)\{[^}]+\}/);
+assert.ok(indexBuilderMatch, 'Matn search-index builder must be extractable for behavior tests');
+const buildMatnSearchIndex = vm.runInNewContext('(' + indexBuilderMatch[0] + ')');
+const filterExpression = source.match(/const filteredItems=matnSearchIndex\.filter\(entry=>([\s\S]*?)\)\.map\(entry=>entry\.item\);/);
+assert.ok(filterExpression, 'Indexed matn filtering expression must be extractable for behavior tests');
+const filterMatnItems = new Function('matnSearchIndex','q','cat','return matnSearchIndex.filter(entry=>' + filterExpression[1] + ').map(entry=>entry.item);');
 const searchFixtures = [
   {name:'الأصول الثلاثة',category:'عقيدة',sourceLabel:'مكتبة العقيدة',text:'اعلم رحمك الله'},
   {name:'الآجرومية',category:'لغة',sourceLabel:'مكتبة النحو',text:'الكلام هو اللفظ المركب'},
   {name:'متن تجريبي',category:'لغة',sourceLabel:'مصدر الفهرسة',text:'باب المبتدأ والخبر'}
 ];
-assert.deepEqual(filterMatnItems(searchFixtures,'مكتبة العقيدة','الكل',normalizeMatnSearch).map(x=>x.name),['الأصول الثلاثة'], 'Search must find a matn by its source label');
-assert.deepEqual(filterMatnItems(searchFixtures,'المبتدا والخبر','الكل',normalizeMatnSearch).map(x=>x.name),['متن تجريبي'], 'Search must find text inside the embedded matn');
-assert.deepEqual(filterMatnItems(searchFixtures,'اللفظ المركب','لغة',normalizeMatnSearch).map(x=>x.name),['الآجرومية'], 'Full-text search must continue to respect the selected category');
-assert.deepEqual(filterMatnItems(searchFixtures,'لا يوجد','الكل',normalizeMatnSearch),[], 'No-match searches must return an empty result set');
+const indexedFixtures = buildMatnSearchIndex(searchFixtures);
+assert.equal(indexedFixtures.length, searchFixtures.length, 'Each catalog item must receive one precomputed search entry');
+assert.equal(indexedFixtures[0].searchText, 'الاصول الثلاثة عقيدة مكتبة العقيدة اعلم رحمك الله', 'Search index must store normalized searchable fields');
+assert.deepEqual(filterMatnItems(indexedFixtures,'مكتبة العقيدة','الكل').map(x=>x.name),['الأصول الثلاثة'], 'Search must find a matn by its source label');
+assert.deepEqual(filterMatnItems(indexedFixtures,'المبتدا والخبر','الكل').map(x=>x.name),['متن تجريبي'], 'Search must find text inside the embedded matn');
+assert.deepEqual(filterMatnItems(indexedFixtures,'اللفظ المركب','لغة').map(x=>x.name),['الآجرومية'], 'Full-text search must continue to respect the selected category');
+assert.deepEqual(filterMatnItems(indexedFixtures,'لا يوجد','الكل'),[], 'No-match searches must return an empty result set');
 assert.match(source, /info\.append\(title,category,availabilityLabel,reviewLabel\)/, 'Scholarly-review status must be visible in each matn card');
 assert.match(source, /credit\.textContent\s*=\s*'المصدر: '\s*\+\s*\(x\.sourceLabel\s*\|\|/);
 assert.doesNotMatch(source, /النص:\s*ويكي مصدر\s*[—-]\s*رخصة CC BY-SA/);
