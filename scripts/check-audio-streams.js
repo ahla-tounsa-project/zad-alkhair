@@ -1,9 +1,9 @@
 'use strict';
 const fs = require('node:fs');
 const source = fs.readFileSync('audio-matn-library.js', 'utf8');
-const urls = [...source.matchAll(/url:'(https:\/\/download\.media\.islamway\.net\/[^']+\.mp3)'/g)].map(match => match[1]);
-if (urls.length !== 10) {
-  console.error('Expected 10 indexed Huwaini MP3 URLs, found', urls.length);
+const urls = [...source.matchAll(/url:'(https:\/\/lecture-h9afefaff7fjc2h3.z01.azurefd.net\/[^']+\.mp3)'/g)].map(match => match[1]);
+if (urls.length !== 12) {
+  console.error('Expected 12 indexed Huwaini MP3 URLs, found', urls.length);
   process.exit(1);
 }
 (async () => {
