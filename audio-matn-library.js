@@ -73,6 +73,10 @@
    button.setAttribute('aria-pressed',saved.includes(x.name)?'true':'false');
    button.addEventListener('click',()=>{const next=readSaved();const i=next.indexOf(x.name);if(i>=0)next.splice(i,1);else next.push(x.name);writeSaved(next);renderMatn()});
    actions.className='zad-matn-actions';actions.append(button);
+   if(x.name==='البيقونية'){
+    const readButton=document.createElement('button');readButton.type='button';readButton.textContent='اقرأ داخل التطبيق';
+    readButton.addEventListener('click',()=>window.zadOpenMatnReader?.(x.name));actions.append(readButton);
+   }
    if(x.sourceUrl)actions.append(makeLink('فتح المصدر',x.sourceUrl));
    row.append(info,actions);matnList.append(row);
   });
