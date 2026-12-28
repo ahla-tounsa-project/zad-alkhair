@@ -16,7 +16,7 @@ assert.equal(new Set(names).size, names.length, 'Matn names must be unique');
 assert.equal(sourceUrls.length, names.length, 'Every matn must have a source URL');
 assert.equal(sourceLabels.length, names.length, 'Every matn must have a visible source label');
 assert.ok(embeddedTexts.length >= 3, 'Keep at least three in-app matn readers');
-assert.match(source, /name:'الآجرومية'[\\s\\S]*?sourceLabel:'ويكي مصدر — طبعة مصر 1343، ملكية عامة',text:`/);
+assert.ok(source.includes("name:'الآجرومية'") && source.includes("sourceLabel:'ويكي مصدر — طبعة مصر 1343، ملكية عامة؛ تفريغ نصي يحتاج مقابلة ومراجعة',text:`"), 'Ajurrumiyya must have an in-app transcription and explicit review status');
 assert.match(source, /تم المتن بحمد الله`\},/);
 assert.match(source, /المتون المتاحة للقراءة داخل التطبيق/);
 assert.match(source, /النص الكامل متاح داخل التطبيق/);
