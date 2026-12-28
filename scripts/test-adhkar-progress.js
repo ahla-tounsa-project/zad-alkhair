@@ -171,6 +171,11 @@ const cacheContext = {
   localStorage: feedStorage,
   ZAD_AUDIO_FEED_CACHE: 'zad-audio-feed-cache-v1',
   zadAudioStableId: url => 'audio-' + String(url.length),
+  zadAudioSafeEnclosureUrl: (() => {
+    const match = audioLibrary.match(/function zadAudioSafeEnclosureUrl\(value\)\{[\s\S]*?\n \}/);
+    assert.ok(match, 'audio cache must use the shared enclosure URL validator');
+    return vm.runInNewContext('(' + match[0] + ')', {URL});
+  })(),
   zadAudioIsAudioEnclosure: (url, type) => /^audio\//i.test(type) || /\.(mp3|m4a|aac|ogg|wav|flac)(?:$|[?#])/i.test(url)
 };
 const feedCache = vm.runInNewContext(
@@ -183,7 +188,9 @@ assert.deepEqual(Array.from(feedCache.zadAudioReadFeedCache()), [], 'corrupt fee
 feedCache.zadAudioWriteFeedCache([
   { title: 'محاضرة صحيحة', url: 'https://example.org/lecture.mp3', mimeType: 'audio/mpeg', category: 'علم' },
   { title: 'رابط غير آمن', url: 'http://example.org/lecture.mp3', mimeType: 'audio/mpeg' },
-  { title: 'ملف غير صوتي', url: 'https://example.org/page.html', mimeType: 'text/html' }
+  { title: 'ملف غير صوتي', url: 'https://example.org/page.html', mimeType: 'text/html' },
+  { title: 'بيانات دخول مرفوضة', url: 'https://user:pass@example.org/lecture.mp3', mimeType: 'audio/mpeg' },
+  { title: 'عنوان محلي مرفوض', url: 'https://localhost/lecture.mp3', mimeType: 'audio/mpeg' }
 ]);
 const restoredFeed = feedCache.zadAudioReadFeedCache();
 assert.equal(restoredFeed.length, 1, 'cache stores only valid HTTPS audio records');
