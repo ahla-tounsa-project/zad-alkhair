@@ -21,6 +21,9 @@ assert.equal(matches({name:'الشيخ سمير مصطفى'}, 'سمير'), true)
 assert.equal(matches({name:'الشيخ عباس بتاوي رحمه الله'}, 'عباس بتاوي'), true);
 assert.equal(matches({name:'الشيخ خالد الفليج'}, 'محمود'), false);
 assert.equal(matches({name:'الشيخ سمير مصطفى'}, ''), true);
+assert.ok(source.includes("عدد الشيوخ المطابقين: '+matches.length+' من '+audioScholars.length"), 'audio catalogue must announce the live result count');
+assert.ok(source.includes("ما لقيناش شيخ بالاسم هذا"), 'audio search must show a helpful empty state');
+assert.ok(source.includes("matches.forEach(x=>{"), 'audio scholar cards must render only the filtered matches');
 assert.ok(source.includes('https://samirmoustafa.com/audio'));
 assert.ok(source.includes('https://samirmoustafa.com/podcast.xml'));
 assert.ok(source.includes('https://www.youtube.com/@Dr.Mahmoud_Shaban'));
