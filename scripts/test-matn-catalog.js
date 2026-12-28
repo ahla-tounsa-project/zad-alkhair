@@ -74,6 +74,9 @@ assert.match(source, /if\(saved\?\.uri\).*تشغيل من ملفات التطب�
 assert.match(source, /async function zadAudioPlay[\s\S]*?const info=await Filesystem\.stat\(\{directory:Directory\.Data,path:saved\.path\}\)/, 'Android playback must verify that a saved file still exists');
 assert.match(source, /zadAudioWriteNativeSaved\(zadAudioNativeSaved\(\)\.filter\(x=>x\.url!==item\.url\)\);player\.src=item\.url/, 'Missing Android offline files must clear stale metadata and fall back to streaming');
 assert.match(source, /else if\(saved\?\.blob\)\{if\(saved\.blob\.size\)/, 'Web playback must reject empty saved audio blobs');
+assert.match(source, /player\.pause\(\);player\.removeAttribute\('src'\);player\.load\(\)/, 'Playback must stop and release the previous track before switching sources');
+assert.match(source, /await Filesystem\.deleteFile\(\{directory:Directory\.Data,path:saved\.path\}\)/, 'Stale native offline files must be removed when validation fails');
+assert.match(source, /await zadAudioDelete\(item\)\.catch\(\(\)=>\{\}\)/, 'Empty web offline records must be removed instead of retained indefinitely');
 assert.match(source, /else if\(saved\?\.blob\).*تشغيل من الهاتف دون إنترنت/s);
 assert.match(source, /const ZAD_AUDIO_DB='zad-audio-offline-v1'/);
 assert.match(source, /const info=await Filesystem\.stat\(\{directory:Directory\.Data,path\}\);if\(!info\.size\)throw new Error\('الملف الصوتي فارغ'\)/, 'Android downloads must verify that a non-empty file was saved');
