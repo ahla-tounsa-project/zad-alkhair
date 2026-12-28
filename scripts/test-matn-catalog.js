@@ -72,7 +72,7 @@ assert.equal(normalizeMatnSearch('الهدى'), 'الهدي', 'Search must norma
 assert.equal(normalizeMatnSearch('  آدابُ  '), 'اداب', 'Search must normalize alef variants and trim surrounding spaces');
 assert.equal(normalizeMatnSearch(null), '', 'Search normalizer must safely handle empty values');
 assert.match(source, /const filteredAudioItems=zadAudioItems\.filter[\s\S]*?ما لقيناش تسجيل يطابق البحث\.[\s\S]*?إظهار جميع التسجيلات[\s\S]*?search\.value='';renderList\(\)/, 'Audio searches with no matches must offer an accessible reset action');
-assert.match(source, /normalizeMatnSearch\(x\.name\)\.includes\(q\)\|\|normalizeMatnSearch\(x\.category\)\.includes\(q\)/, 'Matn names and categories must both use normalized Arabic search');
+assert.match(source, /normalizeMatnSearch\(\[x\.name,x\.category,x\.sourceLabel,x\.text\]\.filter\(Boolean\)\.join\(' '\)\)\.includes\(q\)/, 'Matn search must index titles, categories, source attribution and embedded text with Arabic normalization');
 assert.match(source, /info\.append\(title,category,availabilityLabel,reviewLabel\)/, 'Scholarly-review status must be visible in each matn card');
 assert.match(source, /credit\.textContent\s*=\s*'المصدر: '\s*\+\s*\(x\.sourceLabel\s*\|\|/);
 assert.doesNotMatch(source, /النص:\s*ويكي مصدر\s*[—-]\s*رخصة CC BY-SA/);
