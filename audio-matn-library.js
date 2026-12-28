@@ -1,0 +1,61 @@
+(()=> {
+ 'use strict';
+ const $=id=>document.getElementById(id);
+ const audioScholars=[
+  {id:'samir-mustafa',name:'الشيخ سمير مصطفى',note:'فهرس مستقل — تُضاف المواد بعد توثيق المصدر والإذن.'},
+  {id:'abu-ishaq-al-huwaini',name:'الشيخ أبو إسحاق الحويني',note:'فهرس مستقل — تُضاف المواد بعد توثيق المصدر والإذن.'},
+  {id:'mahmoud-shaaban',name:'الشيخ محمود شعبان',note:'يلزم تثبيت هوية الشيخ المقصود قبل نسبة أي تسجيل إليه.'},
+  {id:'abdulaziz-al-turaifi',name:'الشيخ عبد العزيز الطريفي',note:'فهرس مستقل — تُضاف المواد بعد توثيق المصدر والإذن.'},
+  {id:'khalid-al-fulaij',name:'الشيخ خالد الفليج',note:'فهرس مستقل — تُضاف المواد بعد توثيق المصدر والإذن.'},
+  {id:'abbas-battawi',name:'الشيخ عباس بتاوي رحمه الله',note:'فهرس مستقل — تُضاف المواد بعد توثيق المصدر والإذن.'}
+ ];
+ const matnItems=[
+  {name:'الأصول الثلاثة',category:'العقيدة'},
+  {name:'القواعد الأربع',category:'العقيدة'},
+  {name:'العقيدة الواسطية',category:'العقيدة'},
+  {name:'الأربعون النووية',category:'الحديث'},
+  {name:'البيقونية',category:'الحديث'},
+  {name:'تحفة الأطفال',category:'التجويد'},
+  {name:'المقدمة الجزرية',category:'التجويد'},
+  {name:'الآجرومية',category:'اللغة'},
+  {name:'ألفية ابن مالك',category:'اللغة'},
+  {name:'متن ابن عاشر',category:'الفقه'},
+  {name:'رسالة ابن أبي زيد القيرواني',category:'الفقه'}
+ ];
+ const audioGrid=$('zad-audio-scholars'),audioSearch=$('zad-audio-search'),audioNotice=$('zad-audio-notice');
+ const matnList=$('zad-matn-list'),matnSearch=$('zad-matn-search'),matnFilter=$('zad-matn-filter');
+ const savedKey='zad-library-bookmarks-v1';
+ const readSaved=()=>{try{return JSON.parse(localStorage.getItem(savedKey)||'[]')}catch(_){return []}};
+ const writeSaved=x=>{try{localStorage.setItem(savedKey,JSON.stringify(x))}catch(_){}};
+ function renderScholars(){
+  if(!audioGrid)return;
+  const q=(audioSearch?.value||'').trim().toLowerCase();
+  audioGrid.replaceChildren();
+  audioScholars.filter(x=>x.name.toLowerCase().includes(q)).forEach(x=>{
+   const card=document.createElement('article');card.className='zad-library-card';
+   const title=document.createElement('h3');title.textContent=x.name;
+   const note=document.createElement('p');note.textContent=x.note;
+   const status=document.createElement('span');status.className='zad-library-status';status.textContent='قيد تجهيز الفهرس';
+   card.append(title,note,status);audioGrid.append(card);
+  });
+  if(audioNotice)audioNotice.textContent='المكتبة الصوتية قيد الإعداد: لن يظهر تسجيل إلا مع مصدر موثوق وحق استعمال واضح.';
+ }
+ function renderMatn(){
+  if(!matnList)return;
+  const q=(matnSearch?.value||'').trim().toLowerCase(),cat=matnFilter?.value||'الكل',saved=readSaved();
+  matnList.replaceChildren();
+  matnItems.filter(x=>(x.name.toLowerCase().includes(q)||x.category.includes(q))&&(cat==='الكل'||x.category===cat)).forEach(x=>{
+   const row=document.createElement('article');row.className='zad-matn-item';
+   const info=document.createElement('div'),title=document.createElement('strong'),category=document.createElement('span'),button=document.createElement('button');
+   title.textContent=x.name;category.textContent=x.category;category.className='zad-matn-category';
+   info.append(title,category);button.type='button';button.textContent=saved.includes(x.name)?'★ محفوظ':'☆ احفظ';
+   button.setAttribute('aria-pressed',saved.includes(x.name)?'true':'false');
+   button.addEventListener('click',()=>{const next=readSaved();const i=next.indexOf(x.name);if(i>=0)next.splice(i,1);else next.push(x.name);writeSaved(next);renderMatn()});
+   row.append(info,button);matnList.append(row);
+  });
+ }
+ audioSearch?.addEventListener('input',renderScholars);
+ matnSearch?.addEventListener('input',renderMatn);
+ matnFilter?.addEventListener('change',renderMatn);
+ renderScholars();renderMatn();
+})();
