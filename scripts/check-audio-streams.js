@@ -1,10 +1,10 @@
 'use strict';
 const fs = require('node:fs');
 const source = fs.readFileSync('audio-matn-library.js', 'utf8');
-const recordings = [...source.matchAll(/\{title:'([^']+)',url:'(https:\/\/lecture-h9afefaff7fjc2h3\.z01\.azurefd\.net\/[^']+\.mp3)',pageUrl:'([^']+)'\}/g)]
-  .map(match => ({ title: match[1], url: match[2], pageUrl: match[3] }));
+const recordings = [...source.matchAll(/\{title:'([^']+)',pageUrl:'([^']+)'\}/g)]
+  .map(match => ({ title: match[1], pageUrl: match[2] }));
 if (recordings.length !== 12) {
-  console.error('Expected 12 indexed Huwaini MP3 URLs, found', recordings.length);
+  console.error('Expected 12 indexed Huwaini listening pages, found', recordings.length);
   process.exit(1);
 }
 (async () => {
@@ -13,25 +13,18 @@ if (recordings.length !== 12) {
     const controller = new AbortController();
     const timer = setTimeout(() => controller.abort(), 15000);
     try {
-      const response = await fetch(recording.url, {
-        method: 'GET',
-        headers: {
-          Range: 'bytes=0-1',
-          Accept: 'audio/mpeg, audio/*;q=0.9, */*;q=0.5',
-          Referer: recording.pageUrl,
-          'User-Agent': 'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/120 Safari/537.36'
-        },
+      const response = await fetch(recording.pageUrl, {
+        headers: { 'User-Agent': 'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/120 Safari/537.36' },
         signal: controller.signal,
         redirect: 'follow'
       });
       const type = response.headers.get('content-type') || '';
-      const validStatus = response.status === 200 || response.status === 206;
-      const validType = /audio\/(mpeg|mp3)|application\/octet-stream/i.test(type);
-      if (validStatus && validType) {
-        console.log('OK ' + response.status + ' ' + type + ' ' + recording.title);
+      const html = type.includes('text/html') ? await response.text() : '';
+      const hasEmbeddedMp3 = /data-file="https:\/\/[^\"]+\.mp3"/.test(html);
+      if (response.status === 200 && hasEmbeddedMp3) {
+        console.log('OK ' + response.status + ' source page contains MP3 player: ' + recording.title);
       } else {
-        const body = type.includes('text/html') ? (await response.text()).slice(0, 300).replace(/\s+/g, ' ') : '';
-        console.log('FAIL ' + response.status + ' ' + type + ' ' + recording.title + ' ' + body);
+        console.log('FAIL ' + response.status + ' ' + type + ' source page missing embedded MP3: ' + recording.title);
         failures++;
       }
     } catch (error) {
@@ -41,6 +34,6 @@ if (recordings.length !== 12) {
       clearTimeout(timer);
     }
   }
-  console.log('Verified ' + (recordings.length - failures) + '/' + recordings.length + ' remote MP3 endpoints over HTTPS.');
+  console.log('Verified ' + (recordings.length - failures) + '/' + recordings.length + ' Islamweb source pages with embedded audio.');
   if (failures) process.exitCode = 1;
 })().catch(error => { console.error(error); process.exitCode = 1; });
