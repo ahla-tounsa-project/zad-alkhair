@@ -145,10 +145,12 @@
   const searchCount=make('p','zad-matn-search-count','');
   const list=make('div','zad-matn-verses');
   const filtered=filterMatnVerses(activeVerses,searchQuery);
+  const visibleVerseIndexes=new Set(filtered.map(item=>item.index));
   searchCount.textContent='نتائج البحث: '+filtered.length+' من '+activeVerses.length;
   search.addEventListener('input',()=>{searchQuery=search.value;const found=filterMatnVerses(activeVerses,searchQuery);searchCount.textContent='نتائج البحث: '+found.length+' من '+activeVerses.length;const visible=new Set(found.map(x=>x.index));Array.from(list.children).forEach((node,index)=>{node.hidden=!visible.has(index)});});
   activeVerses.forEach((verse,index)=>{
    const item=make('button','zad-matn-verse',verse);
+   item.hidden=!visibleVerseIndexes.has(index);
    item.type='button';item.style.fontSize=fontSize+'px';item.setAttribute('aria-label','البيت '+(index+1));
    if(index===current){item.classList.add('is-current');item.setAttribute('aria-current','true')}
    item.addEventListener('click',()=>{current=index;try{localStorage.setItem(storageKey,String(current))}catch(_){}render()});
