@@ -1327,7 +1327,7 @@ import { FileTransfer } from '@capacitor/file-transfer';
   if(!response||response.ok!==true)return false;
   try{const finalUrl=new URL(response.url||ZAD_AUDIO_FEED);if(finalUrl.protocol!=='https:')return false}catch(_){return false}
   const contentType=String(response.headers?.get?.('content-type')||'').split(';')[0].trim().toLowerCase();
-  return !/^(?:text\\/html|application\\/(?:json|problem\\+json))$/.test(contentType);
+  return !/^(?:text\/html|application\/(?:json|problem\\+json))$/.test(contentType);
  }
  function zadAudioParse(xml){
   const doc=new DOMParser().parseFromString(xml,'application/xml');if(doc.querySelector('parsererror'))throw new Error('صيغة قائمة الصوتيات غير صالحة');
