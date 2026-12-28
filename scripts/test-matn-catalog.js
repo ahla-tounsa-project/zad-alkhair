@@ -44,6 +44,8 @@ assert.doesNotMatch(source, /النص:\s*ويكي مصدر\s*[—-]\s*رخصة C
 assert.ok(source.includes("const ZAD_AUDIO_FEED='https://samirmoustafa.com/podcast.xml'"), 'Audio library must use the official RSS feed');
 assert.match(source, /const feedController=new AbortController\(\);const feedTimeout=setTimeout\(\(\)=>feedController\.abort\(\),15000\)/, 'Audio feed requests must have a bounded timeout');
 assert.match(source, /fetch\(ZAD_AUDIO_FEED,\{mode:'cors',cache:'no-cache',signal:feedController\.signal\}\)/, 'Audio feed fetch must use the timeout abort signal');
+assert.match(source, /const controller=new AbortController\(\);const timeout=setTimeout\(\(\)=>controller\.abort\(\),30000\);let response;try\{response=await fetch\(item\.url,\{signal:controller\.signal\}\)\}finally\{clearTimeout\(timeout\)\}/, 'Web audio file downloads must have a bounded timeout');
+assert.match(source, /error\?\.name==='AbortError'\?'تأخّر تنزيل التسجيل أكثر من 30 ثانية/, 'Audio download timeout must show a specific retry hint');
 assert.match(source, /\.finally\(\(\)=>clearTimeout\(feedTimeout\)\)/, 'Audio feed timeout must be cleared after completion');
 assert.match(source, /catch\(error=>\{status\.textContent=error\?\.name==='AbortError'\?/, 'Audio feed timeout must show a specific retry hint');
 assert.doesNotMatch(source, /youtube\.com|youtu\.be|instagram\.com/i, 'Audio library must not add YouTube or Instagram destinations');
