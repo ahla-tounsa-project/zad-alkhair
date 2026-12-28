@@ -67,7 +67,7 @@ assert.doesNotMatch(source, /النص:\s*ويكي مصدر\s*[—-]\s*رخصة C
 
 // The in-app audio library must not regress to social/video link lists.
 assert.ok(source.includes("const ZAD_AUDIO_FEED='https://samirmoustafa.com/podcast.xml'"), 'Audio library must use the official RSS feed');
-const audioTypeHelper = source.match(/function zadAudioIsAudioEnclosure\(url,mimeType\)\{[\\s\\S]*?\n \}/);
+const audioTypeHelper = source.match(/function zadAudioIsAudioEnclosure\(url,mimeType\)\{[\s\S]*?\n \}/);
 assert.ok(audioTypeHelper, 'Audio RSS parser must include a reusable enclosure-type validator');
 const isAudioEnclosure = vm.runInNewContext('(' + audioTypeHelper[0] + ')');
 assert.equal(isAudioEnclosure('https://cdn.example.test/lesson.mp3', ''), true, 'Known audio extensions must be accepted when RSS omits MIME type');
