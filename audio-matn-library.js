@@ -732,16 +732,17 @@ import { FileTransfer } from '@capacitor/file-transfer';
   if(audioNotice)audioNotice.hidden=true;
  }
 
+ function normalizeMatnSearch(value){return String(value||'').normalize('NFC').replace(/[\u064B-\u065F\u0670\u06D6-\u06ED\u0640]/g,'').replace(/[أإآٱ]/g,'ا').replace(/ى/g,'ي').toLowerCase().trim()}
  function renderMatn(){
   if(!matnList)return;
-  const q=(matnSearch?.value||'').trim().toLowerCase(),cat=matnFilter?.value||'الكل',saved=readSaved();
+  const q=normalizeMatnSearch(matnSearch?.value||''),cat=matnFilter?.value||'الكل',saved=readSaved();
   matnList.replaceChildren();
   const availability=document.createElement('p');
   availability.className='zad-library-note';
   const embeddedCount=matnItems.filter(item=>typeof item.text==='string'&&item.text.trim()).length;
   availability.textContent='المتون المتاحة للقراءة داخل التطبيق: '+embeddedCount+' من '+matnItems.length+'؛ وبقية المتون تفتح مصادرها الأصلية للمراجعة.';
   matnList.append(availability);
-  const filteredItems=matnItems.filter(x=>(x.name.toLowerCase().includes(q)||x.category.includes(q))&&(cat==='الكل'||x.category===cat));
+  const filteredItems=matnItems.filter(x=>(normalizeMatnSearch(x.name).includes(q)||normalizeMatnSearch(x.category).includes(q))&&(cat==='الكل'||x.category===cat));
   if(!filteredItems.length){
    const empty=document.createElement('p'),reset=document.createElement('button');
    empty.className='zad-library-note';empty.setAttribute('role','status');empty.setAttribute('aria-live','polite');
