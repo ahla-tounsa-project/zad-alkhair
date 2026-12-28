@@ -37,6 +37,7 @@ assert.ok(source.includes("link.setAttribute('aria-label',label+' — يفتح �
 assert.ok(source.includes('https://samirmoustafa.com/audio'));
 assert.ok(source.includes('https://samirmoustafa.com/podcast.xml'));
 assert.ok(source.includes('https://www.youtube.com/@Dr.Mahmoud_Shaban'));
+assert.ok(source.includes('https://open.spotify.com/show/5V73ri9sP9t4UH92jvpjm7'), 'Mahmoud Shaban independent audio podcast must be listed separately from his channel');
 assert.ok(source.includes('https://audio.islamweb.net/audio/lectures/452'), 'Huwaini archive catalogue must remain available as a distinct non-official source');
 assert.ok(source.includes("recordings:[") && source.includes("كيف تصلي") && source.includes("حياة القلب"), 'Huwaini catalogue must include the twelve indexed Islamweb recordings');
 assert.ok(source.includes('https://audio.islamweb.net/audio/info/87465/كيف-تصلي'), 'Huwaini recordings must link to the exact Islamweb listening pages');
