@@ -155,7 +155,7 @@ assert.doesNotMatch(source, /النص:\s*ويكي مصدر\s*[—-]\s*رخصة C
 assert.ok(source.includes("const ZAD_AUDIO_FEED='https://samirmoustafa.com/podcast.xml'"), 'Audio library must use the official RSS feed');
 const feedResponseHelper = source.match(/function zadAudioIsSafeFeedResponse\(response\)\{[\s\S]*?\n \}/);
 assert.ok(feedResponseHelper, 'RSS response validator must reject unsafe redirects and error documents');
-const isSafeFeedResponse = vm.runInNewContext('(' + feedResponseHelper[0] + ')', {URL});
+const isSafeFeedResponse = vm.runInNewContext('(' + feedResponseHelper[0] + ')', {URL,ZAD_AUDIO_FEED:'https://samirmoustafa.com/podcast.xml'});
 const feedResponse = (url, type, ok=true) => ({ok, url, headers:{get:()=>type}});
 assert.equal(isSafeFeedResponse(feedResponse('https://samirmoustafa.com/podcast.xml','application/rss+xml')), true, 'Valid HTTPS RSS responses must be accepted');
 assert.equal(isSafeFeedResponse(feedResponse('https://samirmoustafa.com/podcast.xml','text/xml; charset=utf-8')), true, 'XML content types with charset must be accepted');
