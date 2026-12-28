@@ -1,0 +1,27 @@
+'use strict';
+
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+
+const catalogPath = 'audio-matn-library.js';
+const source = fs.readFileSync(catalogPath, 'utf8');
+const names = [...source.matchAll(/\{name:'([^']+)'/g)].map(match => match[1]);
+const sourceUrls = [...source.matchAll(/sourceUrl:'https?:\/\//g)];
+const sourceLabels = [...source.matchAll(/sourceLabel:'/g);
+const embeddedTexts = [...source.matchAll(/,text:`/g)];
+
+assert.ok(names.length > 0, 'Matn catalog must contain entries');
+assert.equal(new Set(names).size, names.length, 'Matn names must be unique');
+assert.equal(sourceUrls.length, names.length, 'Every matn must have a source URL');
+assert.equal(sourceLabels.length, names.length, 'Every matn must have a visible source label');
+assert.ok(embeddedTexts.length >= 2, 'Keep the existing in-app matn readers');
+assert.match(source, /credit\.textContent\s*=\s*'المصدر:'\s*\+\s*\(x\.sourceLabel\s*\|\|/);
+assert.doesNotMatch(source, /النص:\s*ويكي مصدر\s*[—-]\s*رخصة CC BY-SA/);
+
+console.log('Matn catalog checks passed:', {
+  entries: names.length,
+  uniqueNames: new Set(names).size,
+  sourcedEntries: sourceUrls.length,
+  labeledEntries: sourceLabels.length,
+  embeddedTexts: embeddedTexts.length
+});
