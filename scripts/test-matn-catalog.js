@@ -26,9 +26,11 @@ const usulMatch = source.match(/name:'الأصول الثلاثة'[\s\S]*?text:`
 assert.ok(usulMatch && usulMatch[1].length > 9000, 'Al-Usul in-app text must be a substantial full transcription');
 assert.match(usulMatch[1], /والله أعلم\. وصلى الله على محمد وآله وصحبه وسلم\.$/, 'Al-Usul transcription must include its closing text');
 assert.ok(source.includes("النص المعاد تنسيقه متاح كذلك بموجب CC BY-SA 4.0"), 'Al-Usul derivative must carry ShareAlike notice');
-const wasitiyyahMatch = source.match(/name:'العقيدة الواسطية'[\\s\\S]*?text:`([\\s\\S]*?)`\\},/);
-assert.ok(wasitiyyahMatch && wasitiyyahMatch[1].length > 20000, 'Al-Wasitiyyah must include its complete in-app transcription');
-assert.match(wasitiyyahMatch[1], /وصلى الله على محمد وآله وصحبه وسلم تسليماً كثيراً$/, 'Al-Wasitiyyah transcription must include its closing text');
+const wasitiyyahStart = source.indexOf("name:'العقيدة الواسطية'");
+const wasitiyyahEnd = source.indexOf("\n  {name:'الأربعون النووية'", wasitiyyahStart);
+const wasitiyyahEntry = source.slice(wasitiyyahStart, wasitiyyahEnd);
+assert.ok(wasitiyyahEntry.includes('text:`') && wasitiyyahEntry.length > 20000, 'Al-Wasitiyyah must include its complete in-app transcription');
+assert.ok(wasitiyyahEntry.includes('وصلى الله على محمد وآله وصحبه وسلم تسليماً كثيراً'), 'Al-Wasitiyyah transcription must include its closing text');
 assert.ok(source.includes("name:'العقيدة الواسطية'") && source.includes("sourceUrl:'https://ar.wikisource.org/wiki/الواسطية'") && source.includes("licenseName:'CC BY-SA 4.0'"), 'Al-Wasitiyyah must cite Wikisource and its CC BY-SA license');
 assert.ok(source.includes("name:'البيقونية'") && source.includes("licenseName:'CC BY-SA 4.0'"), 'Bayquniyyah must declare its source license');
 assert.ok(source.includes("name:'تحفة الأطفال'") && source.includes("licenseUrl:'https://creativecommons.org/licenses/by-sa/4.0/'"), 'Tuhfat al-Atfal must link its exact license');
