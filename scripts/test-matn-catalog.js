@@ -277,6 +277,8 @@ assert.match(source, /zad-matn-reader-controls/, 'Matn reader must expose scoped
 assert.match(source, /const partialCount=matnItems\.filter\(item=>!item\.text&&item\.chapters\?\.some\(chapter=>chapter\.text\)\)\.length/, 'Catalog must count partial chapter texts separately from complete texts');
 assert.match(source, /const matchingChapters=q\?\(x\.chapters\|\|\[\]\)\.filter\(chapter=>normalizeMatnSearch\(\[chapter\.title,chapter\.text\]\.filter\(Boolean\)\.join\(' '\)\)\.includes\(q\)\):\[\]/, 'Matn search results must identify matching chapters within a work');
 assert.match(source, /نتيجة البحث داخل: '\+matchingChapters\.map\(chapter=>chapter\.title\)\.join\('، '\)/, 'The reader list must show the chapter titles matching a search');
+assert.match(source, /chapterList\.open=matchingChapters\.length>0/, 'A chapter search result must expand its chapter index automatically');
+assert.match(source, /reader\.open=!!q&&normalizeMatnSearch\(\[chapter\.title,chapter\.text\]\.filter\(Boolean\)\.join\(' '\)\)\.includes\(q\)/, 'A chapter matching the search must open automatically for reading');
 assert.match(source, /نصوص كاملة: '\+embeddedCount\+' من '\+matnItems\.length\+'؛ متون جزئية: '\+partialCount/, 'Catalog availability summary must distinguish complete and partial works');
 assert.match(source, /zadMatnReadFontSize\(x\.name\+' — '\+chapter\.title\)/, 'Each embedded chapter must restore its own saved reader font size');
 assert.match(source, /zadMatnWriteFontSize\(x\.name\+' — '\+chapter\.title,fontSize\)/, 'Each embedded chapter must persist its own reader font size');
