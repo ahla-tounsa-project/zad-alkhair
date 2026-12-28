@@ -154,7 +154,7 @@
    item.addEventListener('click',()=>{current=index;try{localStorage.setItem(storageKey,String(current))}catch(_){}render()});
    list.append(item);
   });
-  const progress=make('p','zad-matn-progress','موضع القراءة المحفوظ: البيت '+(current+1)+' من '+verses.length);
+  const progress=make('p','zad-matn-progress','موضع القراءة المحفوظ: البيت '+(current+1)+' من '+activeVerses.length);
   const nav=make('div','zad-matn-reader-nav');
   const previous=make('button','','السابق'),next=make('button','','التالي');
   previous.type=next.type='button';previous.disabled=current===0;next.disabled=current===activeVerses.length-1;
