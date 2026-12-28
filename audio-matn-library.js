@@ -115,7 +115,7 @@
   if(!audioGrid)return;
   audioGrid.replaceChildren();audioGrid.hidden=false;
   if(audioSearch)audioSearch.hidden=true;
-  if(audioDetail){audioDetail.hidden=false;audioDetail.replaceChildren()}
+  if(audioDetail){audioDetail.hidden=true;audioDetail.replaceChildren()}
   const wrap=document.createElement('section');wrap.className='zad-library-card';
   const title=document.createElement('h3');title.textContent='المكتبة الصوتية — الشيخ سمير مصطفى';
   const intro=document.createElement('p');intro.textContent='تسجيلات مرتّبة من خلاصة الصوتيات الرسمية. استمع من داخل زاد الخير، ونزّل ما تريد للاحتفاظ به والاستماع دون إنترنت.';
