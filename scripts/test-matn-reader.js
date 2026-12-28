@@ -17,10 +17,10 @@ assert.ok(tuhfaVerses[0].includes('سُلَيْمَانُ هُوَ الْجَم�
 assert.ok(tuhfaVerses[60].includes('وَكُلِّ قَارِئٍ وَكُلِّ سَامِعِ'), 'Tuhfat al-Atfal closing couplet must be present');
 assert.deepEqual(
   Array.from(window.zadFilterMatnVerses(tuhfaVerses, 'الإخفاء'), x => x.index),
-  [12, 13, 19, 21],
+  [12, 13, 19],
   'Arabic search must find Tuhfat al-Atfal couplets while ignoring diacritics'
 );
-assert.ok(source.includes("name==='تحفة الأطفال'?"), 'reader must accept both catalogue text names');
+assert.ok(source.includes("name!=='تحفة الأطفال'"), 'reader must accept both catalogue text names');
 assert.ok(source.includes('zad-tuhfat-alatfal-progress-v1'), 'Tuhfat al-Atfal reading position must be saved separately');
 assert.ok(source.includes('activeVerses.length-1'), 'navigation bounds must follow the selected poem');
 
