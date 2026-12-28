@@ -132,6 +132,11 @@ assert.match(source, /catch\(error\)\{try\{await Filesystem\.deleteFile\(\{direc
 assert.ok(source.includes("contentType=(response.headers.get('content-type')||'').toLowerCase()"), 'Web downloads must inspect the response content type');
 assert.match(source, /contentType\.startsWith\('text\/'\)\|\|contentType\.includes\('application\/json'\)\|\|contentType\.includes\('application\/xml'\)/, 'Web downloads must reject HTML, JSON and XML error pages');
 
+assert.match(source, /zad-matn-reader-controls/, 'Matn reader must expose scoped text-size controls');
+assert.match(source, /fontSize=Math\.max\(14,fontSize-2\)/, 'Matn font size must have a readable lower bound');
+assert.match(source, /fontSize=Math\.min\(30,fontSize\+2\)/, 'Matn font size must have an upper bound');
+assert.match(source, /resetSize\.addEventListener\('click',\(\)=>\{fontSize=18;updateFontSize\(\)\}\)/, 'Matn reader must restore its default font size');
+assert.match(source, /sizeLabel\.setAttribute\('aria-live','polite'\)/, 'Font-size changes must be announced accessibly');
 console.log('Matn catalog checks passed:', {
   entries: names.length,
   uniqueNames: new Set(names).size,
