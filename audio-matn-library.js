@@ -1298,7 +1298,8 @@ import { FileTransfer } from '@capacitor/file-transfer';
  const zadAudioStableId=url=>{let hash=2166136261;for(let i=0;i<url.length;i++){hash^=url.charCodeAt(i);hash=Math.imul(hash,16777619)}return 'audio-'+(hash>>>0).toString(16)};
  function zadAudioIsAudioEnclosure(url,mimeType){
   const type=String(mimeType||'').split(';')[0].trim();
-  if(type)return /^audio\//i.test(type);
+  if(/^audio\//i.test(type))return true;
+  if(type&&!/^(?:application|binary)\/octet-stream$/i.test(type))return false;
   return /\.(?:mp3|m4a|aac|ogg|wav|flac)(?:$|[?#])/i.test(String(url||''));
  }
  function zadAudioParse(xml){
