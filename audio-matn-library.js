@@ -10,17 +10,17 @@
   {id:'abbas-battawi',name:'الشيخ عباس بتاوي رحمه الله',note:'لم نعثر بعد على قناة رسمية أو مصدر موثوق يمكن اعتماده؛ نواصل البحث دون اعتماد قنوات إعادة النشر.'}
  ];
  const matnItems=[
-  {name:'الأصول الثلاثة',category:'العقيدة',sourceUrl:'https://islamhouse.com/ar/books/2842662/',sourceLabel:'إسلام هاوس — نسخة عربية',keywords:["التوحيد","العقيدة","أصول الدين"]},
-  {name:'القواعد الأربع',category:'العقيدة',sourceUrl:'https://islamhouse.com/ar/books/497019',sourceLabel:'إسلام هاوس — نسخة عربية',keywords:["التوحيد","الشرك","العقيدة"]},
-  {name:'العقيدة الواسطية',category:'العقيدة',sourceUrl:'https://islamhouse.com/ar/books/1880/',sourceLabel:'إسلام هاوس — نسخة محققة',keywords:["أسماء الله وصفاته","السلف","العقيدة"]},
-  {name:'الأربعون النووية',category:'الحديث',sourceUrl:'https://islamhouse.com/ar/books/5271',sourceLabel:'إسلام هاوس — النص والملفات',keywords:["حديث","أحاديث","النووي","الأربعين"]},
-  {name:'البيقونية',category:'الحديث',sourceUrl:'https://ar.wikisource.org/wiki/البيقونية',sourceLabel:'ويكي مصدر — نص المنظومة',keywords:["مصطلح الحديث","علوم الحديث","الصحيح","الحسن","الضعيف"]},
-  {name:'تحفة الأطفال',category:'التجويد',sourceUrl:'https://islamhouse.com/ar/books/2101',sourceLabel:'إسلام هاوس — نسخ محققة',keywords:["التجويد","النون الساكنة","التنوين","الميم الساكنة"]},
-  {name:'المقدمة الجزرية',category:'التجويد',sourceUrl:'https://quranpedia.net/book/254',sourceLabel:'موسوعة قرآنية — النص ومقارنة المطبوع',keywords:["التجويد","مخارج الحروف","صفات الحروف","ابن الجزري"]},
-  {name:'الآجرومية',category:'اللغة',sourceUrl:'https://ar.wikisource.org/wiki/ملف:الآجرومية.pdf',sourceLabel:'ويكي مصدر — نسخة ملكية عامة',keywords:["النحو","اللغة العربية","الإعراب","ابن آجروم"]},
-  {name:'ألفية ابن مالك',category:'اللغة',sourceUrl:'https://islamhouse.com/ar/books/2794460/',sourceLabel:'إسلام هاوس — طبعات محققة',keywords:["النحو","الصرف","اللغة العربية","ابن مالك"]},
-  {name:'متن ابن عاشر',category:'الفقه',sourceUrl:'https://walidshawish.com/الفِقْه-المالكي/متن-ابن-عاشر/',sourceLabel:'مشروع إحياء المتون العملية',keywords:["فقه مالكي","المالكية","العبادات","ابن عاشر"],referenceLinks:[{label:'فهرس المخطوطات — المكتبة الوطنية التونسية',url:'https://www.bibliotheque.nat.tn/BNT/doc/SYRACUSE/5539144'},{label:'طبعة تاريخية 1907/1908 — مكتبة بيت الحكمة',url:'https://www.bibliotheque.beitalhikma.tn/books/متن-ابن-عاشر-المسمى-بالمرشد-المعين-على/'}],contentStatus:'المؤلف متوفى سنة 1040هـ؛ توجد سجلات مخطوطات وطبعة تاريخية، لكن لم يُعتمد بعد نص رقمي كامل داخل التطبيق أو تُحسم شروط إعادة استخدام النسخة الرقمية.'},
-  {name:'رسالة ابن أبي زيد القيرواني',category:'الفقه',sourceUrl:'https://ar.wikisource.org/wiki/ملف:متن_الرسالة_لابن_أبي_زيد_القيرواني.pdf',sourceLabel:'ويكي مصدر — نسخة ملكية عامة',keywords:["فقه مالكي","المالكية","العبادات","القيرواني"]}
+  {name:'الأصول الثلاثة',readingStatus:'المصدر الخارجي فقط — لم يُدرج النص الكامل داخل التطبيق بعد.',category:'العقيدة',sourceUrl:'https://islamhouse.com/ar/books/2842662/',sourceLabel:'إسلام هاوس — نسخة عربية',keywords:["التوحيد","العقيدة","أصول الدين"]},
+  {name:'القواعد الأربع',readingStatus:'المصدر الخارجي فقط — لم يُدرج النص الكامل داخل التطبيق بعد.',category:'العقيدة',sourceUrl:'https://islamhouse.com/ar/books/497019',sourceLabel:'إسلام هاوس — نسخة عربية',keywords:["التوحيد","الشرك","العقيدة"]},
+  {name:'العقيدة الواسطية',readingStatus:'المصدر الخارجي فقط — لم يُدرج النص الكامل داخل التطبيق بعد.',category:'العقيدة',sourceUrl:'https://islamhouse.com/ar/books/1880/',sourceLabel:'إسلام هاوس — نسخة محققة',keywords:["أسماء الله وصفاته","السلف","العقيدة"]},
+  {name:'الأربعون النووية',readingStatus:'المصدر الخارجي فقط — لم يُدرج النص الكامل داخل التطبيق بعد.',category:'الحديث',sourceUrl:'https://islamhouse.com/ar/books/5271',sourceLabel:'إسلام هاوس — النص والملفات',keywords:["حديث","أحاديث","النووي","الأربعين"]},
+  {name:'البيقونية',readingStatus:'قارئ كامل داخل التطبيق متاح — 34 بيتاً.',category:'الحديث',sourceUrl:'https://ar.wikisource.org/wiki/البيقونية',sourceLabel:'ويكي مصدر — نص المنظومة',keywords:["مصطلح الحديث","علوم الحديث","الصحيح","الحسن","الضعيف"]},
+  {name:'تحفة الأطفال',readingStatus:'المصدر الخارجي فقط — لم يُدرج النص الكامل داخل التطبيق بعد.',category:'التجويد',sourceUrl:'https://islamhouse.com/ar/books/2101',sourceLabel:'إسلام هاوس — نسخ محققة',keywords:["التجويد","النون الساكنة","التنوين","الميم الساكنة"]},
+  {name:'المقدمة الجزرية',readingStatus:'المصدر الخارجي فقط — لم يُدرج النص الكامل داخل التطبيق بعد.',category:'التجويد',sourceUrl:'https://quranpedia.net/book/254',sourceLabel:'موسوعة قرآنية — النص ومقارنة المطبوع',keywords:["التجويد","مخارج الحروف","صفات الحروف","ابن الجزري"]},
+  {name:'الآجرومية',readingStatus:'المصدر الخارجي فقط — لم يُدرج النص الكامل داخل التطبيق بعد.',category:'اللغة',sourceUrl:'https://ar.wikisource.org/wiki/ملف:الآجرومية.pdf',sourceLabel:'ويكي مصدر — نسخة ملكية عامة',keywords:["النحو","اللغة العربية","الإعراب","ابن آجروم"]},
+  {name:'ألفية ابن مالك',readingStatus:'المصدر الخارجي فقط — لم يُدرج النص الكامل داخل التطبيق بعد.',category:'اللغة',sourceUrl:'https://islamhouse.com/ar/books/2794460/',sourceLabel:'إسلام هاوس — طبعات محققة',keywords:["النحو","الصرف","اللغة العربية","ابن مالك"]},
+  {name:'متن ابن عاشر',readingStatus:'المصدر الخارجي فقط — لم يُعتمد النص الرقمي الكامل بعد، وحقوق النسخة الرقمية قيد التثبت.',category:'الفقه',sourceUrl:'https://walidshawish.com/الفِقْه-المالكي/متن-ابن-عاشر/',sourceLabel:'مشروع إحياء المتون العملية',keywords:["فقه مالكي","المالكية","العبادات","ابن عاشر"],referenceLinks:[{label:'فهرس المخطوطات — المكتبة الوطنية التونسية',url:'https://www.bibliotheque.nat.tn/BNT/doc/SYRACUSE/5539144'},{label:'طبعة تاريخية 1907/1908 — مكتبة بيت الحكمة',url:'https://www.bibliotheque.beitalhikma.tn/books/متن-ابن-عاشر-المسمى-بالمرشد-المعين-على/'}],contentStatus:'المؤلف متوفى سنة 1040هـ؛ توجد سجلات مخطوطات وطبعة تاريخية، لكن لم يُعتمد بعد نص رقمي كامل داخل التطبيق أو تُحسم شروط إعادة استخدام النسخة الرقمية.'},
+  {name:'رسالة ابن أبي زيد القيرواني',readingStatus:'المصدر الخارجي فقط — لم يُدرج النص الكامل داخل التطبيق بعد.',category:'الفقه',sourceUrl:'https://ar.wikisource.org/wiki/ملف:متن_الرسالة_لابن_أبي_زيد_القيرواني.pdf',sourceLabel:'ويكي مصدر — نسخة ملكية عامة',keywords:["فقه مالكي","المالكية","العبادات","القيرواني"]}
  ];
  const normalizeArabic=value=>String(value||'').normalize('NFKC').replace(/[\u064B-\u065F\u0670\u0640]/g,'').replace(/[أإآٱ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه').toLowerCase().trim();
  const matchesMatnSearch=(item,query,category='الكل')=>{
@@ -86,7 +86,7 @@
    }
    if(x.sourceUrl)actions.append(makeLink('فتح المصدر',x.sourceUrl));
    (x.referenceLinks||[]).forEach(reference=>actions.append(makeLink(reference.label,reference.url)));
-   if(x.contentStatus){const note=document.createElement('p');note.className='zad-library-note';note.textContent=x.contentStatus;info.append(note);}
+   if(x.readingStatus||x.contentStatus){const note=document.createElement('p');note.className='zad-library-note';note.textContent=[x.readingStatus,x.contentStatus].filter(Boolean).join(' ');info.append(note);}
    row.append(info,actions);matnList.append(row);
   });
  }
