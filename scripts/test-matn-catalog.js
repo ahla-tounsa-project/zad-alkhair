@@ -63,7 +63,7 @@ assert.ok(homeStart >= 0 && homeEnd > homeStart, 'Home view must exist');
 assert.doesNotMatch(home, /وردك اليوم|data-go="tasbeeh"|data-page="tasbeeh"/, 'Removed daily wird and tasbeeh shortcuts must stay absent');
 
 // Offline audio records must retain enough metadata to render saved tracks consistently on web and Android.
-assert.match(source, /put\(\{url:item\.url,id:item\.id,title:item\.title,category:item\.category\|\|'محاضرات',duration:item\.duration\|\|'',mimeType:item\.mimeType\|\|'',blob,savedAt:Date\.now\(\)\}\)/);
+assert.match(source, /put\(\{url:item\.url,id:item\.id,title:item\.title,category:item\.category\|\|'محاضرات',duration:item\.duration\|\|'',mimeType:item\.mimeType\|\|contentType\|\|'',blob,savedAt:Date\.now\(\)\}\)/, 'Web offline records must preserve the supplied or detected MIME type');
 assert.match(source, /if\(saved\?\.uri\).*تشغيل من ملفات التطبيق دون إنترنت/s);
 assert.match(source, /async function zadAudioPlay[\s\S]*?const info=await Filesystem\.stat\(\{directory:Directory\.Data,path:saved\.path\}\)/, 'Android playback must verify that a saved file still exists');
 assert.match(source, /zadAudioWriteNativeSaved\(zadAudioNativeSaved\(\)\.filter\(x=>x\.url!==item\.url\)\);player\.src=item\.url/, 'Missing Android offline files must clear stale metadata and fall back to streaming');
