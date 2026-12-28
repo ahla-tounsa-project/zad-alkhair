@@ -3,7 +3,7 @@ const fs = require('node:fs');
 const source = fs.readFileSync('audio-matn-library.js', 'utf8');
 const recordings = [...source.matchAll(/\{title:'([^']+)',pageUrl:'([^']+)'\}/g)]
   .map(match => ({ title: match[1], pageUrl: match[2] }));
-if (recordings.length !== 26) {
+if (recordings.length !== 32) {
   console.error('Expected 20 indexed listening pages across five scholars, found', recordings.length);
   process.exit(1);
 }
