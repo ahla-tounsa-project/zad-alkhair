@@ -18,9 +18,9 @@ assert.equal(sourceLabels.length, names.length, 'Every matn must have a visible 
 assert.ok(embeddedTexts.length >= 3, 'Keep at least three in-app matn readers');
 assert.ok(source.includes("name:'الأصول الثلاثة'") && source.includes("licenseName:'CC BY-SA 4.0'"), 'Al-Usul al-Thalatha must declare its source license');
 assert.ok(source.includes("### الأصل الأول") && source.includes("### الأصل الثاني") && source.includes("### الأصل الثالث"), 'Al-Usul must include all three sections');
-const usulMatch = source.match(/name:'الأصول الثلاثة'[\\s\\S]*?text:`([\\s\\S]*?)`\\},/);
+const usulMatch = source.match(/name:'الأصول الثلاثة'[\s\S]*?text:`([\s\S]*?)`\},/);
 assert.ok(usulMatch && usulMatch[1].length > 9000, 'Al-Usul in-app text must be a substantial full transcription');
-assert.match(usulMatch[1], /والله أعلم\\. وصلى الله على محمد وآله وصحبه وسلم\\.$/, 'Al-Usul transcription must include its closing text');
+assert.match(usulMatch[1], /والله أعلم\. وصلى الله على محمد وآله وصحبه وسلم\.$/, 'Al-Usul transcription must include its closing text');
 assert.ok(source.includes("النص المعاد تنسيقه متاح كذلك بموجب CC BY-SA 4.0"), 'Al-Usul derivative must carry ShareAlike notice');
 assert.ok(source.includes("name:'البيقونية'") && source.includes("licenseName:'CC BY-SA 4.0'"), 'Bayquniyyah must declare its source license');
 assert.ok(source.includes("name:'تحفة الأطفال'") && source.includes("licenseUrl:'https://creativecommons.org/licenses/by-sa/4.0/'"), 'Tuhfat al-Atfal must link its exact license');
