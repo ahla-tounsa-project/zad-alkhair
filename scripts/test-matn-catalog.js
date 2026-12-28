@@ -75,6 +75,7 @@ assert.match(source, /async function zadAudioPlay[\s\S]*?const info=await Filesy
 assert.match(source, /zadAudioWriteNativeSaved\(zadAudioNativeSaved\(\)\.filter\(x=>x\.url!==item\.url\)\);player\.src=item\.url/, 'Missing Android offline files must clear stale metadata and fall back to streaming');
 assert.match(source, /else if\(saved\?\.blob\)\{if\(saved\.blob\.size\)/, 'Web playback must reject empty saved audio blobs');
 assert.match(source, /player\.pause\(\);player\.removeAttribute\('src'\);player\.load\(\)/, 'Playback must stop and release the previous track before switching sources');
+assert.match(source, /player\.addEventListener\('error',\(\)=>\{if\(zadAudioCurrent\)playing\.textContent='تعذّر تحميل التسجيل؛ تثبّت من الاتصال أو أعد تنزيله للاستماع دون إنترنت\.'\}\)/, 'The player must report asynchronous media loading failures to the user');
 assert.match(source, /await Filesystem\.deleteFile\(\{directory:Directory\.Data,path:saved\.path\}\)/, 'Stale native offline files must be removed when validation fails');
 assert.match(source, /await zadAudioDelete\(item\)\.catch\(\(\)=>\{\}\)/, 'Empty web offline records must be removed instead of retained indefinitely');
 assert.match(source, /else if\(saved\?\.blob\).*تشغيل من الهاتف دون إنترنت/s);
