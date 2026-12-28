@@ -4,10 +4,10 @@
  const audioScholars=[
   {id:'samir-mustafa',name:'الشيخ سمير مصطفى',note:'مصادر رسمية مرتبطة بحسابات الشيخ. توجد منشورات صوتية فعلية بالقناة الرسمية؛ جودة كل تسجيل تحتاج فحصاً مستقلاً قبل وصفه بالنقي أو العالي.',audioQuality:'لم تُقَس الجودة تقنياً بعد — لا نعتمد وصف «صوت واضح» قبل اختبار العينة.',sources:[{label:'يوتيوب الرسمي',url:'https://www.youtube.com/@samirmoustafa'},{label:'المكتبة الصوتية الرسمية — 560 محاضرة MP3',url:'https://samirmoustafa.com/audio'},{label:'تيليغرام الرسمي',url:'https://t.me/sh_samirmostafa'},{label:'عينة صوتية منشورة بالقناة الرسمية',url:'https://t.me/s/sh_samirmostafa/17377'},{label:'ساوند كلاود الرسمي',url:'https://soundcloud.com/shsamirmostafa'},{label:'قناة الصوتيات على تيليغرام',url:'https://t.me/sotyaat_samir'}]},
   {id:'abu-ishaq-al-huwaini',name:'الشيخ أبو إسحاق الحويني',note:'الموقع والقنوات الرسمية للشيخ رحمه الله. لم نثبت بعد جودة عينات صوتية بعينها.',audioQuality:'لم تُقَس الجودة تقنياً بعد — يلزم فحص عينة قبل اعتمادها كتسجيل واضح.',sources:[{label:'يوتيوب الرسمي',url:'https://www.youtube.com/@AlHuwayni'},{label:'تيليغرام الرسمي',url:'https://t.me/Alheweny'},{label:'ساوند كلاود الرسمي',url:'https://soundcloud.com/alhuwayni'},{label:'الموقع الرسمي',url:'https://alhuwayni.com'}]},
-  {id:'mahmoud-shaaban',name:'الشيخ محمود شعبان',note:'توجد قناة يوتيوب موثّقة باسم الدكتور محمود شعبان، وتصف نفسها بأنها القناة الرسمية. نعتمدها كمصدر نشر، مع بقاء فحص كل تسجيل على حدة.',sources:[{label:'قناة يوتيوب موثّقة',url:'https://www.youtube.com/@Dr.Mahmoud_Shaban'}]},
-  {id:'abdulaziz-al-turaifi',name:'الشيخ عبد العزيز الطريفي',note:'أرشيف لحفظ تراث الشيخ، وفهرس صوتيات مستقل يضم مواد كثيرة باسمه. المصدر مؤسسي/أرشيفي وليس قناة شخصية؛ تُراجع نسبة كل مادة قبل اعتمادها.',sources:[{label:'أرشيف حفظ تراث الشيخ',url:'https://altarefe.com/ar/'},{label:'مكتبة إسلام ويب — 484 مادة صوتية',url:'https://audio.islamweb.org/audio/lectures/2102/%D8%B9%D8%A8%D8%AF-%D8%A7%D9%84%D8%B9%D8%B2%D9%8A%D8%B2-%D8%A8%D9%86-%D9%85%D8%B1%D8%B2%D9%88%D9%82-%D8%A7%D9%84%D8%B7%D8%B1%D9%8A%D9%81%D9%8A'}]},
+  {id:'mahmoud-shaaban',name:'الشيخ محمود شعبان',note:'وجدنا قناة تيليغرام تنشر مقاطع باسمه، لكنها تصرّح بأنها غير رسمية؛ لذلك لم نعتمدها ولم ننسب محتواها إليه.'},
+  {id:'abdulaziz-al-turaifi',name:'الشيخ عبد العزيز الطريفي',note:'قناة تيليغرام تصرّح بأنها القناة الرسمية للشيخ، وتحتوي منشورات صوتية. جودة التسجيلات لم تُختبر بعد.',audioQuality:'لم تُقَس الجودة تقنياً بعد — يلزم فحص عينة قبل اعتمادها كتسجيل واضح.',sources:[{label:'تيليغرام الرسمي',url:'https://t.me/abdulazizatarefe'},{label:'منشورات صوتية بالقناة الرسمية',url:'https://t.me/s/abdulazizatarefe'}]},
   {id:'khalid-al-fulaij',name:'الشيخ خالد الفليج',note:'قناة يوتيوب تصرّح بأنها القناة الرسمية للشيخ.',sources:[{label:'يوتيوب الرسمي',url:'https://www.youtube.com/@SHKALED1'}]},
-  {id:'abbas-battawi',name:'الشيخ عباس بتاوي رحمه الله',note:'توجد صفحة فهرسة باسمه في مكتبة نداء الإيمان، وبها عناوين محاضرات؛ لم نثبت بعد توفر ملفات تشغيل مباشرة أو حقوق إعادة الاستضافة.',sources:[{label:'فهرس المحاضر — مكتبة نداء الإيمان',url:'https://www.al-eman.com/المحاضرون/عباس%20بن%20جمال%20بتاوي/i5733%26fsi%26p13'}]}
+  {id:'abbas-battawi',name:'الشيخ عباس بتاوي رحمه الله',note:'لم نعثر بعد على قناة رسمية أو مصدر موثوق يمكن اعتماده؛ نواصل البحث دون اعتماد قنوات إعادة النشر.'}
  ];
  const matnItems=[
   {name:'الأصول الثلاثة',readingStatus:'المصدر الخارجي فقط — لم يُدرج النص الكامل داخل التطبيق بعد.',category:'العقيدة',sourceUrl:'https://islamhouse.com/ar/books/2842662/',sourceLabel:'إسلام هاوس — نسخة عربية',keywords:["التوحيد","العقيدة","أصول الدين"]},
@@ -29,9 +29,6 @@
  };
  window.zadNormalizeArabicSearch=normalizeArabic;
  window.zadMatnMatchesSearch=matchesMatnSearch;
- const matchesScholarSearch=(scholar,query)=>!query||normalizeArabic(scholar.name).includes(normalizeArabic(query));
- window.zadAudioScholarMatchesSearch=matchesScholarSearch;
- window.zadAudioScholarIds=audioScholars.map(scholar=>scholar.id);
  const audioGrid=$('zad-audio-scholars'),audioSearch=$('zad-audio-search'),audioNotice=$('zad-audio-notice'),audioDetail=$('zad-audio-detail');
  const matnList=$('zad-matn-list'),matnSearch=$('zad-matn-search'),matnFilter=$('zad-matn-filter');
  const savedKey='zad-library-bookmarks-v1';
@@ -44,7 +41,7 @@
   if(!audioGrid)return;
   const q=(audioSearch?.value||'').trim().toLowerCase();
   audioGrid.replaceChildren();
-  audioScholars.filter(x=>matchesScholarSearch(x,q)).forEach(x=>{
+  audioScholars.filter(x=>x.name.toLowerCase().includes(q)).forEach(x=>{
    const card=document.createElement('article');card.className='zad-library-card';
    const title=document.createElement('h3');title.textContent=x.name;
    const note=document.createElement('p');note.textContent=x.note;
