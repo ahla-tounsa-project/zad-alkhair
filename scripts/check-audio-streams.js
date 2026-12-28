@@ -9,6 +9,7 @@ if (recordings.length !== 32) {
 }
 (async () => {
   let failures = 0;
+  let skipped = 0;
   for (const recording of recordings) {
     const controller = new AbortController();
     const timer = setTimeout(() => controller.abort(), 15000);
@@ -22,6 +23,11 @@ if (recordings.length !== 32) {
       const html = type.includes('text/html') ? await response.text() : '';
       const isIslamweb = recording.pageUrl.includes('audio.islamweb.net');
       const isIslamCall = recording.pageUrl.includes('islam-call.com');
+      if (response.status === 403 && isIslamweb) {
+        console.log('SKIP 403 Islamweb restricts automated GitHub runner; source page requires browser-side review: ' + recording.title);
+        skipped++;
+        continue;
+      }
       const isSalafRoad = recording.pageUrl.includes('salafroad.com');
       const hasEmbeddedMp3 = /data-file="https:\/\/[^\"]+\.mp3"/.test(html);
       const hasIslamCallMp3 = /audio\/series\/[^" ]+\.mp3/.test(html);
@@ -46,6 +52,6 @@ if (recordings.length !== 32) {
       clearTimeout(timer);
     }
   }
-  console.log('Verified ' + (recordings.length - failures) + '/' + recordings.length + ' listening pages across Islamweb, Islam Call and SalafRoad.');
+  console.log('Verified ' + (recordings.length - failures - skipped) + '/' + recordings.length + ' listening pages; skipped ' + skipped + ' Islamweb pages blocked to GitHub automation (403).');
   if (failures) process.exitCode = 1;
 })().catch(error => { console.error(error); process.exitCode = 1; });
