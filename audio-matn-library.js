@@ -1349,8 +1349,8 @@ import { FileTransfer } from '@capacitor/file-transfer';
   const savedList=document.createElement('div');savedList.className='zad-library-links';
   wrap.append(title,intro,status,search,player,playing,list,savedTitle,savedList);audioGrid.append(wrap);
   const renderList=()=>{
-   list.replaceChildren();const q=search.value.trim().toLocaleLowerCase('ar');
-   const filteredAudioItems=zadAudioItems.filter(x=>x.title.toLocaleLowerCase('ar').includes(q));
+   list.replaceChildren();const q=normalizeMatnSearch(search.value);
+   const filteredAudioItems=zadAudioItems.filter(x=>normalizeMatnSearch(x.title).includes(q));
    if(!filteredAudioItems.length){
     const empty=document.createElement('p'),reset=document.createElement('button');
     empty.className='zad-library-note';empty.setAttribute('role','status');empty.setAttribute('aria-live','polite');
