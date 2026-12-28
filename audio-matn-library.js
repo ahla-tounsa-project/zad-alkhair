@@ -696,7 +696,16 @@ import { FileTransfer } from '@capacitor/file-transfer';
   wrap.append(title,intro,status,search,player,playing,list,savedTitle,savedList);audioGrid.append(wrap);
   const renderList=()=>{
    list.replaceChildren();const q=search.value.trim().toLocaleLowerCase('ar');
-   zadAudioItems.filter(x=>x.title.toLocaleLowerCase('ar').includes(q)).forEach(item=>{
+   const filteredAudioItems=zadAudioItems.filter(x=>x.title.toLocaleLowerCase('ar').includes(q));
+   if(!filteredAudioItems.length){
+    const empty=document.createElement('p'),reset=document.createElement('button');
+    empty.className='zad-library-note';empty.setAttribute('role','status');empty.setAttribute('aria-live','polite');
+    empty.textContent='ما لقيناش تسجيل يطابق البحث.';
+    reset.type='button';reset.textContent='إظهار جميع التسجيلات';
+    reset.addEventListener('click',()=>{search.value='';renderList()});
+    list.append(empty,reset);return;
+   }
+   filteredAudioItems.forEach(item=>{
     const row=document.createElement('div');row.className='zad-library-card';
     const name=document.createElement('strong');name.textContent=item.title;
     const meta=document.createElement('p');meta.className='zad-library-note';meta.textContent=[item.category,zadAudioFormatDuration(item.duration)].filter(Boolean).join(' • ');
