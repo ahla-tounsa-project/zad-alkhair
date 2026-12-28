@@ -1405,7 +1405,7 @@ import { FileTransfer } from '@capacitor/file-transfer';
   const embeddedCount=matnItems.filter(item=>typeof item.text==='string'&&item.text.trim()).length;
   availability.textContent='المتون المتاحة للقراءة داخل التطبيق: '+embeddedCount+' من '+matnItems.length+'؛ وبقية المتون تفتح مصادرها الأصلية للمراجعة.';
   matnList.append(availability);
-  const filteredItems=matnItems.filter(x=>(normalizeMatnSearch(x.name).includes(q)||normalizeMatnSearch(x.category).includes(q))&&(cat==='الكل'||x.category===cat));
+  const filteredItems=matnItems.filter(x=>normalizeMatnSearch([x.name,x.category,x.sourceLabel,x.text].filter(Boolean).join(' ')).includes(q)&&(cat==='الكل'||x.category===cat));
   if(!filteredItems.length){
    const empty=document.createElement('p'),reset=document.createElement('button');
    empty.className='zad-library-note';empty.setAttribute('role','status');empty.setAttribute('aria-live','polite');
