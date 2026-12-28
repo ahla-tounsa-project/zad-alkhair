@@ -9,7 +9,7 @@ const verses = vm.runInNewContext(match[1]);
 assert.equal(verses.length, 34, 'the poem must contain 34 couplets');
 const window = {};
 const helperStart = source.indexOf(' const normalizeSearch=');
-const helperEnd = source.indexOf('\n const root=', helperStart);
+const helperEnd = source.indexOf(' const root=document', helperStart);
 assert.ok(helperStart >= 0 && helperEnd > helperStart, 'reader search helpers must exist');
 const searchHelpers = source.slice(helperStart, helperEnd);
 assert.ok(searchHelpers.includes('window.zadFilterMatnVerses=filterMatnVerses'), 'reader filter helper must be exposed');
