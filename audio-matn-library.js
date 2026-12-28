@@ -37,16 +37,21 @@
  }
  function renderScholars(){
   if(!audioGrid)return;
-  const q=(audioSearch?.value||'').trim().toLowerCase();
+  const q=(audioSearch?.value||'').trim();
   audioGrid.replaceChildren();
-  audioScholars.filter(x=>matchesScholarSearch(x,q)).forEach(x=>{
+  const matches=audioScholars.filter(x=>matchesScholarSearch(x,q));
+  if(audioNotice)audioNotice.textContent='عدد الشيوخ المطابقين: '+matches.length+' من '+audioScholars.length+'. نربط بالمصادر الأصلية للاستماع الخارجي، ولا نستضيف التسجيلات دون إذن واضح.';
+  if(!matches.length){
+   const empty=document.createElement('p');empty.className='zad-library-note';empty.setAttribute('role','status');empty.textContent='ما لقيناش شيخ بالاسم هذا. جرّب كتابة الاسم من غير تشكيل أو اختصار الاسم.';
+   audioGrid.append(empty);return;
+  }
+  matches.forEach(x=>{
    const card=document.createElement('article');card.className='zad-library-card';
    const title=document.createElement('h3');title.textContent=x.name;
    const note=document.createElement('p');note.textContent=x.note;
    const status=document.createElement('span');status.className='zad-library-status';status.textContent=x.sources?'مصادر منشورة — يلزم فحص التسجيلات':'قيد التثبت';
    card.append(title,note,status);card.tabIndex=0;card.setAttribute('role','button');card.addEventListener('click',()=>openScholar(x));card.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openScholar(x)}});audioGrid.append(card);
   });
-  if(audioNotice)audioNotice.textContent='نربط بالمصادر الأصلية للاستماع الخارجي. لا نستضيف التسجيلات ولا نعيد نشرها دون إذن واضح.';
  }
  function openScholar(scholar){
   if(!audioDetail)return;
