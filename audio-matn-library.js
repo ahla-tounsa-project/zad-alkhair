@@ -22,7 +22,7 @@
   {name:'متن ابن عاشر',category:'الفقه'},
   {name:'رسالة ابن أبي زيد القيرواني',category:'الفقه'}
  ];
- const audioGrid=$('zad-audio-scholars'),audioSearch=$('zad-audio-search'),audioNotice=$('zad-audio-notice');
+ const audioGrid=$('zad-audio-scholars'),audioSearch=$('zad-audio-search'),audioNotice=$('zad-audio-notice'),audioDetail=$('zad-audio-detail');
  const matnList=$('zad-matn-list'),matnSearch=$('zad-matn-search'),matnFilter=$('zad-matn-filter');
  const savedKey='zad-library-bookmarks-v1';
  const readSaved=()=>{try{return JSON.parse(localStorage.getItem(savedKey)||'[]')}catch(_){return []}};
@@ -36,9 +36,19 @@
    const title=document.createElement('h3');title.textContent=x.name;
    const note=document.createElement('p');note.textContent=x.note;
    const status=document.createElement('span');status.className='zad-library-status';status.textContent='قيد تجهيز الفهرس';
-   card.append(title,note,status);audioGrid.append(card);
+   card.append(title,note,status);card.tabIndex=0;card.setAttribute('role','button');card.addEventListener('click',()=>openScholar(x));card.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openScholar(x)}});audioGrid.append(card);
   });
   if(audioNotice)audioNotice.textContent='المكتبة الصوتية قيد الإعداد: لن يظهر تسجيل إلا مع مصدر موثوق وحق استعمال واضح.';
+ }
+ function openScholar(scholar){
+  if(!audioDetail)return;
+  audioGrid.hidden=true;if(audioSearch)audioSearch.hidden=true;if(audioNotice)audioNotice.hidden=true;
+  audioDetail.replaceChildren();audioDetail.hidden=false;
+  const back=document.createElement('button');back.type='button';back.textContent='← رجوع إلى فهرس الشيوخ';back.addEventListener('click',()=>{audioDetail.hidden=true;audioGrid.hidden=false;if(audioSearch)audioSearch.hidden=false;if(audioNotice)audioNotice.hidden=false});
+  const title=document.createElement('h3');title.textContent=scholar.name;
+  const note=document.createElement('p');note.textContent=scholar.note;
+  const status=document.createElement('p');status.className='zad-library-note';status.textContent='لا توجد تسجيلات منشورة في هذا الفهرس بعد. ستُضاف الدروس مع بيانات المصدر والرابط والمدة بعد التحقق من الإذن.';
+  const section=document.createElement('div');section.className='zad-library-card';section.append(title,note,status);audioDetail.append(back,section);
  }
  function renderMatn(){
   if(!matnList)return;
