@@ -39,7 +39,7 @@ if (uniqueUrls.size !== recordings.length) {
       const isBaheth = recording.pageUrl.includes('baheth.ieasybooks.com');
       const isKhalidYouTube = recording.pageUrl.includes('youtube.com/watch?v=Qa1U_830xvk');
       const hasEmbeddedMp3 = /data-file="https:\/\/[^\"]+\.mp3"/.test(html);
-      const hasSamirOfficialMp3 = isSamirOfficial && /(?:\\.mp3|<audio\\b)/i.test(html);
+      const hasSamirOfficialMp3 = isSamirOfficial && /(?:\.mp3|<audio\b)/i.test(html);
       const hasIslamCallMp3 = /audio\/series\/[^" ]+\.mp3/.test(html);
       const hasSalafRoadSeries = html.includes('kashf-01.mp3') && html.includes('kashf-05.mp3');
       const hasWay2AllahAudio = /khotab-mirror-[^\"']+\.htm/i.test(html) && /رابط صوت|MP3/i.test(html);
