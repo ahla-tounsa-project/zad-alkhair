@@ -1,4 +1,7 @@
-// Audio feed downloads require CORS permission from the feed host; offline playback uses IndexedDB blobs.
+import { Capacitor } from '@capacitor/core';
+import { Filesystem, Directory } from '@capacitor/filesystem';
+import { FileTransfer } from '@capacitor/file-transfer';
+// Android uses native HTTP/file transfer; the web version keeps downloads in IndexedDB.
 (()=> {
  'use strict';
  const $=id=>document.getElementById(id);
@@ -26,14 +29,19 @@
  // مشغّل داخلي للمكتبة الصوتية — مصدر RSS الرسمي للشيخ سمير مصطفى.
  const ZAD_AUDIO_FEED='https://samirmoustafa.com/podcast.xml';
  const ZAD_AUDIO_DB='zad-audio-offline-v1', ZAD_AUDIO_STORE='tracks';
+ const ZAD_NATIVE_AUDIO=Capacitor.isNativePlatform();
+ const ZAD_NATIVE_SAVED_KEY='zad-audio-native-saved-v1';
  let zadAudioItems=[], zadAudioCurrent=null, zadAudioObjectUrl=null;
+ const zadAudioNativeSaved=()=>{try{const v=JSON.parse(localStorage.getItem(ZAD_NATIVE_SAVED_KEY)||'[]');return Array.isArray(v)?v:[]}catch(_){return []}};
+ const zadAudioWriteNativeSaved=v=>{try{localStorage.setItem(ZAD_NATIVE_SAVED_KEY,JSON.stringify(v))}catch(_){}};
  const zadAudioDb=()=>new Promise((resolve,reject)=>{
   const req=indexedDB.open(ZAD_AUDIO_DB,1);
   req.onupgradeneeded=()=>{if(!req.result.objectStoreNames.contains(ZAD_AUDIO_STORE))req.result.createObjectStore(ZAD_AUDIO_STORE,{keyPath:'url'})};
   req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error);
  });
- const zadAudioSaved=async url=>{try{const db=await zadAudioDb();return await new Promise((resolve,reject)=>{const q=db.transaction(ZAD_AUDIO_STORE).objectStore(ZAD_AUDIO_STORE).get(url);q.onsuccess=()=>resolve(q.result||null);q.onerror=()=>reject(q.error)})}catch(_){return null}};
- const zadAudioSave=async item=>{const response=await fetch(item.url,{mode:'cors'});if(!response.ok)throw new Error('تعذّر تنزيل الملف من المصدر');const blob=await response.blob();if(!blob.size)throw new Error('الملف الصوتي فارغ');const db=await zadAudioDb();await new Promise((resolve,reject)=>{const q=db.transaction(ZAD_AUDIO_STORE,'readwrite').objectStore(ZAD_AUDIO_STORE).put({url:item.url,title:item.title,blob,savedAt:Date.now()});q.onsuccess=resolve;q.onerror=()=>reject(q.error)});return blob};
+ const zadAudioSaved=async url=>{if(ZAD_NATIVE_AUDIO)return zadAudioNativeSaved().find(x=>x.url===url)||null;try{const db=await zadAudioDb();return await new Promise((resolve,reject)=>{const q=db.transaction(ZAD_AUDIO_STORE).objectStore(ZAD_AUDIO_STORE).get(url);q.onsuccess=()=>resolve(q.result||null);q.onerror=()=>reject(q.error)})}catch(_){return null}};
+ const zadAudioSave=async item=>{if(ZAD_NATIVE_AUDIO){const path='zad-audio/'+item.id+'.mp3';try{await Filesystem.mkdir({directory:Directory.Data,path:'zad-audio',recursive:true})}catch(_){}const target=await Filesystem.getUri({directory:Directory.Data,path});await FileTransfer.downloadFile({url:item.url,path:target.uri,progress:false});const record={url:item.url,title:item.title,path,uri:target.uri,savedAt:Date.now()};const all=zadAudioNativeSaved().filter(x=>x.url!==item.url);all.push(record);zadAudioWriteNativeSaved(all);return record}const response=await fetch(item.url);if(!response.ok)throw new Error('تعذّر تنزيل الملف من المصدر');const blob=await response.blob();if(!blob.size)throw new Error('الملف الصوتي فارغ');const db=await zadAudioDb();await new Promise((resolve,reject)=>{const q=db.transaction(ZAD_AUDIO_STORE,'readwrite').objectStore(ZAD_AUDIO_STORE).put({url:item.url,title:item.title,blob,savedAt:Date.now()});q.onsuccess=resolve;q.onerror=()=>reject(q.error)});return blob};
+ const zadAudioDelete=async item=>{const saved=await zadAudioSaved(item.url);if(!saved)return;if(ZAD_NATIVE_AUDIO){await Filesystem.deleteFile({directory:Directory.Data,path:saved.path});zadAudioWriteNativeSaved(zadAudioNativeSaved().filter(x=>x.url!==item.url));return}const db=await zadAudioDb();await new Promise((resolve,reject)=>{const q=db.transaction(ZAD_AUDIO_STORE,'readwrite').objectStore(ZAD_AUDIO_STORE).delete(item.url);q.onsuccess=resolve;q.onerror=()=>reject(q.error)})};
  const zadAudioXmlText=(node,selector)=>node.querySelector(selector)?.textContent?.trim()||'';
  function zadAudioParse(xml){
   const doc=new DOMParser().parseFromString(xml,'application/xml');if(doc.querySelector('parsererror'))throw new Error('صيغة قائمة الصوتيات غير صالحة');
@@ -49,7 +57,8 @@
  async function zadAudioPlay(item,player,status){
   const saved=await zadAudioSaved(item.url);
   if(zadAudioObjectUrl){URL.revokeObjectURL(zadAudioObjectUrl);zadAudioObjectUrl=null}
-  if(saved?.blob){zadAudioObjectUrl=URL.createObjectURL(saved.blob);player.src=zadAudioObjectUrl;status.textContent='تشغيل من الهاتف دون إنترنت'}
+  if(saved?.uri){player.src=Capacitor.convertFileSrc(saved.uri);status.textContent='تشغيل من ملفات التطبيق دون إنترنت'}
+  else if(saved?.blob){zadAudioObjectUrl=URL.createObjectURL(saved.blob);player.src=zadAudioObjectUrl;status.textContent='تشغيل من الهاتف دون إنترنت'}
   else{player.src=item.url;status.textContent='تشغيل مباشر — يلزم الإنترنت'}
   zadAudioCurrent=item;try{await player.play()}catch(_){status.textContent='اضغط تشغيل من مشغّل الصوت لبدء الاستماع'}
  }
@@ -90,7 +99,7 @@
     const name=document.createElement('strong');name.textContent=saved.title;
     const play=document.createElement('button');play.type='button';play.textContent='▶ تشغيل دون إنترنت';play.addEventListener('click',()=>zadAudioPlay(item,player,playing));
     const remove=document.createElement('button');remove.type='button';remove.textContent='حذف التنزيل';
-    remove.addEventListener('click',async()=>{const db=await zadAudioDb();await new Promise((resolve,reject)=>{const q=db.transaction(ZAD_AUDIO_STORE,'readwrite').objectStore(ZAD_AUDIO_STORE).delete(item.url);q.onsuccess=resolve;q.onerror=()=>reject(q.error)});renderSaved()});
+    remove.addEventListener('click',async()=>{await zadAudioDelete(item);renderSaved()});
     row.append(name,play,remove);savedList.append(row);
    }
    if(!savedList.children.length){const empty=document.createElement('p');empty.className='zad-library-note';empty.textContent='ما ثماش تسجيلات محمّلة إلى حدّ الآن.';savedList.append(empty)}
