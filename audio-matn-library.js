@@ -686,6 +686,7 @@ import { FileTransfer } from '@capacitor/file-transfer';
   search.style.cssText='width:100%;padding:12px;border-radius:12px;margin:10px 0';
   const player=document.createElement('audio');player.controls=true;player.preload='none';player.style.cssText='width:100%;margin:12px 0';
   const playing=document.createElement('p');playing.className='zad-library-note';playing.textContent='اختر تسجيلاً للاستماع';
+  player.addEventListener('error',()=>{if(zadAudioCurrent)playing.textContent='تعذّر تحميل التسجيل؛ تثبّت من الاتصال أو أعد تنزيله للاستماع دون إنترنت.'});
   const list=document.createElement('div');list.className='zad-library-links';
   const savedTitle=document.createElement('h3');savedTitle.textContent='التسجيلات المحفوظة على الهاتف';
   const savedList=document.createElement('div');savedList.className='zad-library-links';
