@@ -2,6 +2,7 @@
 
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
+const vm = require('node:vm');
 
 const catalogPath = 'audio-matn-library.js';
 const source = fs.readFileSync(catalogPath, 'utf8');
@@ -66,6 +67,14 @@ assert.doesNotMatch(source, /النص:\s*ويكي مصدر\s*[—-]\s*رخصة C
 
 // The in-app audio library must not regress to social/video link lists.
 assert.ok(source.includes("const ZAD_AUDIO_FEED='https://samirmoustafa.com/podcast.xml'"), 'Audio library must use the official RSS feed');
+const audioTypeHelper = source.match(/function zadAudioIsAudioEnclosure\(url,mimeType\)\{[\\s\\S]*?\n \}/);
+assert.ok(audioTypeHelper, 'Audio RSS parser must include a reusable enclosure-type validator');
+const isAudioEnclosure = vm.runInNewContext('(' + audioTypeHelper[0] + ')');
+assert.equal(isAudioEnclosure('https://cdn.example.test/lesson.mp3', ''), true, 'Known audio extensions must be accepted when RSS omits MIME type');
+assert.equal(isAudioEnclosure('https://cdn.example.test/lesson.mp3', 'audio/mpeg'), true, 'Audio MIME types must be accepted');
+assert.equal(isAudioEnclosure('https://cdn.example.test/lesson.mp3', 'text/html'), false, 'Declared non-audio MIME types must be rejected even when the URL ends in .mp3');
+assert.equal(isAudioEnclosure('https://cdn.example.test/document.pdf', ''), false, 'Unknown non-audio extensions must be rejected when MIME type is absent');
+assert.match(source, /zadAudioIsAudioEnclosure\(url,mimeType\)/, 'RSS parsing must apply the enclosure-type validator before adding a track');
 assert.match(source, /const feedController=new AbortController\(\);const feedTimeout=setTimeout\(\(\)=>feedController\.abort\(\),15000\)/, 'Audio feed requests must have a bounded timeout');
 assert.match(source, /fetch\(ZAD_AUDIO_FEED,\{mode:'cors',cache:'no-cache',signal:feedController\.signal\}\)/, 'Audio feed fetch must use the timeout abort signal');
 assert.ok(source.includes('const controller=new AbortController();const timeout=setTimeout(()=>controller.abort(),30000);let response,contentType,blob;try{response=await fetch(item.url,{signal:controller.signal})') && source.includes('blob=await response.blob()}finally{clearTimeout(timeout)}'), 'Web audio file download timeout must cover the response body, not only response headers');
