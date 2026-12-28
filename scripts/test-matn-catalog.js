@@ -75,9 +75,9 @@ assert.match(source, /const filteredAudioItems=zadAudioItems\.filter[\s\S]*?ما
 assert.match(source, /function buildMatnSearchIndex\(items\)\{return items\.map\(item=>\(\{item,searchText:normalizeMatnSearch\(\[item\.name,item\.category,item\.sourceLabel,item\.text\]\.filter\(Boolean\)\.join\(' '\)\)\}\)\)\}/, 'Matn search index must normalize titles, categories, source attribution and embedded text once when built');
 assert.match(source, /const matnSearchIndex=buildMatnSearchIndex\(matnItems\)/, 'The normalized matn index must be built once from the catalog');
 assert.match(app, /id="zad-matn-search"[^>]*placeholder="ابحث في اسم المتن أو مصدره أو نصه\.\.\."/, 'Search placeholder must explain that titles, sources and full text are searchable');
-const indexBuilderMatch = source.match(/function buildMatnSearchIndex\(items\)\{[^}]+\}/);
+const indexBuilderMatch = source.match(/function buildMatnSearchIndex\(items\)\{return items\.map\(item=>\(\{item,searchText:normalizeMatnSearch\(\[item\.name,item\.category,item\.sourceLabel,item\.text\]\.filter\(Boolean\)\.join\(' '\)\)\}\)\)\}/);
 assert.ok(indexBuilderMatch, 'Matn search-index builder must be extractable for behavior tests');
-const buildMatnSearchIndex = vm.runInNewContext('(' + indexBuilderMatch[0] + ')');
+const buildMatnSearchIndex = new Function('normalizeMatnSearch','return (' + indexBuilderMatch[0] + ')')(normalizeMatnSearch);
 const filterExpression = source.match(/const filteredItems=matnSearchIndex\.filter\(entry=>([\s\S]*?)\)\.map\(entry=>entry\.item\);/);
 assert.ok(filterExpression, 'Indexed matn filtering expression must be extractable for behavior tests');
 const filterMatnItems = new Function('matnSearchIndex','q','cat','return matnSearchIndex.filter(entry=>' + filterExpression[1] + ').map(entry=>entry.item);');
