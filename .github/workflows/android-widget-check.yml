@@ -45,6 +45,8 @@ jobs:
         run: npm install --no-audit --no-fund
       - name: Run adhkar and audio library regression tests
         run: npm run test:adhkar
+      - name: Validate matn catalog and in-app readers
+        run: npm run test:matn
       - name: Prepare web app
         run: npm run build:web
       - name: Generate Android project
