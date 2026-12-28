@@ -37,6 +37,8 @@ assert.ok(source.includes('https://audio.islamweb.net/audio/index.php/audio/inde
 assert.ok(source.includes('فهرس 865 مادة صوتية (أرشيف مستقل)'), 'Huwaini archive must be labelled with its source type and catalogue count');
 assert.ok(source.includes('https://audio.islamweb.org/audio/lectures/2102/'));
 assert.ok(source.includes('https://www.al-eman.com/'));
+assert.ok(source.includes('https://baheth.ieasybooks.com/en/media/'), 'Khalid Al-Fulaij indexed audio sample must be included as an independent source');
+assert.ok(source.includes('منصة باحث — عينة صوتية مفهرسة'), 'Khalid sample source must not be confused with the official channel');
 assert.ok(source.includes('مصادر منشورة — يلزم فحص التسجيلات'));
 assert.ok(source.includes('لم نثبت بعد توفر ملفات تشغيل مباشرة أو حقوق إعادة الاستضافة'));
 console.log('Audio library tests passed: exact scholar list, Arabic search normalization, source links and cautious verification labels.');
