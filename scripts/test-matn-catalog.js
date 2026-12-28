@@ -15,6 +15,9 @@ assert.equal(new Set(names).size, names.length, 'Matn names must be unique');
 assert.equal(sourceUrls.length, names.length, 'Every matn must have a source URL');
 assert.equal(sourceLabels.length, names.length, 'Every matn must have a visible source label');
 assert.ok(embeddedTexts.length >= 2, 'Keep the existing in-app matn readers');
+assert.match(source, /المتون المتاحة للقراءة داخل التطبيق/);
+assert.match(source, /النص الكامل متاح داخل التطبيق/);
+assert.match(source, /النص الكامل غير مضمّن؛ افتح المصدر الأصلي/);
 assert.match(source, /credit\.textContent\s*=\s*'المصدر: '\s*\+\s*\(x\.sourceLabel\s*\|\|/);
 assert.doesNotMatch(source, /النص:\s*ويكي مصدر\s*[—-]\s*رخصة CC BY-SA/);
 
