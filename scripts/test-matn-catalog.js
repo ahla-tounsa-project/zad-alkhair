@@ -153,7 +153,7 @@ assert.doesNotMatch(source, /النص:\s*ويكي مصدر\s*[—-]\s*رخصة C
 
 // The in-app audio library must not regress to social/video link lists.
 assert.ok(source.includes("const ZAD_AUDIO_FEED='https://samirmoustafa.com/podcast.xml'"), 'Audio library must use the official RSS feed');
-const feedResponseHelper = source.match(/function zadAudioIsSafeFeedResponse\\(response\\)\\{[\\s\\S]*?\\n \\}/);
+const feedResponseHelper = source.match(/function zadAudioIsSafeFeedResponse\(response\)\{[\s\S]*?\n \}/);
 assert.ok(feedResponseHelper, 'RSS response validator must reject unsafe redirects and error documents');
 const isSafeFeedResponse = vm.runInNewContext('(' + feedResponseHelper[0] + ')', {URL});
 const feedResponse = (url, type, ok=true) => ({ok, url, headers:{get:()=>type}});
