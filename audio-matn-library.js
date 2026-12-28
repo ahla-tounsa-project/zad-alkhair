@@ -743,11 +743,13 @@ import { FileTransfer } from '@capacitor/file-transfer';
   matnList.append(availability);
   matnItems.filter(x=>(x.name.toLowerCase().includes(q)||x.category.includes(q))&&(cat==='الكل'||x.category===cat)).forEach(x=>{
    const row=document.createElement('article');row.className='zad-matn-item';
-   const info=document.createElement('div'),title=document.createElement('strong'),category=document.createElement('span'),availabilityLabel=document.createElement('small'),actions=document.createElement('div'),button=document.createElement('button');
+   const info=document.createElement('div'),title=document.createElement('strong'),category=document.createElement('span'),availabilityLabel=document.createElement('small'),reviewLabel=document.createElement('small'),actions=document.createElement('div'),button=document.createElement('button');
    title.textContent=x.name;category.textContent=x.category;category.className='zad-matn-category';
    availabilityLabel.className='zad-library-note';
    availabilityLabel.textContent=x.text?'النص الكامل متاح داخل التطبيق':'النص الكامل غير مضمّن؛ افتح المصدر الأصلي';
-   info.append(title,category,availabilityLabel);button.type='button';button.textContent=saved.includes(x.name)?'★ محفوظ':'☆ احفظ';
+   reviewLabel.className='zad-library-note';
+   reviewLabel.textContent='حالة المراجعة العلمية: '+(x.reviewStatus||'لم تتم مراجعته من مختص');
+   info.append(title,category,availabilityLabel,reviewLabel);button.type='button';button.textContent=saved.includes(x.name)?'★ محفوظ':'☆ احفظ';
    button.setAttribute('aria-pressed',saved.includes(x.name)?'true':'false');
    button.addEventListener('click',()=>{const next=readSaved();const i=next.indexOf(x.name);if(i>=0)next.splice(i,1);else next.push(x.name);writeSaved(next);renderMatn()});
    actions.className='zad-matn-actions';actions.append(button);
