@@ -667,10 +667,10 @@ import { FileTransfer } from '@capacitor/file-transfer';
  async function zadAudioPlay(item,player,status){
   const saved=await zadAudioSaved(item.url);
   if(zadAudioObjectUrl){URL.revokeObjectURL(zadAudioObjectUrl);zadAudioObjectUrl=null}
-  if(saved?.uri){player.src=Capacitor.convertFileSrc(saved.uri);status.textContent='تشغيل من ملفات التطبيق دون إنترنت'}
-  else if(saved?.blob){zadAudioObjectUrl=URL.createObjectURL(saved.blob);player.src=zadAudioObjectUrl;status.textContent='تشغيل من الهاتف دون إنترنت'}
+  if(saved?.uri){try{const info=await Filesystem.stat({directory:Directory.Data,path:saved.path});if(!info.size)throw new Error('الملف المحفوظ فارغ');player.src=Capacitor.convertFileSrc(saved.uri);status.textContent='تشغيل من ملفات التطبيق دون إنترنت'}catch(_){zadAudioWriteNativeSaved(zadAudioNativeSaved().filter(x=>x.url!==item.url));player.src=item.url;status.textContent='النسخة المحفوظة غير متاحة؛ محاولة التشغيل عبر الإنترنت'}}
+  else if(saved?.blob){if(saved.blob.size){zadAudioObjectUrl=URL.createObjectURL(saved.blob);player.src=zadAudioObjectUrl;status.textContent='تشغيل من الهاتف دون إنترنت'}else{player.src=item.url;status.textContent='النسخة المحفوظة فارغة؛ محاولة التشغيل عبر الإنترنت'}}
   else{player.src=item.url;status.textContent='تشغيل مباشر — يلزم الإنترنت'}
-  zadAudioCurrent=item;try{await player.play()}catch(_){status.textContent='اضغط تشغيل من مشغّل الصوت لبدء الاستماع'}
+  zadAudioCurrent=item;try{await player.play()}catch(_){status.textContent='تعذّر بدء التشغيل؛ تثبّت من الاتصال أو أعد تنزيل التسجيل'}
  }
  function renderScholars(){
   if(!audioGrid)return;
