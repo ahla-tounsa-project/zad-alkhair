@@ -137,6 +137,9 @@ assert.match(source, /fontSize=Math\.max\(14,fontSize-2\)/, 'Matn font size must
 assert.match(source, /fontSize=Math\.min\(30,fontSize\+2\)/, 'Matn font size must have an upper bound');
 assert.match(source, /resetSize\.addEventListener\('click',\(\)=>\{fontSize=18;updateFontSize\(\)\}\)/, 'Matn reader must restore its default font size');
 assert.match(source, /sizeLabel\.setAttribute\('aria-live','polite'\)/, 'Font-size changes must be announced accessibly');
+assert.match(app, /\.zad-matn-reader-controls\{display:flex;align-items:center;flex-wrap:wrap;gap:8px/, 'Reader controls must wrap cleanly on narrow screens');
+assert.match(app, /\.zad-matn-reader-controls button\{min-height:42px/, 'Reader controls must have touch-friendly button targets');
+assert.match(app, /\.zad-matn-reader-controls button:focus-visible/, 'Reader controls must expose a visible keyboard focus state');
 console.log('Matn catalog checks passed:', {
   entries: names.length,
   uniqueNames: new Set(names).size,
