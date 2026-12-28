@@ -108,7 +108,7 @@ assert.match(source, /item\.chapters\|\|\[\]\)\.map\(chapter=>chapter\.title\+' 
 assert.match(source, /فهرس الرسالة — '\+x\.chapters\.length\+' باباً'/, 'The app must render the Qayrawani chapter index in its matn card');
 assert.match(source, /متن جزئي: '\+x\.chapters\.filter\(chapter=>chapter\.text\)\.length\+' من '\+x\.chapters\.length\+' باب متاح داخل التطبيق'/, 'The app must label a partial transcription accurately');
 
-assert.match(source, /المتون المتاحة للقراءة داخل التطبيق/);
+assert.match(source, /نصوص كاملة: '\+embeddedCount\+' من '\+matnItems\.length\+'؛ متون جزئية: '\+partialCount/);
 assert.match(source, /النص الكامل متاح داخل التطبيق/);
 assert.match(source, /النص الكامل غير مضمّن؛ افتح المصدر الأصلي/);
 assert.match(source, /reviewLabel\.textContent='حالة المراجعة العلمية: '\+\(x\.reviewStatus\|\|'لم تتم مراجعته من مختص'\)/, 'Every matn must show a clear default scholarly-review status');
