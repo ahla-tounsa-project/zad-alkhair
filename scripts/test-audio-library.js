@@ -69,7 +69,7 @@ assert.ok(fs.readFileSync('scripts/check-audio-streams.js', 'utf8').includes('SK
 assert.ok(fs.readFileSync('scripts/check-audio-streams.js', 'utf8').includes('let skipped = 0;'), 'source verifier must report pages blocked to CI separately from verified pages');
 assert.ok(source.includes('307 مواد صوتية'));
 assert.ok(source.includes('484 مادة صوتية'));
-assert.ok(source.includes('شرح كشف الشبهات — خمسة دروس للاستماع'), 'Khalid Al-Fulaij five-lesson listening series must be included');
+assert.ok(source.includes('صفحة السلسلة — خمسة دروس'), 'Khalid Al-Fulaij five-lesson listening series must be included');
 assert.ok(source.includes('https://baheth.ieasybooks.com/en/speakers/'), 'Khalid Al-Fulaij speaker archive must be available as a collection source');
 assert.ok(source.includes('https://baheth.ieasybooks.com/en/playlists/'), 'Baheth audio playlists must be exposed as external collection sources, not counted as individual recordings');
 assert.ok(source.includes('https://www.way2allah.com/khotab-item-71984.htm'), 'Mahmoud Shaban first exact listening page must be indexed');
