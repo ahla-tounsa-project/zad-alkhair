@@ -7,10 +7,26 @@ const match = source.match(/const verses = (\[[\s\S]*?\n \]);/);
 assert.ok(match, 'verse data must exist');
 const verses = vm.runInNewContext(match[1]);
 assert.equal(verses.length, 34, 'the poem must contain 34 couplets');
+const window = {};
+vm.runInNewContext(source.slice(0, source.indexOf(" const root=document.getElementById")), { window });
+assert.equal(typeof window.zadFilterMatnVerses, 'function', 'reader search helper must be exposed for testing');
+assert.deepEqual(
+  window.zadFilterMatnVerses(verses, 'المرفوع').map(x => x.index),
+  [6],
+  'Arabic search must find the relevant couplet'
+);
+assert.deepEqual(
+  window.zadFilterMatnVerses(verses, 'الْحَدِيثِ').map(x => x.index),
+  [1, 2, 3, 4, 5, 6, 7, 8, 12, 14, 15, 16, 17, 20, 23, 24, 25, 28, 29, 31],
+  'Arabic search must ignore tashkeel'
+);
+assert.equal(window.zadFilterMatnVerses(verses, 'عبارة غير موجودة').length, 0, 'empty results must be handled');
 assert.equal(new Set(verses).size, 34, 'no couplet may be duplicated');
 assert.ok(verses.every(v => typeof v === 'string' && v.split('\n').length === 2 && v.split('\n').every(x => x.trim())), 'every couplet must contain two non-empty hemistichs');
 assert.equal(verses[14], 'وَمَا أَضَفْتَهُ إِلَى الأَصْحَابِ مِنْ\nقَوْلٍ وَفِعْلٍ فَهْوَ مَوْقُوفٌ زُكِنْ', 'verse 15 order must match the checked source');
 assert.equal(verses[30], 'مَتْرُوكُهُ مَا وَاحِدٌ بِهِ انْفَرَدْ\nوَأَجْمَعُوا لِضَعْفِهِ فَهْوَ يُرَدْ', 'verse 31 ending must match the checked source');
+assert.ok(source.includes('zad-matn-search'), 'reader must provide an in-reader search control');
+assert.ok(source.includes('نتائج البحث'), 'reader must display search result counts');
 assert.ok(source.includes('zad-matn-progress-v1'), 'reading progress key must remain stable');
 assert.ok(source.includes('maqraah.net/corpus/library/28'), 'reader must link to the cited checked edition');
 assert.ok(source.includes('localStorage.setItem(storageKey'), 'reader must persist progress');
