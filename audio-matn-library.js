@@ -2,10 +2,10 @@
  'use strict';
  const $=id=>document.getElementById(id);
  const audioScholars=[
-  {id:'samir-mustafa',name:'الشيخ سمير مصطفى',note:'مصادر رسمية مرتبطة بحسابات الشيخ.',sources:[{label:'يوتيوب الرسمي',url:'https://www.youtube.com/@samirmoustafa'},{label:'تيليغرام الرسمي',url:'https://t.me/sh_samirmostafa'},{label:'ساوند كلاود الرسمي',url:'https://soundcloud.com/shsamirmostafa'},{label:'قناة الصوتيات على تيليغرام',url:'https://t.me/sotyaat_samir'}]},
-  {id:'abu-ishaq-al-huwaini',name:'الشيخ أبو إسحاق الحويني',note:'الموقع والقنوات الرسمية للشيخ رحمه الله.',sources:[{label:'يوتيوب الرسمي',url:'https://www.youtube.com/@AlHuwayni'},{label:'تيليغرام الرسمي',url:'https://t.me/Alheweny'},{label:'ساوند كلاود الرسمي',url:'https://soundcloud.com/alhuwayni'},{label:'الموقع الرسمي',url:'https://alhuwayni.com'}]},
+  {id:'samir-mustafa',name:'الشيخ سمير مصطفى',note:'مصادر رسمية مرتبطة بحسابات الشيخ. توجد منشورات صوتية فعلية بالقناة الرسمية؛ جودة كل تسجيل تحتاج فحصاً مستقلاً قبل وصفه بالنقي أو العالي.',audioQuality:'لم تُقَس الجودة تقنياً بعد — لا نعتمد وصف «صوت واضح» قبل اختبار العينة.',sources:[{label:'يوتيوب الرسمي',url:'https://www.youtube.com/@samirmoustafa'},{label:'تيليغرام الرسمي',url:'https://t.me/sh_samirmostafa'},{label:'عينة صوتية منشورة بالقناة الرسمية',url:'https://t.me/s/sh_samirmostafa/17377'},{label:'ساوند كلاود الرسمي',url:'https://soundcloud.com/shsamirmostafa'},{label:'قناة الصوتيات على تيليغرام',url:'https://t.me/sotyaat_samir'}]},
+  {id:'abu-ishaq-al-huwaini',name:'الشيخ أبو إسحاق الحويني',note:'الموقع والقنوات الرسمية للشيخ رحمه الله. لم نثبت بعد جودة عينات صوتية بعينها.',audioQuality:'لم تُقَس الجودة تقنياً بعد — يلزم فحص عينة قبل اعتمادها كتسجيل واضح.',sources:[{label:'يوتيوب الرسمي',url:'https://www.youtube.com/@AlHuwayni'},{label:'تيليغرام الرسمي',url:'https://t.me/Alheweny'},{label:'ساوند كلاود الرسمي',url:'https://soundcloud.com/alhuwayni'},{label:'الموقع الرسمي',url:'https://alhuwayni.com'}]},
   {id:'mahmoud-shaaban',name:'الشيخ محمود شعبان',note:'وجدنا قناة تيليغرام تنشر مقاطع باسمه، لكنها تصرّح بأنها غير رسمية؛ لذلك لم نعتمدها ولم ننسب محتواها إليه.'},
-  {id:'abdulaziz-al-turaifi',name:'الشيخ عبد العزيز الطريفي',note:'قناة تيليغرام تصرّح بأنها القناة الرسمية للشيخ.',sources:[{label:'تيليغرام الرسمي',url:'https://t.me/abdulazizatarefe'}]},
+  {id:'abdulaziz-al-turaifi',name:'الشيخ عبد العزيز الطريفي',note:'قناة تيليغرام تصرّح بأنها القناة الرسمية للشيخ، وتحتوي منشورات صوتية. جودة التسجيلات لم تُختبر بعد.',audioQuality:'لم تُقَس الجودة تقنياً بعد — يلزم فحص عينة قبل اعتمادها كتسجيل واضح.',sources:[{label:'تيليغرام الرسمي',url:'https://t.me/abdulazizatarefe'},{label:'منشورات صوتية بالقناة الرسمية',url:'https://t.me/s/abdulazizatarefe'}]},
   {id:'khalid-al-fulaij',name:'الشيخ خالد الفليج',note:'قناة يوتيوب تصرّح بأنها القناة الرسمية للشيخ.',sources:[{label:'يوتيوب الرسمي',url:'https://www.youtube.com/@SHKALED1'}]},
   {id:'abbas-battawi',name:'الشيخ عباس بتاوي رحمه الله',note:'لم نعثر بعد على قناة رسمية أو مصدر موثوق يمكن اعتماده؛ نواصل البحث دون اعتماد قنوات إعادة النشر.'}
  ];
@@ -51,6 +51,7 @@
   const title=document.createElement('h3');title.textContent=scholar.name;
   const note=document.createElement('p');note.textContent=scholar.note;
   const section=document.createElement('div');section.className='zad-library-card';section.append(title,note);
+  if(scholar.audioQuality){const quality=document.createElement('p');quality.className='zad-library-note';quality.textContent='حالة جودة الصوت: '+scholar.audioQuality;section.append(quality);}
   if(scholar.sources&&scholar.sources.length){
    const list=document.createElement('div');list.className='zad-library-links';
    scholar.sources.forEach(source=>list.append(makeLink('فتح '+source.label,source.url)));
