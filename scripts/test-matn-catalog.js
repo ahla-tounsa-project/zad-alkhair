@@ -69,7 +69,7 @@ assert.match(source, /else if\(saved\?\.blob\).*تشغيل من الهاتف د�
 assert.match(source, /const ZAD_AUDIO_DB='zad-audio-offline-v1'/);
 assert.match(source, /const info=await Filesystem\.stat\(\{directory:Directory\.Data,path\}\);if\(!info\.size\)throw new Error\('الملف الصوتي فارغ'\)/, 'Android downloads must verify that a non-empty file was saved');
 assert.match(source, /catch\(error\)\{try\{await Filesystem\.deleteFile\(\{directory:Directory\.Data,path\}\)\}catch\(_\)\{\}throw error\}/, 'Failed Android downloads must clean up partial files');
-assert.match(source, /const contentType=\(response\.headers\.get\('content-type'\)\|\|' '\)\.toLowerCase\(\)/, 'Web downloads must inspect the response content type');
+assert.match(source, /const contentType=\(response\.headers\.get\('content-type'\)\|\|''\)\.toLowerCase\(\)/, 'Web downloads must inspect the response content type');
 assert.match(source, /contentType\.startsWith\('text\/'\)\|\|contentType\.includes\('application\/json'\)\|\|contentType\.includes\('application\/xml'\)/, 'Web downloads must reject HTML, JSON and XML error pages');
 
 console.log('Matn catalog checks passed:', {
