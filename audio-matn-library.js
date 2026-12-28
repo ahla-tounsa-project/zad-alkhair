@@ -1323,18 +1323,29 @@ import { FileTransfer } from '@capacitor/file-transfer';
   if(type&&!/^(?:application|binary)\/octet-stream$/i.test(type))return false;
   return /\.(?:mp3|m4a|aac|ogg|wav|flac)(?:$|[?#])/i.test(String(url||''));
  }
+ function zadAudioSafeEnclosureUrl(value){
+  try{
+   const url=new URL(String(value||''));
+   const host=url.hostname.toLowerCase();
+   if(url.protocol!=='https:'||!host||url.username||url.password||host==='localhost'||host.endsWith('.localhost')||host.endsWith('.local'))return '';
+   return url.href;
+  }catch(_){return ''}
+ }
  function zadAudioIsSafeFeedResponse(response){
   if(!response||response.ok!==true)return false;
-  try{const finalUrl=new URL(response.url||ZAD_AUDIO_FEED);if(finalUrl.protocol!=='https:')return false}catch(_){return false}
+  try{
+   const finalUrl=new URL(response.url||ZAD_AUDIO_FEED),feedUrl=new URL(ZAD_AUDIO_FEED);
+   if(finalUrl.protocol!=='https:'||finalUrl.hostname!==feedUrl.hostname||finalUrl.username||finalUrl.password)return false;
+  }catch(_){return false}
   const contentType=String(response.headers?.get?.('content-type')||'').split(';')[0].trim().toLowerCase();
   return !/^(?:text\/html|application\/(?:json|problem\\+json))$/.test(contentType);
  }
  function zadAudioParse(xml){
   const doc=new DOMParser().parseFromString(xml,'application/xml');if(doc.querySelector('parsererror'))throw new Error('صيغة قائمة الصوتيات غير صالحة');
   return [...doc.querySelectorAll('item')].map(node=>{
-   const enc=node.querySelector('enclosure'),url=enc?.getAttribute('url')||node.querySelector('link[rel="enclosure"]')?.getAttribute('href');
-   const mimeType=enc?.getAttribute('type')||'';
-   return url&&/^https:\/\//i.test(url)&&zadAudioIsAudioEnclosure(url,mimeType)?{id:zadAudioStableId(url),title:zadAudioXmlText(node,'title')||'محاضرة صوتية',url,mimeType,duration:(node.getElementsByTagName('itunes:duration')[0]?.textContent||zadAudioXmlText(node,'duration')),category:zadAudioXmlText(node,'category')||'محاضرات'}:null;
+   const enc=node.querySelector('enclosure'),rawUrl=enc?.getAttribute('url')||node.querySelector('link[rel="enclosure"]')?.getAttribute('href');
+   const url=zadAudioSafeEnclosureUrl(rawUrl),mimeType=enc?.getAttribute('type')||'';
+   return url&&zadAudioIsAudioEnclosure(url,mimeType)?{id:zadAudioStableId(url),title:zadAudioXmlText(node,'title')||'محاضرة صوتية',url,mimeType,duration:(node.getElementsByTagName('itunes:duration')[0]?.textContent||zadAudioXmlText(node,'duration')),category:zadAudioXmlText(node,'category')||'محاضرات'}:null;
   }).filter(Boolean);
  }
  const ZAD_AUDIO_FEED_CACHE='zad-audio-feed-cache-v1';
@@ -1342,12 +1353,12 @@ import { FileTransfer } from '@capacitor/file-transfer';
   try{
    const stored=JSON.parse(localStorage.getItem(ZAD_AUDIO_FEED_CACHE)||'null');
    const items=Array.isArray(stored)?stored:(stored?.version===1&&Array.isArray(stored.items)?stored.items:[]);
-   return items.filter(item=>item&&typeof item.title==='string'&&item.title.trim()&&typeof item.url==='string'&&/^https:\/\//i.test(item.url)&&zadAudioIsAudioEnclosure(item.url,item.mimeType||'')).slice(0,300).map(item=>({id:zadAudioStableId(item.url),title:item.title.trim().slice(0,240),url:item.url,mimeType:String(item.mimeType||'').slice(0,100),duration:String(item.duration||'').slice(0,40),category:String(item.category||'محاضرات').slice(0,100)}));
+   return items.filter(item=>item&&typeof item.title==='string'&&item.title.trim()&&zadAudioSafeEnclosureUrl(item.url)&&zadAudioIsAudioEnclosure(zadAudioSafeEnclosureUrl(item.url),item.mimeType||'')).slice(0,300).map(item=>({id:zadAudioStableId(item.url),title:item.title.trim().slice(0,240),url:zadAudioSafeEnclosureUrl(item.url),mimeType:String(item.mimeType||'').slice(0,100),duration:String(item.duration||'').slice(0,40),category:String(item.category||'محاضرات').slice(0,100)}));
   }catch(_){return []}
  }
  function zadAudioWriteFeedCache(items){
   try{
-   const safe=items.filter(item=>item&&typeof item.title==='string'&&item.title.trim()&&typeof item.url==='string'&&/^https:\/\//i.test(item.url)&&zadAudioIsAudioEnclosure(item.url,item.mimeType||'')).slice(0,300).map(item=>({title:item.title.trim().slice(0,240),url:item.url,mimeType:String(item.mimeType||'').slice(0,100),duration:String(item.duration||'').slice(0,40),category:String(item.category||'محاضرات').slice(0,100)}));
+   const safe=items.filter(item=>item&&typeof item.title==='string'&&item.title.trim()&&zadAudioSafeEnclosureUrl(item.url)&&zadAudioIsAudioEnclosure(zadAudioSafeEnclosureUrl(item.url),item.mimeType||'')).slice(0,300).map(item=>({title:item.title.trim().slice(0,240),url:zadAudioSafeEnclosureUrl(item.url),mimeType:String(item.mimeType||'').slice(0,100),duration:String(item.duration||'').slice(0,40),category:String(item.category||'محاضرات').slice(0,100)}));
    localStorage.setItem(ZAD_AUDIO_FEED_CACHE,JSON.stringify({version:1,items:safe}));
   }catch(_){}
  }
