@@ -104,5 +104,24 @@
   if(audioNotice)audioNotice.hidden=true;
  }
 
+ function renderMatn(){
+  if(!matnList)return;
+  const q=(matnSearch?.value||'').trim().toLowerCase(),cat=matnFilter?.value||'الكل',saved=readSaved();
+  matnList.replaceChildren();
+  matnItems.filter(x=>(x.name.toLowerCase().includes(q)||x.category.includes(q))&&(cat==='الكل'||x.category===cat)).forEach(x=>{
+   const row=document.createElement('article');row.className='zad-matn-item';
+   const info=document.createElement('div'),title=document.createElement('strong'),category=document.createElement('span'),actions=document.createElement('div'),button=document.createElement('button');
+   title.textContent=x.name;category.textContent=x.category;category.className='zad-matn-category';
+   info.append(title,category);button.type='button';button.textContent=saved.includes(x.name)?'★ محفوظ':'☆ احفظ';
+   button.setAttribute('aria-pressed',saved.includes(x.name)?'true':'false');
+   button.addEventListener('click',()=>{const next=readSaved();const i=next.indexOf(x.name);if(i>=0)next.splice(i,1);else next.push(x.name);writeSaved(next);renderMatn()});
+   actions.className='zad-matn-actions';actions.append(button);
+   if(x.sourceUrl)actions.append(makeLink('فتح المصدر',x.sourceUrl));
+   row.append(info,actions);matnList.append(row);
+  });
+ }
+ matnSearch?.addEventListener('input',renderMatn);
+ matnFilter?.addEventListener('change',renderMatn);
+
  renderScholars();renderMatn();
 })();
