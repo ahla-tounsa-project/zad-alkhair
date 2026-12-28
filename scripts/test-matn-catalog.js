@@ -97,8 +97,8 @@ fontWriter('الأصول الثلاثة', 1);
 assert.equal(fontHelpers('الأصول الثلاثة'), 14, 'Stored font size is clamped to the minimum');
 fontStorage.set('zad-matn-font-size-v1', '{bad json');
 assert.equal(fontHelpers('الأصول الثلاثة'), 18, 'Corrupt font preference storage falls back safely');
-assert.match(source, /let fontSize=zadMatnReadFontSize\\(x\\.name\\)/, 'Matn reader restores its saved font size');
-assert.match(source, /zadMatnWriteFontSize\\(x\\.name,fontSize\\)/, 'Matn reader persists font changes');
+assert.match(source, /let fontSize=zadMatnReadFontSize\(x\.name\)/, 'Matn reader restores its saved font size');
+assert.match(source, /zadMatnWriteFontSize\(x\.name,fontSize\)/, 'Matn reader persists font changes');
 
 const audioFilterExpression = source.match(/const filteredAudioItems=zadAudioItems\.filter\(x=>normalizeMatnSearch\(x\.title\)\.includes\(q\)\)/);
 assert.ok(audioFilterExpression, 'Audio title filtering must use the shared Arabic search normalizer');
