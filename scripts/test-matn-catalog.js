@@ -277,7 +277,7 @@ assert.match(source, /zad-matn-reader-controls/, 'Matn reader must expose scoped
 assert.match(source, /const partialCount=matnItems\.filter\(item=>!item\.text&&item\.chapters\?\.some\(chapter=>chapter\.text\)\)\.length/, 'Catalog must count partial chapter texts separately from complete texts');
 assert.match(source, /نصوص كاملة: '\+embeddedCount\+' من '\+matnItems\.length\+'؛ متون جزئية: '\+partialCount/, 'Catalog availability summary must distinguish complete and partial works');
 assert.match(source, /zadMatnReadFontSize\(x\.name\+' — '\+chapter\.title\)/, 'Each embedded chapter must restore its own saved reader font size');
-assert.match(source, /zadMatnWriteFontSize\(x\.name\+' — '\+chapter\.title\),fontSize\)/, 'Each embedded chapter must persist its own reader font size');
+assert.match(source, /zadMatnWriteFontSize\(x\.name\+' — '\+chapter\.title,fontSize\)/, 'Each embedded chapter must persist its own reader font size');
 assert.match(source, /تصغير خط '\+chapter\.title/, 'Chapter reader must provide accessible decrease-font control');
 assert.match(source, /تكبير خط '\+chapter\.title/, 'Chapter reader must provide accessible increase-font control');
 assert.match(source, /resetSize\.addEventListener\('click',\(\)=>\{fontSize=18;updateChapterFontSize\(\)\}\)/, 'Chapter reader must restore the default font size');
