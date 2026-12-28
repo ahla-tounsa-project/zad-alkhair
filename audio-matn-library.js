@@ -1711,6 +1711,7 @@ import { FileTransfer } from '@capacitor/file-transfer';
 
  function normalizeMatnSearch(value){return String(value||'').normalize('NFC').replace(/[\u064B-\u065F\u0670\u06D6-\u06ED\u0640]/g,'').replace(/[أإآٱ]/g,'ا').replace(/ى/g,'ي').toLowerCase().trim()}
  function buildMatnSearchIndex(items){return items.map(item=>({item,searchText:normalizeMatnSearch([item.name,item.category,item.sourceLabel,item.text,(item.chapters||[]).map(chapter=>chapter.title+' '+(chapter.text||'')).join(' ')].filter(Boolean).join(' '))}))}
+ function findMatchingMatnChapters(item,query){const q=normalizeMatnSearch(query);if(!q)return [];return (item.chapters||[]).filter(chapter=>normalizeMatnSearch([chapter.title,chapter.text].filter(Boolean).join(' ')).includes(q))}
  const matnSearchIndex=buildMatnSearchIndex(matnItems);
  function renderMatn(){
   if(!matnList)return;
@@ -1739,7 +1740,7 @@ import { FileTransfer } from '@capacitor/file-transfer';
    availabilityLabel.textContent=x.text?'النص الكامل متاح داخل التطبيق':x.chapters?.some(chapter=>chapter.text)?'متن جزئي: '+x.chapters.filter(chapter=>chapter.text).length+' من '+x.chapters.length+' باب متاح داخل التطبيق':'النص الكامل غير مضمّن؛ افتح المصدر الأصلي';
    reviewLabel.className='zad-library-note';
    reviewLabel.textContent='حالة المراجعة العلمية: '+(x.reviewStatus||'لم تتم مراجعته من مختص');
-   info.append(title,category,availabilityLabel,reviewLabel);const matchingChapters=q?(x.chapters||[]).filter(chapter=>normalizeMatnSearch([chapter.title,chapter.text].filter(Boolean).join(' ')).includes(q)):[];if(matchingChapters.length){const matchInfo=document.createElement('small');matchInfo.className='zad-library-note';matchInfo.textContent='نتيجة البحث داخل: '+matchingChapters.map(chapter=>chapter.title).join('، ');info.append(matchInfo)}if(!x.text&&x.sourceLabel){sourceInfo.className='zad-library-note';sourceInfo.textContent='المصدر: '+x.sourceLabel;info.append(sourceInfo)}if(!x.text&&(x.licenseName||x.licenseNotice)){rightsInfo.className='zad-library-note';rightsInfo.textContent=(x.licenseNotice||'')+(x.licenseName?' حالة الحقوق: '+x.licenseName+'.':'');info.append(rightsInfo)}button.type='button';button.textContent=saved.includes(x.name)?'★ محفوظ':'☆ احفظ';
+   info.append(title,category,availabilityLabel,reviewLabel);const matchingChapters=findMatchingMatnChapters(x,q);if(matchingChapters.length){const matchInfo=document.createElement('small');matchInfo.className='zad-library-note';matchInfo.textContent='نتيجة البحث داخل: '+matchingChapters.map(chapter=>chapter.title).join('، ');info.append(matchInfo)}if(!x.text&&x.sourceLabel){sourceInfo.className='zad-library-note';sourceInfo.textContent='المصدر: '+x.sourceLabel;info.append(sourceInfo)}if(!x.text&&(x.licenseName||x.licenseNotice)){rightsInfo.className='zad-library-note';rightsInfo.textContent=(x.licenseNotice||'')+(x.licenseName?' حالة الحقوق: '+x.licenseName+'.':'');info.append(rightsInfo)}button.type='button';button.textContent=saved.includes(x.name)?'★ محفوظ':'☆ احفظ';
    button.setAttribute('aria-pressed',saved.includes(x.name)?'true':'false');
    button.addEventListener('click',()=>{const next=readSaved();const i=next.indexOf(x.name);if(i>=0)next.splice(i,1);else next.push(x.name);writeSaved(next);renderMatn()});
    actions.className='zad-matn-actions';actions.append(button);
