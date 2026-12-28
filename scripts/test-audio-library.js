@@ -78,7 +78,7 @@ assert.ok(source.includes('https://old.way2allah.com/khotab-item-74234.htm'), 'M
 assert.ok(source.includes('https://way2allah.com/khotab-item-69846.htm'), 'Mahmoud Shaban fourth exact listening page must be indexed');
 assert.ok(source.includes('مصادر منشورة — يلزم فحص التسجيلات'));
 assert.ok(source.includes('جودة كل ملف وحقوق إعادة نشره لم تُحسم؛ الروابط للتشغيل من المصدر فقط.'));
-console.log('Audio library tests passed: six scholars, 46 unique listening pages, exact source links, Arabic search normalization and cautious verification labels.');
+console.log('Audio library tests passed: six scholars, 50 unique listening pages, exact source links, Arabic search normalization and cautious verification labels.');
 
 assert.ok(source.includes('https://www.way2allah.com/khotab-item-74233.htm'), 'Mahmoud Shaban page 74233 must be indexed');
 assert.ok(source.includes('https://www.way2allah.com/khotab-item-74231.htm'), 'Mahmoud Shaban page 74231 must be indexed');
