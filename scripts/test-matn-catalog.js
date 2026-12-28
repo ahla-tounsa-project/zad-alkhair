@@ -84,6 +84,14 @@ assert.equal(safeExternalUrl('not a URL'), '', 'Malformed URLs must be rejected'
 assert.equal(safeExternalUrl(null), '', 'Missing URLs must be rejected safely');
 assert.match(source, /أُعيد تنسيقه داخل التطبيق/);
 assert.equal((source.match(/هذا النص المعاد تنسيقه متاح كذلك بموجب CC BY-SA 4.0\./g)||[]).length, 2, 'Both adapted texts must be explicitly marked ShareAlike');
+for (const title of ['ألفية ابن مالك','متن ابن عاشر','رسالة ابن أبي زيد القيرواني']) {
+  const start = source.indexOf("name:'" + title + "'");
+  const end = source.indexOf("\n  {name:'", start);
+  const entry = source.slice(start, end < 0 ? start + 1800 : end);
+  assert.ok(entry.includes("licenseName:'") && entry.includes('النص الكامل غير مضمّن داخل التطبيق'), title + ' must disclose that the digital transcription rights are not verified');
+}
+assert.match(source, /if\(!x\.text&&x\.sourceLabel\)\{sourceInfo\.className='zad-library-note'/, 'Catalog entries without embedded text must show their source label');
+assert.match(source, /if\(!x\.text&&\(x\.licenseName\|\|x\.licenseNotice\)\)\{rightsInfo\.className='zad-library-note'/, 'Catalog entries without embedded text must show their rights status');
 assert.ok(source.includes("name:'الآجرومية'") && source.includes("sourceLabel:'ويكي مصدر — طبعة مصر 1343؛ التفريغ النصي يحتاج مقابلة ومراجعة'") && source.includes("licenseName:'حقوق التفريغ الرقمي غير محددة'") && source.includes('لم نتحقق مستقلاً من شروط إعادة استخدام هذا التفريغ الرقمي'), 'Ajurrumiyya must distinguish the historical edition status from unverified digital-transcription rights');
 assert.match(source, /تم المتن بحمد الله`\},/);
 assert.match(source, /المتون المتاحة للقراءة داخل التطبيق/);
