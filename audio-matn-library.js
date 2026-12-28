@@ -723,7 +723,7 @@ import { FileTransfer } from '@capacitor/file-transfer';
    zadAudioItems=zadAudioParse(xml);if(!zadAudioItems.length)throw new Error('لم نعثر على ملفات صوتية في الفهرس');
    status.textContent='تم العثور على '+zadAudioItems.length+' تسجيلاً صوتياً من الفهرس الرسمي.';
    renderList();renderSaved();
-  }).catch(()=>{status.textContent='تعذّر تحميل فهرس التسجيلات حالياً. لن نعرض روابط خارجية بديلة؛ أعد المحاولة عند توفر الاتصال.';const retry=document.createElement('button');retry.type='button';retry.textContent='إعادة المحاولة';retry.addEventListener('click',renderScholars);wrap.append(retry)}).finally(()=>clearTimeout(feedTimeout));
+  }).catch(error=>{status.textContent=error?.name==='AbortError'?'تأخّر ردّ مصدر التسجيلات أكثر من 15 ثانية؛ تثبّت من الاتصال وحاول من جديد.':'تعذّر تحميل فهرس التسجيلات حالياً. لن نعرض روابط خارجية بديلة؛ أعد المحاولة عند توفر الاتصال.';const retry=document.createElement('button');retry.type='button';retry.textContent='إعادة المحاولة';retry.addEventListener('click',renderScholars);wrap.append(retry)}).finally(()=>clearTimeout(feedTimeout));
   if(audioNotice)audioNotice.hidden=true;
  }
 
