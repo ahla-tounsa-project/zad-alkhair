@@ -36,7 +36,7 @@
   "وَقَدْ أَتَتْ كَالجَوْهَرِ المَكْنُونِ\nسَمَّيْتُهَا مَنْظُومَةَ البَيْقُونِي",
   "فَوْقَ الثَّلَاثِينَ بِأَرْبَعٍ أَتَتْ\nأَبْيَاتُهَا ثُمَّ بِخَيْرٍ خُتِمَتْ"
  ];
- const normalizeSearch=value=>window.zadNormalizeArabicSearch?window.zadNormalizeArabicSearch(value):String(value||'').normalize('NFKC').replace(/[\\u064B-\\u065F\\u0670\\u0640]/g,'').replace(/[أإآٱ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه').toLowerCase().trim();
+ const normalizeSearch=value=>window.zadNormalizeArabicSearch?window.zadNormalizeArabicSearch(value):String(value||'').normalize('NFKC').replace(/[\u064B-\u065F\u0670\u0640]/g,'').replace(/[أإآٱ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه').toLowerCase().trim();
  const filterMatnVerses=(items,query)=>{const q=normalizeSearch(query);return items.map((text,index)=>({text,index})).filter(item=>!q||normalizeSearch(item.text).includes(q));};
  window.zadFilterMatnVerses=filterMatnVerses;
  const root=document.getElementById('zad-matn-reader');
