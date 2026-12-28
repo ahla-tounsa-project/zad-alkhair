@@ -39,6 +39,7 @@ import { FileTransfer } from '@capacitor/file-transfer';
   req.onupgradeneeded=()=>{if(!req.result.objectStoreNames.contains(ZAD_AUDIO_STORE))req.result.createObjectStore(ZAD_AUDIO_STORE,{keyPath:'url'})};
   req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error);
  });
+ const zadAudioAllSaved=async()=>{if(ZAD_NATIVE_AUDIO)return zadAudioNativeSaved();try{const db=await zadAudioDb();return await new Promise((resolve,reject)=>{const q=db.transaction(ZAD_AUDIO_STORE).objectStore(ZAD_AUDIO_STORE).getAll();q.onsuccess=()=>resolve(q.result||[]);q.onerror=()=>reject(q.error)})}catch(_){return []}};
  const zadAudioSaved=async url=>{if(ZAD_NATIVE_AUDIO)return zadAudioNativeSaved().find(x=>x.url===url)||null;try{const db=await zadAudioDb();return await new Promise((resolve,reject)=>{const q=db.transaction(ZAD_AUDIO_STORE).objectStore(ZAD_AUDIO_STORE).get(url);q.onsuccess=()=>resolve(q.result||null);q.onerror=()=>reject(q.error)})}catch(_){return null}};
  const zadAudioSave=async item=>{if(ZAD_NATIVE_AUDIO){const path='zad-audio/'+item.id+'.mp3';try{await Filesystem.mkdir({directory:Directory.Data,path:'zad-audio',recursive:true})}catch(_){}const target=await Filesystem.getUri({directory:Directory.Data,path});await FileTransfer.downloadFile({url:item.url,path:target.uri,progress:false});const record={url:item.url,title:item.title,path,uri:target.uri,savedAt:Date.now()};const all=zadAudioNativeSaved().filter(x=>x.url!==item.url);all.push(record);zadAudioWriteNativeSaved(all);return record}const response=await fetch(item.url);if(!response.ok)throw new Error('تعذّر تنزيل الملف من المصدر');const blob=await response.blob();if(!blob.size)throw new Error('الملف الصوتي فارغ');const db=await zadAudioDb();await new Promise((resolve,reject)=>{const q=db.transaction(ZAD_AUDIO_STORE,'readwrite').objectStore(ZAD_AUDIO_STORE).put({url:item.url,title:item.title,blob,savedAt:Date.now()});q.onsuccess=resolve;q.onerror=()=>reject(q.error)});return blob};
  const zadAudioDelete=async item=>{const saved=await zadAudioSaved(item.url);if(!saved)return;if(ZAD_NATIVE_AUDIO){await Filesystem.deleteFile({directory:Directory.Data,path:saved.path});zadAudioWriteNativeSaved(zadAudioNativeSaved().filter(x=>x.url!==item.url));return}const db=await zadAudioDb();await new Promise((resolve,reject)=>{const q=db.transaction(ZAD_AUDIO_STORE,'readwrite').objectStore(ZAD_AUDIO_STORE).delete(item.url);q.onsuccess=resolve;q.onerror=()=>reject(q.error)})};
@@ -94,9 +95,11 @@ import { FileTransfer } from '@capacitor/file-transfer';
   };
   const renderSaved=async()=>{
    savedList.replaceChildren();
-   for(const item of zadAudioItems){const saved=await zadAudioSaved(item.url);if(!saved)continue;
+   const records=await zadAudioAllSaved();
+   for(const saved of records){
+    const item={id:saved.id||'saved',url:saved.url,title:saved.title||'تسجيل محفوظ',category:saved.category||'تسجيل محفوظ',duration:saved.duration||''};
     const row=document.createElement('div');row.className='zad-library-card';
-    const name=document.createElement('strong');name.textContent=saved.title;
+    const name=document.createElement('strong');name.textContent=item.title;
     const play=document.createElement('button');play.type='button';play.textContent='▶ تشغيل دون إنترنت';play.addEventListener('click',()=>zadAudioPlay(item,player,playing));
     const remove=document.createElement('button');remove.type='button';remove.textContent='حذف التنزيل';
     remove.addEventListener('click',async()=>{await zadAudioDelete(item);renderSaved()});
@@ -105,6 +108,7 @@ import { FileTransfer } from '@capacitor/file-transfer';
    if(!savedList.children.length){const empty=document.createElement('p');empty.className='zad-library-note';empty.textContent='ما ثماش تسجيلات محمّلة إلى حدّ الآن.';savedList.append(empty)}
   };
   search.addEventListener('input',renderList);
+  renderSaved();
   fetch(ZAD_AUDIO_FEED,{mode:'cors',cache:'no-cache'}).then(response=>{if(!response.ok)throw new Error('تعذّر الوصول إلى الفهرس الصوتي');return response.text()}).then(xml=>{
    zadAudioItems=zadAudioParse(xml);if(!zadAudioItems.length)throw new Error('لم نعثر على ملفات صوتية في الفهرس');
    status.textContent='تم العثور على '+zadAudioItems.length+' تسجيلاً صوتياً من الفهرس الرسمي.';
