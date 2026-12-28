@@ -26,11 +26,17 @@ if (recordings.length !== 20) {
       const hasEmbeddedMp3 = /data-file="https:\/\/[^\"]+\.mp3"/.test(html);
       const hasIslamCallMp3 = /audio\/series\/[^" ]+\.mp3/.test(html);
       const hasSalafRoadSeries = html.includes('kashf-01.mp3') && html.includes('kashf-05.mp3');
+      const expectedAuthor = isIslamCall ? 'عباس بن جمال بتاوي'
+        : isSalafRoad ? 'خالد الفليج'
+        : /\/info\/(318347|318348|318349)\//.test(recording.pageUrl) ? 'سمير مصطفى فرج'
+        : /\/info\/(467352|467375)\//.test(recording.pageUrl) ? 'عبد العزيز بن مرزوق الطريفي'
+        : 'أبو إسحاق الحويني';
+      const hasAttribution = html.includes(expectedAuthor);
       const validPlayer = (isIslamweb && hasEmbeddedMp3) || (isIslamCall && hasIslamCallMp3) || (isSalafRoad && hasSalafRoadSeries);
-      if (response.status === 200 && validPlayer) {
-        console.log('OK ' + response.status + ' verified listening source: ' + recording.title);
+      if (response.status === 200 && validPlayer && hasAttribution) {
+        console.log('OK ' + response.status + ' verified source and attribution (' + expectedAuthor + '): ' + recording.title);
       } else {
-        console.log('FAIL ' + response.status + ' ' + type + ' source page missing expected audio controls: ' + recording.title);
+        console.log('FAIL ' + response.status + ' ' + type + ' source page missing audio or author attribution (' + expectedAuthor + '): ' + recording.title);
         failures++;
       }
     } catch (error) {
