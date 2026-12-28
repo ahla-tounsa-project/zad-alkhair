@@ -11,6 +11,17 @@ const audioUrlA = 'https://example.org/audio/lecture-a.mp3';
 assert.equal(zadAudioStableId(audioUrlA), zadAudioStableId(audioUrlA), 'same audio URL keeps the same offline ID');
 assert.notEqual(zadAudioStableId(audioUrlA), zadAudioStableId('https://example.org/audio/lecture-b.mp3'), 'different audio URLs receive different IDs');
 assert.match(zadAudioStableId(audioUrlA), /^audio-[a-f0-9]+$/, 'offline ID is safe for a local filename');
+ 
+// Audio library guardrails: keep playback and downloads inside the app,
+// preserve offline storage on both Android and web, and avoid social redirects.
+assert.match(audioLibrary, /const ZAD_AUDIO_FEED='https:\/\/samirmoustafa\.com\/podcast\.xml'/, 'audio library uses its configured official RSS feed');
+assert.match(audioLibrary, /FileTransfer\.downloadFile/, 'Android audio downloads use native file transfer');
+assert.match(audioLibrary, /indexedDB\.open\(ZAD_AUDIO_DB/, 'web audio downloads use IndexedDB');
+assert.match(audioLibrary, /Capacitor\.convertFileSrc\(saved\.uri\)/, 'Android saved audio plays from local app storage');
+assert.match(audioLibrary, /URL\.createObjectURL\(saved\.blob\)/, 'web saved audio plays from local blob storage');
+assert.match(audioLibrary, /player\.src=item\.url/, 'stream playback uses the in-app audio player');
+assert.doesNotMatch(audioLibrary, /youtube\.com|youtu\.be|instagram\.com/i, 'audio library does not redirect to YouTube or Instagram');
+
 
 const start = html.indexOf('function createDailyDhikrProgress(');
 const end = html.indexOf('\nfunction setupDhikr(', start);
