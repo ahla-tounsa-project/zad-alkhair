@@ -2052,7 +2052,19 @@ body.zad-dark .zad-personal-photo-change{background:#263640;color:#d7eafa;border
 .zad-khair-item.done{background:#f2f8f2;color:#53715c}.zad-khair-item.done span{text-decoration:line-through}
 @media(max-width:420px){.zad-widget-actions{flex-direction:column}.zad-widget-dhikr{font-size:20px!important}}
 </style>
-</head>
+<style id="zad-audio-matn-library-v1">
+.zad-library-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-top:14px}
+.zad-library-card,.zad-matn-item{background:#17140e;border:1px solid #6b542b;border-radius:14px;padding:14px;color:#f4ead2}
+.zad-library-card h3{margin:0 0 7px;color:#f0d58b;font-size:18px}
+.zad-library-card p,.zad-library-note{color:#d4c7aa;font-size:14px}
+.zad-library-status,.zad-matn-category{display:inline-block;margin-top:7px;padding:4px 9px;border-radius:20px;background:#302514;color:#f0d58b;font-size:12px}
+.zad-matn-list{display:grid;gap:9px;margin-top:14px}
+.zad-matn-item{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.zad-matn-item strong{display:block;color:#f0d58b}
+.zad-matn-item button{white-space:nowrap}
+#audio-library input,#matn-library input,#matn-library select{width:100%;padding:12px;border-radius:11px;margin:7px 0 12px}
+@media(max-width:480px){.zad-library-grid{grid-template-columns:1fr}.zad-matn-item{align-items:flex-start;flex-direction:column}.zad-matn-item button{width:100%}}
+</style></head>
 <body>
 <div class="live-clock-bar" role="timer" aria-label="الساعة والتاريخ بتوقيت تونس"><span class="live-clock-label">الوقت الآن</span><span class="live-clock-time" id="zad-live-clock">--:--:--</span><span class="live-clock-date" id="zad-live-date">جاري تحديث التاريخ</span></div>
 <header class="hero"><div class="hero-photo-layer" aria-hidden="true"><img id="hero-photo-a" class="is-active" src="https://commons.wikimedia.org/wiki/Special:FilePath/Kaaba%2C_Masjid_Al-Haram%2C_Mecca%2C_Saudi_Arabia_-_panoramio.jpg?width=1600" alt=""><img id="hero-photo-b" src="" alt=""></div><div class="brand">زاد الخير</div><p class="tag">ذكرٌ يطمئنّ به القلب، وخيرٌ نرجو به رضا الله</p><p class="dua-request" id="saudi-dua-request" hidden>من فضلكم، دعوة خير في ظهر الغيب لأخي عايض، ولكم بالمثل</p>
@@ -2083,7 +2095,7 @@ body.zad-dark .zad-personal-photo-change{background:#263640;color:#d7eafa;border
 
 <nav class="nav" aria-label="أقسام الموقع">
 <button class="active" data-page="home">الرئيسية</button><button data-page="morning">أذكار الصباح</button><button data-page="evening">أذكار المساء</button><button data-page="hisn">حصن المسلم</button><button data-page="parents">برّ الوالدين</button><button data-page="prayer">بعد الصلاة</button><button data-page="sleep">قبل النوم</button><button data-page="duas">الأدعية</button><button data-page="names">الأسماء الحسنى</button><button data-page="tasbeeh">📿 المسبحة الإلكترونية</button><button data-page="khair">باب الخير</button><button data-page="tracker">متابعتي</button><button data-page="prayer-times">مواقيت الصلاة</button><button data-page="quran">القرآن الكريم</button><button data-page="qibla">القبلة</button><button data-page="khatma">الختمة</button><button data-page="calendar">الرزنامة</button><button data-page="settings">⚙️ الإعدادات</button>
-</nav>
+<button data-page="audio-library" type="button">🎧 المكتبة الصوتية</button><button data-page="matn-library" type="button">📚 المتون والمنظومات</button></nav>
 <main>
 <section class="view active" id="home">
 <div class="card zad-home-widget" id="zad-home-widget" hidden>
@@ -2342,12 +2354,33 @@ body.zad-dark .zad-personal-photo-change{background:#263640;color:#d7eafa;border
   <p>برّ الوالدين ليس كلمات تُقال فقط؛ هو دعاء صادق، وإحسان، ورحمة، ووفاء في حياتهما وبعد وفاتهما.</p>
  </div>
 </section>
-</main>
+
+<section class="view" id="audio-library">
+ <div class="card">
+  <h2>🎧 المكتبة الصوتية</h2>
+  <p class="muted">اختر الشيخ لفتح فهرسه المستقل. تُضاف التسجيلات بعد التثبت من النسبة والمصدر وحقوق الاستعمال.</p>
+  <input id="zad-audio-search" type="search" placeholder="ابحث عن شيخ..." aria-label="ابحث عن شيخ">
+  <p id="zad-audio-notice" class="zad-library-note" role="status" aria-live="polite"></p>
+  <div id="zad-audio-scholars" class="zad-library-grid"></div>
+ </div>
+</section>
+<section class="view" id="matn-library">
+ <div class="card">
+  <h2>📚 مكتبة المتون والمنظومات</h2>
+  <p class="muted">فهرس أولي للمتون، مع تصنيف وبحث وإمكانية حفظ المفضّل على جهازك.</p>
+  <input id="zad-matn-search" type="search" placeholder="ابحث عن متن أو مجال..." aria-label="ابحث عن متن">
+  <select id="zad-matn-filter" aria-label="تصنيف المتون">
+   <option>الكل</option><option>العقيدة</option><option>الحديث</option><option>التجويد</option><option>اللغة</option><option>الفقه</option>
+  </select>
+  <div id="zad-matn-list" class="zad-matn-list"></div>
+ </div>
+</section></main>
 <footer>زاد الخير • نسأل الله القبول والإخلاص • المحتوى قابل للمراجعة والتطوير<br><a href="./privacy-policy.html">سياسة الخصوصية</a> • <a href="mailto:97976262sa@gmail.com">اتصل بنا</a></footer>
 <!-- مكتبة الختمة الجماعية تتحمّل عند طلب استعمالها فقط -->
 <script src="./supabase-config.js"></script>
 <script src="./native-notifications.js"></script>
 <script src="./extra-features.js"></script>
+<script src="./audio-matn-library.js" defer></script>
 <script>
 (()=>{const $=s=>document.querySelector(s);let count=Number(localStorage.getItem('zad-count')||0);function show(id){document.querySelectorAll('.view').forEach(x=>x.classList.toggle('active',x.id===id));document.querySelectorAll('.nav button').forEach(x=>x.classList.toggle('active',x.dataset.page===id));history.replaceState(null,'','#'+id);window.scrollTo(0,0);if(id==='morning'||id==='evening')document.querySelector('#'+id+' .dhikr-start-btn')?.click()}document.querySelectorAll('[data-page]').forEach(b=>b.onclick=()=>show(b.dataset.page));document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>show(b.dataset.go));document.querySelectorAll('.home-shortcuts [data-go]').forEach(tile=>{tile.setAttribute('role','button');tile.setAttribute('tabindex','0');tile.addEventListener('keydown',event=>{if(event.key==='Enter'||event.key===' '){event.preventDefault();show(tile.dataset.go)}})});function paint(){$('#count').textContent=count;localStorage.setItem('zad-count',count)}$('#add').onclick=()=>{count++;paint()};$('#minus').onclick=()=>{count=Math.max(0,count-1);paint()};$('#reset').onclick=()=>{count=0;paint()};const zikrNames=['سبحان الله','الحمد لله','الله أكبر','لا إله إلا الله','سبحان الله وبحمده','سبحان الله العظيم','أستغفر الله وأتوب إليه','لا حول ولا قوة إلا بالله','اللهم صل وسلم على نبينا محمد'];let ni=Math.max(0,Math.min(zikrNames.length-1,Number(localStorage.getItem('zad-zikr-index')||0)));const zikrLabel=document.getElementById('zikrLabel'),changeZikr=document.getElementById('change');if(zikrLabel)zikrLabel.textContent=zikrNames[ni];if(changeZikr){changeZikr.onclick=null;changeZikr.addEventListener('click',event=>{event.preventDefault();ni=(ni+1)%zikrNames.length;if(zikrLabel)zikrLabel.textContent=zikrNames[ni];count=0;paint();localStorage.setItem('zad-zikr-index',String(ni));changeZikr.setAttribute('aria-label','الذكر الحالي: '+zikrNames[ni]);});};document.querySelectorAll('[data-task]').forEach(c=>{c.checked=localStorage.getItem('zad-task-'+c.dataset.task)==='1';c.onchange=()=>localStorage.setItem('zad-task-'+c.dataset.task,c.checked?'1':'0')});
 function createDailyDhikrProgress(id,storage,now=()=>new Date()){
