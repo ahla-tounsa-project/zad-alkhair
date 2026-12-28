@@ -3,8 +3,8 @@ const fs = require('node:fs');
 const source = fs.readFileSync('audio-matn-library.js', 'utf8');
 const recordings = [...source.matchAll(/\{title:'([^']+)',pageUrl:'([^']+)'\}/g)]
   .map(match => ({ title: match[1], pageUrl: match[2] }));
-if (recordings.length !== 50) {
-  console.error('Expected 50 individually indexed listening pages across six scholars, found', recordings.length);
+if (recordings.length !== 46) {
+  console.error('Expected 46 verified individually indexed listening pages across six scholars, found', recordings.length);
   process.exit(1);
 }
 const uniqueUrls = new Set(recordings.map(recording => recording.pageUrl));
@@ -65,6 +65,6 @@ if (uniqueUrls.size !== recordings.length) {
       clearTimeout(timer);
     }
   }
-  console.log('Verified ' + (recordings.length - failures - skipped) + '/' + recordings.length + ' unique listening pages; skipped ' + skipped + ' Islamweb pages blocked to GitHub automation (403).');
+  console.log('Verified ' + (recordings.length - failures - skipped) + '/' + recordings.length + ' verified unique listening pages; skipped ' + skipped + ' Islamweb pages blocked to GitHub automation (403).');
   if (failures) process.exitCode = 1;
 })().catch(error => { console.error(error); process.exitCode = 1; });
