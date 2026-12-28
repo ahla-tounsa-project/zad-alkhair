@@ -5,6 +5,7 @@ on:
     paths:
       - "index.html"
       - "audio-matn-library.js"
+      - "scripts/test-adhkar-progress.js"
       - "extra-features.js"
       - "scripts/native-notifications.js"
       - "scripts/install-android-adhan.py"
@@ -29,6 +30,8 @@ jobs:
           java-version: "21"
       - name: Install dependencies
         run: npm install --no-audit --no-fund
+      - name: Run adhkar and audio library regression tests
+        run: npm run test:adhkar
       - name: Prepare web app
         run: npm run build:web
       - name: Generate Android project
