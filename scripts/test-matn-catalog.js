@@ -77,6 +77,8 @@ assert.equal(isAudioEnclosure('https://cdn.example.test/lesson.mp3', 'binary/oct
 assert.equal(isAudioEnclosure('https://cdn.example.test/lesson.mp3', 'text/html'), false, 'Declared non-audio MIME types must be rejected even when the URL ends in .mp3');
 assert.equal(isAudioEnclosure('https://cdn.example.test/document.pdf', ''), false, 'Unknown non-audio extensions must be rejected when MIME type is absent');
 assert.match(source, /zadAudioIsAudioEnclosure\(url,mimeType\)/, 'RSS parsing must apply the enclosure-type validator before adding a track');
+assert.match(source, /status\.setAttribute\('role','status'\);status\.setAttribute\('aria-live','polite'\)/, 'Audio feed loading and error status must be announced to assistive technology');
+assert.match(source, /playing\.setAttribute\('role','status'\);playing\.setAttribute\('aria-live','polite'\)/, 'Audio playback and download status changes must be announced to assistive technology');
 assert.match(source, /const feedController=new AbortController\(\);const feedTimeout=setTimeout\(\(\)=>feedController\.abort\(\),15000\)/, 'Audio feed requests must have a bounded timeout');
 assert.match(source, /fetch\(ZAD_AUDIO_FEED,\{mode:'cors',cache:'no-cache',signal:feedController\.signal\}\)/, 'Audio feed fetch must use the timeout abort signal');
 assert.ok(source.includes('const controller=new AbortController();const timeout=setTimeout(()=>controller.abort(),30000);let response,contentType,blob;try{response=await fetch(item.url,{signal:controller.signal})') && source.includes('blob=await response.blob()}finally{clearTimeout(timeout)}'), 'Web audio file download timeout must cover the response body, not only response headers');
