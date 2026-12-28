@@ -29,6 +29,11 @@ assert.ok(source.includes('contentStatus:'), 'Ibn Ashir source limitations must 
 assert.ok(source.includes('(x.referenceLinks||[]).forEach'), 'catalogue must render additional institutional references');
 assert.equal((source.match(/readingStatus:/g)||[]).length, 11, 'all 11 catalogue entries must declare their in-app reading availability');
 assert.ok(source.includes('قارئ كامل داخل التطبيق متاح — 34 بيتاً.'), 'Bayquniyyah must be marked as available in the in-app reader');
+assert.ok(source.includes('قارئ كامل داخل التطبيق متاح — 61 بيتاً.'), 'Tuhfat al-Atfal must be marked as available as a 61-couplet in-app reader');
+assert.ok(source.includes('ضبط حسن الوراقي، مدرس القراءات وعلومها'), 'Tuhfat al-Atfal must identify the published text-control source');
+assert.ok(source.includes('سجل طبعة صفاقس 2016 — المكتبة الوطنية التونسية'), 'Tuhfat al-Atfal must expose its Sfax National Library catalogue record');
+assert.ok(source.includes("x.name==='البيقونية'||x.name==='تحفة الأطفال'"), 'both available matn readers must be reachable from the catalogue');
+
 assert.ok(source.includes('المصدر الخارجي فقط — لم يُدرج النص الكامل داخل التطبيق بعد.'), 'other matn entries must not be presented as in-app full texts');
 assert.ok(source.includes('x.readingStatus||x.contentStatus'), 'reading availability must be visible in each catalogue row');
 assert.ok(source.includes('سجل طبعة تونس 1873 — المكتبة الوطنية التونسية'), 'Ajurrumiyya must include the Tunisian National Library edition record');
