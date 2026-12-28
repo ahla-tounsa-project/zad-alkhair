@@ -73,7 +73,7 @@ assert.equal(normalizeMatnSearch('  آدابُ  '), 'اداب', 'Search must nor
 assert.equal(normalizeMatnSearch(null), '', 'Search normalizer must safely handle empty values');
 assert.match(source, /const filteredAudioItems=zadAudioItems\.filter[\s\S]*?ما لقيناش تسجيل يطابق البحث\.[\s\S]*?إظهار جميع التسجيلات[\s\S]*?search\.value='';renderList\(\)/, 'Audio searches with no matches must offer an accessible reset action');
 assert.match(source, /normalizeMatnSearch\(\[x\.name,x\.category,x\.sourceLabel,x\.text\]\.filter\(Boolean\)\.join\(' '\)\)\.includes\(q\)/, 'Matn search must index titles, categories, source attribution and embedded text with Arabic normalization');
-const filterExpression = source.match(/const filteredItems=matnItems\\.filter\\(x=>([\\s\\S]*?)\\);/);
+const filterExpression = source.match(/const filteredItems=matnItems\.filter\(x=>([\s\S]*?)\);/);
 assert.ok(filterExpression, 'Matn filtering expression must be extractable for behavior tests');
 const filterMatnItems = new Function('matnItems','q','cat','normalizeMatnSearch','return matnItems.filter(x=>' + filterExpression[1] + ');');
 const searchFixtures = [
