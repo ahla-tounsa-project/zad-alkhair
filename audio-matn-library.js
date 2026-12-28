@@ -1282,6 +1282,7 @@ import { FileTransfer } from '@capacitor/file-transfer';
  const ZAD_NATIVE_AUDIO=Capacitor.isNativePlatform();
  const ZAD_NATIVE_SAVED_KEY='zad-audio-native-saved-v1';
  let zadAudioItems=[], zadAudioCurrent=null, zadAudioObjectUrl=null, zadAudioPlayRequest=0;
+ let zadAudioErrorHandler=null;
  const zadAudioNativeSaved=()=>{try{const v=JSON.parse(localStorage.getItem(ZAD_NATIVE_SAVED_KEY)||'[]');return Array.isArray(v)?v:[]}catch(_){return []}};
  const zadAudioWriteNativeSaved=v=>{try{localStorage.setItem(ZAD_NATIVE_SAVED_KEY,JSON.stringify(v))}catch(_){}};
  const zadAudioDb=()=>new Promise((resolve,reject)=>{
@@ -1316,6 +1317,7 @@ import { FileTransfer } from '@capacitor/file-transfer';
  }
  async function zadAudioPlay(item,player,status){
   const request=++zadAudioPlayRequest;
+  if(zadAudioErrorHandler){player.removeEventListener('error',zadAudioErrorHandler);zadAudioErrorHandler=null}
   player.pause();player.removeAttribute('src');player.load();zadAudioCurrent=null;
   if(zadAudioObjectUrl){URL.revokeObjectURL(zadAudioObjectUrl);zadAudioObjectUrl=null}
   const saved=await zadAudioSaved(item.url);
@@ -1324,7 +1326,10 @@ import { FileTransfer } from '@capacitor/file-transfer';
   else if(saved?.blob){if(saved.blob.size){zadAudioObjectUrl=URL.createObjectURL(saved.blob);player.src=zadAudioObjectUrl;status.textContent='تشغيل من الهاتف دون إنترنت'}else{await zadAudioDelete(item).catch(()=>{});if(request!==zadAudioPlayRequest)return;player.src=item.url;status.textContent='النسخة المحفوظة فارغة؛ محاولة التشغيل عبر الإنترنت'}}
   else{player.src=item.url;status.textContent='تشغيل مباشر — يلزم الإنترنت'}
   if(request!==zadAudioPlayRequest)return;
-  zadAudioCurrent=item;try{await player.play()}catch(_){if(request===zadAudioPlayRequest)status.textContent='تعذّر بدء التشغيل؛ تثبّت من الاتصال أو أعد تنزيل التسجيل'}
+  zadAudioCurrent=item;
+  zadAudioErrorHandler=()=>{if(request===zadAudioPlayRequest&&zadAudioCurrent===item)status.textContent='تعذّر تحميل التسجيل؛ تثبّت من الاتصال أو أعد تنزيله للاستماع دون إنترنت.'};
+  player.addEventListener('error',zadAudioErrorHandler,{once:true});
+  try{await player.play()}catch(_){if(request===zadAudioPlayRequest)status.textContent='تعذّر بدء التشغيل؛ تثبّت من الاتصال أو أعد تنزيل التسجيل'}
  }
  function renderScholars(){
   if(!audioGrid)return;
@@ -1339,7 +1344,6 @@ import { FileTransfer } from '@capacitor/file-transfer';
   search.style.cssText='width:100%;padding:12px;border-radius:12px;margin:10px 0';
   const player=document.createElement('audio');player.controls=true;player.preload='none';player.style.cssText='width:100%;margin:12px 0';
   const playing=document.createElement('p');playing.className='zad-library-note';playing.setAttribute('role','status');playing.setAttribute('aria-live','polite');playing.textContent='اختر تسجيلاً للاستماع';
-  player.addEventListener('error',()=>{if(zadAudioCurrent)playing.textContent='تعذّر تحميل التسجيل؛ تثبّت من الاتصال أو أعد تنزيله للاستماع دون إنترنت.'});
   const list=document.createElement('div');list.className='zad-library-links';
   const savedTitle=document.createElement('h3');savedTitle.textContent='التسجيلات المحفوظة على الهاتف';
   const savedList=document.createElement('div');savedList.className='zad-library-links';
