@@ -3,6 +3,7 @@ name: Matn catalog integrity
 on:
   pull_request:
     paths:
+      - 'index.html'
       - 'audio-matn-library.js'
       - 'scripts/test-matn-catalog.js'
       - 'package.json'
