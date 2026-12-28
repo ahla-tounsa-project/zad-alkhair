@@ -11,9 +11,9 @@ vm.runInNewContext(source, {
 });
 assert.equal(window.zadAudioRecordingCounts.find(x=>x.id==='abu-ishaq-al-huwaini').count, 18, 'Huwaini player must contain eighteen individually indexed recordings');
 assert.equal(window.zadAudioRecordingCounts.find(x=>x.id==='samir-mustafa').count, 14, 'Samir Mustafa must have fourteen individually indexed listening pages');
-assert.equal(window.zadAudioRecordingCounts.reduce((sum,x)=>sum+x.count,0), 51, 'audio catalogue must include 46 individually indexed listening pages');
+assert.equal(window.zadAudioRecordingCounts.reduce((sum,x)=>sum+x.count,0), 51, 'audio catalogue must include 51 individually indexed listening pages');
 assert.equal(window.zadAudioRecordingCounts.find(x=>x.id==='mahmoud-shaaban').count, 9, 'Mahmoud Shaban must have nine individually indexed listening pages');
-assert.equal(window.zadAudioRecordingPageUrls.length, 51, 'all 46 indexed listening pages must be exposed to regression checks');
+assert.equal(window.zadAudioRecordingPageUrls.length, 51, 'all 51 indexed listening pages must be exposed to regression checks');
 assert.equal(new Set(window.zadAudioRecordingPageUrls).size, 51, 'every indexed listening page URL must be unique; duplicates are forbidden');
 const canonicalAudioPageKeys = window.zadAudioRecordingPageUrls.map(url => url.replace(/^https?:\/\/(?:old\.|www\.)?way2allah\.com/i, 'https://way2allah.com').replace(/\/+$/, ''));
 assert.equal(new Set(canonicalAudioPageKeys).size, 51, 'the same Way2Allah lecture must not be duplicated under old/www host aliases');
