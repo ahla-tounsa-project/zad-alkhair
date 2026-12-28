@@ -8,7 +8,7 @@ const catalogPath = 'audio-matn-library.js';
 const source = fs.readFileSync(catalogPath, 'utf8');
 const app = fs.readFileSync('index.html', 'utf8');
 const serviceWorker = fs.readFileSync('sw.js', 'utf8');
-assert.match(serviceWorker, /const CACHE='zad-alkhair-shell-v88'/, 'Bump the PWA shell cache when bundled app assets change');
+assert.match(serviceWorker, /const CACHE='zad-alkhair-shell-v89'/, 'Bump the PWA shell cache when bundled app assets change');
 assert.match(serviceWorker, /'\.\/audio-matn-library\.js'/, 'Keep the audio and matn library in the precached app shell');
 assert.match(serviceWorker, /!\[CACHE,QURAN_TEXT,QURAN_AUDIO,'zad-quran-audio-v1'\]\.includes\(key\)/, 'Updating the shell cache must preserve downloaded Quran text and audio caches');
 const names = [...source.matchAll(/\{name:'([^']+)'/g)].map(match => match[1]);
