@@ -33,7 +33,7 @@
  const readSaved=()=>{try{const value=JSON.parse(localStorage.getItem(savedKey)||'[]');return Array.isArray(value)?value.filter(x=>typeof x==='string'):[]}catch(_){return []}};
  const writeSaved=x=>{try{localStorage.setItem(savedKey,JSON.stringify(x))}catch(_){}};
  function makeLink(label,url){
-  const link=document.createElement('a');link.href=url;link.target='_blank';link.rel='noopener noreferrer';link.textContent=label;link.className='zad-library-source';return link;
+  const link=document.createElement('a');link.href=url;link.target='_blank';link.rel='noopener noreferrer';link.textContent=label;link.className='zad-library-source';link.title='يفتح المصدر الخارجي في تبويب جديد';link.setAttribute('aria-label',label+' — يفتح في تبويب جديد');return link;
  }
  function renderScholars(){
   if(!audioGrid)return;
@@ -50,20 +50,22 @@
    const title=document.createElement('h3');title.textContent=x.name;
    const note=document.createElement('p');note.textContent=x.note;
    const status=document.createElement('span');status.className='zad-library-status';status.textContent=x.sources?'مصادر منشورة — يلزم فحص التسجيلات':'قيد التثبت';
-   card.append(title,note,status);card.tabIndex=0;card.setAttribute('role','button');card.addEventListener('click',()=>openScholar(x));card.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openScholar(x)}});audioGrid.append(card);
+   card.append(title,note,status);card.tabIndex=0;card.setAttribute('role','button');card.setAttribute('aria-controls','zad-audio-detail');card.setAttribute('aria-expanded','false');card.setAttribute('aria-label','عرض مصادر '+x.name);card.addEventListener('click',()=>openScholar(x,card));card.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openScholar(x,card)}});audioGrid.append(card);
   });
  }
- function openScholar(scholar){
+ function openScholar(scholar,triggerCard){
   if(!audioDetail)return;
+  if(triggerCard)triggerCard.setAttribute('aria-expanded','true');
   audioGrid.hidden=true;if(audioSearch)audioSearch.hidden=true;if(audioNotice)audioNotice.hidden=true;
   audioDetail.replaceChildren();audioDetail.hidden=false;
-  const back=document.createElement('button');back.type='button';back.textContent='← رجوع إلى فهرس الشيوخ';back.addEventListener('click',()=>{audioDetail.hidden=true;audioGrid.hidden=false;if(audioSearch)audioSearch.hidden=false;if(audioNotice)audioNotice.hidden=false});
+  const back=document.createElement('button');back.type='button';back.textContent='← رجوع إلى فهرس الشيوخ';back.addEventListener('click',()=>{audioDetail.hidden=true;audioGrid.hidden=false;if(triggerCard)triggerCard.setAttribute('aria-expanded','false');if(audioSearch)audioSearch.hidden=false;if(audioNotice)audioNotice.hidden=false;triggerCard?.focus()});
   const title=document.createElement('h3');title.textContent=scholar.name;
   const note=document.createElement('p');note.textContent=scholar.note;
   const section=document.createElement('div');section.className='zad-library-card';section.append(title,note);
   if(scholar.audioQuality){const quality=document.createElement('p');quality.className='zad-library-note';quality.textContent='حالة جودة الصوت: '+scholar.audioQuality;section.append(quality);}
   if(scholar.sources&&scholar.sources.length){
-   const list=document.createElement('div');list.className='zad-library-links';
+   const sourceHeading=document.createElement('h4');sourceHeading.textContent='المصادر المتاحة ('+scholar.sources.length+')';section.append(sourceHeading);
+   const list=document.createElement('div');list.className='zad-library-links';list.setAttribute('aria-label','روابط مصادر '+scholar.name);
    scholar.sources.forEach(source=>list.append(makeLink('فتح '+source.label,source.url)));
    section.append(list);
   }else{
