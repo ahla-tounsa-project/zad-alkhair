@@ -1,0 +1,79 @@
+(()=> {
+ 'use strict';
+ const verses = [
+  "أَبْدَأُ بِالْحَمْدِ مُصَلِّيًا عَلَى\nمُحَمَّدٍ خَيْرِ نَبِيٍّ أُرْسِلَا",
+  "وَذِي مِنْ أَقْسَامِ الْحَدِيثِ عِدَّهْ\nوَكُلُّ وَاحِدٍ أَتَى وَحَدَّهْ",
+  "أَوَّلُهَا الصَّحِيحُ وَهْوَ مَا اتَّصَلْ\nإِسْنَادُهُ وَلَمْ يَشِذَّ أَوْ يُعَلْ",
+  "يَرْوِيهِ عَدْلٌ ضَابِطٌ عَنْ مِثْلِهِ\nمُعْتَمَدٌ فِي ضَبْطِهِ وَنَقْلِهِ",
+  "وَالْحَسَنُ الْمَعْرُوفُ طُرْقًا وَغَدَتْ\nرِجَالُهُ لَا كَالصَّحِيحِ اشْتَهَرَتْ",
+  "وَكُلُّ مَا عَنْ رُتْبَةِ الْحُسْنِ قَصُرْ\nفَهْوَ الضَّعِيفُ وَهْوَ أَقْسَامًا كَثُرْ",
+  "وَمَا أُضِيفَ لِلنَّبِيِّ الْمَرْفُوعُ\nوَمَا لِتَابِعٍ هُوَ الْمَقْطُوعُ",
+  "وَالْمُسْنَدُ الْمُتَّصِلُ الْإِسْنَادِ مِنْ\nرَاوِيهِ حَتَّى الْمُصْطَفَى وَلَمْ يَبِنْ",
+  "وَمَا بِسَمْعِ كُلِّ رَاوٍ يَتَّصِلْ\nإِسْنَادُهُ لِلْمُصْطَفَى فَالْمُتَّصِلْ",
+  "مُسَلْسَلٌ قُلْ مَا عَلَى وَصْفٍ أَتَى\nمِثْلُ أَمَا وَاللَّهِ أَنْبَأَنِي الْفَتَى",
+  "كَذَاكَ قَدْ حَدَّثَنِيهِ قَائِمًا\nأَوْ بَعْدَ أَنْ حَدَّثَنِي تَبَسَّمَا",
+  "عَزِيزٌ مَرْوِيُّ اثْنَيْنِ أَوْ ثَلَاثَةْ\nمَشْهُورٌ مَرْوِيٌّ فَوْقَ مَا ثَلَاثَةْ",
+  "مُعَنْعَنٌ كَعَنْ سَعِيدٍ عَنْ كَرَمْ\nوَمُبْهَمٌ مَا فِيهِ رَاوٍ لَمْ يُسَمْ",
+  "وَكُلُّ مَا قَلَّتْ رِجَالُهُ عَلَا\nوَضِدُّهُ ذَاكَ الَّذِي قَدْ نَزَلَا",
+  "وَمَا أَضَفْتَهُ إِلَى الْأَصْحَابِ مِنْ\nقَوْلٍ وَفِعْلٍ فَهْوَ مَوْقُوفٌ زُكِنْ",
+  "وَمُرْسَلٌ مِنْهُ الصِّحَابِيُّ سَقَطْ\nوَقُلْ غَرِيبٌ مَا رَوَى رَاوٍ فَقَطْ",
+  "وَكُلُّ مَا لَمْ يَتَّصِلْ بِحَالْ\nإِسْنَادُهُ مُنْقَطِعُ الْأَوْصَالْ",
+  "وَالْمُعْضَلُ السَّاقِطُ مِنْهُ اثْنَانِ\nوَمَا أَتَى مُدَلَّسًا نَوْعَانِ",
+  "الْأَوَّلُ الْإِسْقَاطُ لِلشَّيْخِ وَأَنْ\nيَنْقُلَ عَمَّنْ فَوْقَهُ بِعَنْ وَأَنْ",
+  "وَالثَّانِي لَا يُسْقِطُهُ لَكِنْ يَصِفْ\nأَوْصَافَهُ بِمَا بِهِ لَا يَنْعَرِفْ",
+  "وَمَا يُخَالِفْ ثِقَةٌ بِهِ الْمَلَا\nفَالشَّاذُّ وَالْمَقْلُوبُ قِسْمَانِ تَلَا",
+  "إِبْدَالُ رَاوٍ مَا بِرَاوٍ قِسْمُ\nوَقَلْبُ إِسْنَادٍ لِمَتْنٍ قِسْمُ",
+  "وَالْفَرْدُ مَا قَيَّدْتَهُ بِثِقَةِ\nأَوْ جَمْعٍ أَوْ قَصْرٍ عَلَى رِوَايَةِ",
+  "وَمَا بِعِلَّةٍ غُمُوضٍ أَوْ خَفَا\nمُعَلَّلٌ عِنْدَهُمُ قَدْ عُرِفَا",
+  "وَذُو اخْتِلَافِ سَنَدٍ أَوْ مَتْنِ\nمُضْطَرِبٌ عِنْدَ أُهَيْلِ الْفَنِّ",
+  "وَالْمُدْرَجَاتُ فِي الْحَدِيثِ مَا أَتَتْ\nمِنْ بَعْضِ أَلْفَاظِ الرُّوَاةِ اتَّصَلَتْ",
+  "وَمَا رَوَى كُلُّ قَرِينٍ عَنْ أَخِيهْ\nمُدَبَّجٌ فَاعْرِفْهُ حَقًّا وَانْتَخِهْ",
+  "مُتَّفِقٌ لَفْظًا وَخَطًّا مُتَّفِقْ\nوَضِدُّهُ فِيمَا ذَكَرْنَا الْمُفْتَرِقْ",
+  "مُؤْتَلِفٌ مُتَّفِقُ الْخَطِّ فَقَطْ\nوَضِدُّهُ مُخْتَلِفٌ فَاخْشَ الْغَلَطْ",
+  "وَالْمُنْكَرُ الْفَرْدُ بِهِ رَاوٍ غَدَا\nتَعْدِيلُهُ لَا يَحْمِلُ التَّفَرُّدَا",
+  "مَتْرُوكُهُ مَا وَاحِدٌ بِهِ انْفَرَدْ\nوَأَجْمَعُوا لِضَعْفِهِ فَهْوَ كَرَدْ",
+  "وَالْكَذِبُ الْمُخْتَلَقُ الْمَصْنُوعُ\nعَلَى النَّبِيِّ فَذَلِكَ الْمَوْضُوعُ",
+  "وَقَدْ أَتَتْ كَالْجَوْهَرِ الْمَكْنُونِ\nسَمَّيْتُهَا مَنْظُومَةَ الْبَيْقُونِي",
+  "فَوْقَ الثَّلَاثِينَ بِأَرْبَعٍ أَتَتْ\nأَقْسَامُهَا تَمَّتْ بِخَيْرٍ خُتِمَتْ"
+ ];
+ const root=document.getElementById('zad-matn-reader');
+ if(!root)return;
+ const storageKey='zad-matn-progress-v1';
+ const readPosition=()=>{try{const n=Number(localStorage.getItem(storageKey));return Number.isInteger(n)&&n>=0&&n<verses.length?n:0}catch(_){return 0}};
+ let current=readPosition(),fontSize=25;
+ const make=(tag,cls,text)=>{const el=document.createElement(tag);if(cls)el.className=cls;if(text!==undefined)el.textContent=text;return el};
+ function render(){
+  root.replaceChildren();
+  const panel=make('section','zad-matn-reader-panel');
+  const head=make('div','zad-matn-reader-head');
+  const heading=make('div','');heading.append(make('h3','', 'المنظومة البيقونية'),make('p','zad-matn-reader-meta','عمر بن محمد البيقوني • مصطلح الحديث • ٣٤ بيتاً'));
+  const close=make('button','zad-matn-close','إغلاق القارئ');close.type='button';close.addEventListener('click',()=>{root.hidden=true;});
+  head.append(heading,close);
+  const notice=make('p','zad-matn-reader-source','النص مضبوط مبدئياً ومقابل على نسختين منشورتين؛ يلزم اعتماد المراجعة العلمية قبل وصفه بأنه محقّق نهائياً.');
+  const controls=make('div','zad-matn-reader-controls');
+  const smaller=make('button','','A−'),larger=make('button','','A+');
+  smaller.type=larger.type='button';smaller.setAttribute('aria-label','تصغير الخط');larger.setAttribute('aria-label','تكبير الخط');
+  smaller.addEventListener('click',()=>{fontSize=Math.max(18,fontSize-2);render()});
+  larger.addEventListener('click',()=>{fontSize=Math.min(36,fontSize+2);render()});
+  controls.append(smaller,larger);
+  const list=make('div','zad-matn-verses');
+  verses.forEach((verse,index)=>{
+   const item=make('button','zad-matn-verse',verse);
+   item.type='button';item.style.fontSize=fontSize+'px';item.setAttribute('aria-label','البيت '+(index+1));
+   if(index===current){item.classList.add('is-current');item.setAttribute('aria-current','true')}
+   item.addEventListener('click',()=>{current=index;try{localStorage.setItem(storageKey,String(current))}catch(_){}render()});
+   list.append(item);
+  });
+  const progress=make('p','zad-matn-progress','موضع القراءة المحفوظ: البيت '+(current+1)+' من '+verses.length);
+  const nav=make('div','zad-matn-reader-nav');
+  const previous=make('button','','السابق'),next=make('button','','التالي');
+  previous.type=next.type='button';previous.disabled=current===0;next.disabled=current===verses.length-1;
+  previous.addEventListener('click',()=>move(-1));next.addEventListener('click',()=>move(1));
+  nav.append(previous,next);
+  const source=make('a','zad-matn-reader-link','مراجعة النص في ويكي مصدر');source.href='https://ar.wikisource.org/wiki/منظومة_البيقوني';source.target='_blank';source.rel='noopener noreferrer';
+  panel.append(head,notice,controls,list,progress,nav,source);root.append(panel);root.hidden=false;
+  list.children[current]?.scrollIntoView({block:'center',behavior:'smooth'});
+ }
+ function move(delta){current=Math.max(0,Math.min(verses.length-1,current+delta));try{localStorage.setItem(storageKey,String(current))}catch(_){}render()}
+ window.zadOpenMatnReader=(name)=>{if(name!=='البيقونية')return;current=readPosition();render()};
+})();
