@@ -7,6 +7,8 @@ on:
       - "scripts/test-adhkar-progress.js"
       - "matn-reader.js"
       - "scripts/test-matn-reader.js"
+      - "scripts/test-matn-search.js"
+      - "audio-matn-library.js"
       - ".github/workflows/adhkar-tests.yml"
   push:
     branches: ["main"]
@@ -30,6 +32,8 @@ jobs:
         run: node scripts/test-adhkar-progress.js
       - name: Run matn reader content tests
         run: node scripts/test-matn-reader.js
+      - name: Run Arabic matn search tests
+        run: node scripts/test-matn-search.js
       - name: Validate matn reader script syntax
         run: node --check matn-reader.js
       - name: Validate new feature script syntax
