@@ -10,7 +10,7 @@ import { FileTransfer } from '@capacitor/file-transfer';
   {name:'القواعد الأربع',category:'العقيدة',sourceUrl:'https://islamhouse.com/ar/books/497019',sourceLabel:'إسلام هاوس — نسخة عربية'},
   {name:'العقيدة الواسطية',category:'العقيدة',sourceUrl:'https://islamhouse.com/ar/books/1880/',sourceLabel:'إسلام هاوس — نسخة محققة'},
   {name:'الأربعون النووية',category:'الحديث',sourceUrl:'https://islamhouse.com/ar/books/5271',sourceLabel:'إسلام هاوس — النص والملفات'},
-  {name:'البيقونية',category:'الحديث',sourceUrl:'https://ar.wikisource.org/wiki/البيقونية',sourceLabel:'ويكي مصدر — نص منشور برخصة CC BY-SA',text:`أَبْـدَأُ بِالحَمْـدِ مُصَلِّيَـاً عَـلَـى
+  {name:'البيقونية',category:'الحديث',sourceUrl:'https://ar.wikisource.org/wiki/البيقونية',sourceLabel:'ويكي مصدر — منظومة البيقوني؛ CC BY-SA 4.0',licenseName:'CC BY-SA 4.0',licenseUrl:'https://creativecommons.org/licenses/by-sa/4.0/',licenseNotice:'نُقل النص من ويكي مصدر وأُعيد تنسيقه داخل التطبيق؛ المصدر يصنّف النص مجهول المصدر، ولم تتم مقابلته على طبعة مطبوعة.',text:`أَبْـدَأُ بِالحَمْـدِ مُصَلِّيَـاً عَـلَـى
 مُحَمَّـدٍ خَـيْـرِ نَـبِـيٍّ أُرْسِــلا
 
 وَذِي من أقْسَـامِ الحَديـثِ عِـدَّهْ
@@ -111,7 +111,7 @@ import { FileTransfer } from '@capacitor/file-transfer';
 
 فَـوْقَ الثَّلاثيـنَ بِأَرْبَـعٍ أَتَـتْ
 أَقْسامُها تَمَّتْ بِخَيْـرٍ خُتِمَـتْ`},
-  {name:'تحفة الأطفال',category:'التجويد',sourceUrl:'https://ar.wikisource.org/wiki/تحفة_الأطفال',sourceLabel:'ويكي مصدر — نص CC BY-SA',text:`يَقُولُ رَاجِي رَحْمَةِ الْغَفُورِ
+  {name:'تحفة الأطفال',category:'التجويد',sourceUrl:'https://ar.wikisource.org/wiki/تحفة_الأطفال',sourceLabel:'ويكي مصدر — نظم سليمان الجمزوري؛ CC BY-SA 4.0',licenseName:'CC BY-SA 4.0',licenseUrl:'https://creativecommons.org/licenses/by-sa/4.0/',licenseNotice:'نُقل النص من ويكي مصدر وأُعيد تنسيقه داخل التطبيق؛ لم تتم مقابلته على طبعة مطبوعة.',text:`يَقُولُ رَاجِي رَحْمَةِ الْغَفُورِ
 دَوْمًا سُلَيْمَانُ هُوَ الْجَمْزُورِي
 
 الْحَمْدُ لِلَّهِ مُصَلِّيًا عَلَى
@@ -618,7 +618,7 @@ import { FileTransfer } from '@capacitor/file-transfer';
    button.setAttribute('aria-pressed',saved.includes(x.name)?'true':'false');
    button.addEventListener('click',()=>{const next=readSaved();const i=next.indexOf(x.name);if(i>=0)next.splice(i,1);else next.push(x.name);writeSaved(next);renderMatn()});
    actions.className='zad-matn-actions';actions.append(button);
-   if(x.text){const reader=document.createElement('details'),summary=document.createElement('summary'),body=document.createElement('p'),credit=document.createElement('small');reader.className='zad-matn-reader';summary.textContent='قراءة المتن داخل التطبيق';body.textContent=x.text;body.style.whiteSpace='pre-line';body.style.lineHeight='2.1';credit.textContent='المصدر: '+(x.sourceLabel||'راجع رابط المصدر')+'؛ افتح المصدر لمراجعة النسخة الأصلية.';reader.append(summary,body,credit);actions.append(reader)}
+   if(x.text){const reader=document.createElement('details'),summary=document.createElement('summary'),body=document.createElement('p'),credit=document.createElement('small');reader.className='zad-matn-reader';summary.textContent='قراءة المتن داخل التطبيق';body.textContent=x.text;body.style.whiteSpace='pre-line';body.style.lineHeight='2.1';credit.textContent='المصدر: '+(x.sourceLabel||'راجع رابط المصدر')+'؛ افتح المصدر لمراجعة النسخة الأصلية.';reader.append(summary,body,credit);if(x.licenseUrl){const license=document.createElement('small'),licenseLink=document.createElement('a');license.className='zad-library-note';license.textContent=(x.licenseNotice||'')+' الرخصة: '+(x.licenseName||'رخصة المصدر')+' — ';licenseLink.href=x.licenseUrl;licenseLink.target='_blank';licenseLink.rel='noopener noreferrer';licenseLink.textContent='قراءة شروط الرخصة';license.append(licenseLink);reader.append(license)}actions.append(reader)}
    if(x.sourceUrl)actions.append(makeLink('فتح المصدر',x.sourceUrl));
    row.append(info,actions);matnList.append(row);
   });
