@@ -65,6 +65,9 @@ assert.doesNotMatch(home, /وردك اليوم|data-go="tasbeeh"|data-page="tasb
 // Offline audio records must retain enough metadata to render saved tracks consistently on web and Android.
 assert.match(source, /put\(\{url:item\.url,id:item\.id,title:item\.title,category:item\.category\|\|'محاضرات',duration:item\.duration\|\|'',mimeType:item\.mimeType\|\|'',blob,savedAt:Date\.now\(\)\}\)/);
 assert.match(source, /if\(saved\?\.uri\).*تشغيل من ملفات التطبيق دون إنترنت/s);
+assert.match(source, /async function zadAudioPlay[\s\S]*?const info=await Filesystem\.stat\(\{directory:Directory\.Data,path:saved\.path\}\)/, 'Android playback must verify that a saved file still exists');
+assert.match(source, /zadAudioWriteNativeSaved\(zadAudioNativeSaved\(\)\.filter\(x=>x\.url!==item\.url\)\);player\.src=item\.url/, 'Missing Android offline files must clear stale metadata and fall back to streaming');
+assert.match(source, /else if\(saved\?\.blob\)\{if\(saved\.blob\.size\)/, 'Web playback must reject empty saved audio blobs');
 assert.match(source, /else if\(saved\?\.blob\).*تشغيل من الهاتف دون إنترنت/s);
 assert.match(source, /const ZAD_AUDIO_DB='zad-audio-offline-v1'/);
 assert.match(source, /const info=await Filesystem\.stat\(\{directory:Directory\.Data,path\}\);if\(!info\.size\)throw new Error\('الملف الصوتي فارغ'\)/, 'Android downloads must verify that a non-empty file was saved');
