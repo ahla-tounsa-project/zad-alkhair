@@ -13,6 +13,9 @@ on:
     branches: ["main"]
     paths:
       - "index.html"
+      - "audio-matn-library.js"
+      - "package.json"
+      - "sw.js"
       - "scripts/test-adhkar-progress.js"
       - ".github/workflows/adhkar-tests.yml"
 permissions:
