@@ -49,6 +49,11 @@ assert.ok(jazariyyahEntry.includes('text:`') && jazariyyahEntry.length > 5500, '
 assert.ok(jazariyyahEntry.includes('## باب مخارج الحروف') && jazariyyahEntry.includes('## باب المد والقصر') && jazariyyahEntry.includes('## خاتمة'), 'Al-Jazariyyah must include its main sections and conclusion');
 assert.ok(jazariyyahEntry.includes("sourceUrl:'https://ar.wikisource.org/wiki/الجزرية'") && jazariyyahEntry.includes("licenseName:'GNU Free Documentation License'"), 'Al-Jazariyyah must preserve Wikisource attribution and its stated license');
 assert.ok(jazariyyahEntry.includes('نص مصنّف مجهول المصدر') && jazariyyahEntry.includes('لم تتم مقابلته'), 'Al-Jazariyyah must disclose its source and unreviewed status');
+const nawawiStart = source.indexOf("name:'الأربعون النووية'");
+const nawawiEnd = source.indexOf("\n  {name:'البيقونية'", nawawiStart);
+const nawawiEntry = source.slice(nawawiStart, nawawiEnd);
+assert.ok(nawawiEntry.includes("sourceUrl:'https://ar.wikisource.org/wiki/ملف:الأربعون_النووية_وشرحها.pdf'"), 'Nawawi must cite the public-domain scan, not an unlicensed modern transcription');
+assert.ok(nawawiEntry.includes("licenseName:'Public domain'") && nawawiEntry.includes('لم يُدرج بعد تفريغ نصّي داخل التطبيق'), 'Nawawi must disclose public-domain source status without falsely claiming a completed in-app transcription');
 assert.ok(source.includes("name:'البيقونية'") && source.includes("licenseName:'CC BY-SA 4.0'"), 'Bayquniyyah must declare its source license');
 assert.ok(source.includes("name:'تحفة الأطفال'") && source.includes("licenseUrl:'https://creativecommons.org/licenses/by-sa/4.0/'"), 'Tuhfat al-Atfal must link its exact license');
 assert.match(source, /if\(x\.licenseUrl\|\|x\.licenseName\|\|x\.licenseNotice\)\{const license=document\.createElement\('small'\)/, 'Reader must display rights status even when no license URL is available');
