@@ -37,6 +37,8 @@ assert.match(source, /تم المتن بحمد الله`\},/);
 assert.match(source, /المتون المتاحة للقراءة داخل التطبيق/);
 assert.match(source, /النص الكامل متاح داخل التطبيق/);
 assert.match(source, /النص الكامل غير مضمّن؛ افتح المصدر الأصلي/);
+assert.match(source, /reviewLabel\.textContent='حالة المراجعة العلمية: '\+\(x\.reviewStatus\|\|'لم تتم مراجعته من مختص'\)/, 'Every matn must show a clear default scholarly-review status');
+assert.match(source, /info\.append\(title,category,availabilityLabel,reviewLabel\)/, 'Scholarly-review status must be visible in each matn card');
 assert.match(source, /credit\.textContent\s*=\s*'المصدر: '\s*\+\s*\(x\.sourceLabel\s*\|\|/);
 assert.doesNotMatch(source, /النص:\s*ويكي مصدر\s*[—-]\s*رخصة CC BY-SA/);
 
