@@ -81,4 +81,4 @@ assert.ok(source.includes('https://www.way2allah.com/khotab-item-74233.htm'), 'M
 assert.ok(source.includes('https://www.way2allah.com/khotab-item-74231.htm'), 'Mahmoud Shaban page 74231 must be indexed');
 assert.ok(source.includes('https://www.way2allah.com/khotab-item-73668.htm'), 'Mahmoud Shaban page 73668 must be indexed');
 assert.ok(source.includes('https://www.way2allah.com/khotab-item-74864.htm'), 'Mahmoud Shaban page 74864 must be indexed');
-assert.ok(source.includes('https://www.way2allah.com/khotab-item-74229.htm'), 'Mahmoud Shaban page 74229 must be indexed');
+assert.ok(source.includes('https://www.way2allah.com/khotab-item-74187.htm'), 'Mahmoud Shaban distinct Surah An-Nur lesson 74187 must be indexed');
