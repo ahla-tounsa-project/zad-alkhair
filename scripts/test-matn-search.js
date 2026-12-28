@@ -23,4 +23,8 @@ assert.equal(matches(ibnAshir, 'مالكي'), true);
 assert.equal(matches(ibnAshir, 'مالكي', 'الفقه'), true);
 assert.equal(matches(ibnAshir, 'مالكي', 'الحديث'), false);
 assert.equal(matches(bayquniyyah, 'مالكي'), false);
+assert.ok(source.includes('فهرس المخطوطات — المكتبة الوطنية التونسية'), 'Ibn Ashir must expose the Tunisian National Library manuscript record');
+assert.ok(source.includes('طبعة تاريخية 1907/1908 — مكتبة بيت الحكمة'), 'Ibn Ashir must expose the historical Beit Al Hikma edition record');
+assert.ok(source.includes('contentStatus:'), 'Ibn Ashir source limitations must be visible until a digital text is approved');
+assert.ok(source.includes('(x.referenceLinks||[]).forEach'), 'catalogue must render additional institutional references');
 console.log('Arabic matn search checks passed: tashkeel/alef normalization, keyword search and category filtering.');
