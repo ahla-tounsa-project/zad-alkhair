@@ -7,7 +7,7 @@ const match = source.match(/const verses = (\[[\s\S]*?\n \]);/);
 assert.ok(match, 'verse data must exist');
 const verses = vm.runInNewContext(match[1]);
 assert.equal(verses.length, 34, 'the poem must contain 34 couplets');
-const tuhfaMatch = source.match(/const tuhfaVerses = (\[[\s\S]*?\n \]);/);
+const tuhfaMatch = source.match(/const tuhfaVerses = (\[[\s\S]*?\n\]);/);
 assert.ok(tuhfaMatch, 'Tuhfat al-Atfal verse data must exist');
 const tuhfaVerses = vm.runInNewContext(tuhfaMatch[1]);
 assert.equal(tuhfaVerses.length, 61, 'Tuhfat al-Atfal must contain 61 couplets');
