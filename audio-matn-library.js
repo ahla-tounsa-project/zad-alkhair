@@ -89,7 +89,7 @@ import { FileTransfer } from '@capacitor/file-transfer';
     const actions=document.createElement('div');actions.className='zad-library-links';
     const play=document.createElement('button');play.type='button';play.textContent='▶ استمع داخل التطبيق';play.addEventListener('click',()=>zadAudioPlay(item,player,playing));
     const download=document.createElement('button');download.type='button';download.textContent='↓ تنزيل للاستماع دون إنترنت';
-    download.addEventListener('click',async()=>{download.disabled=true;download.textContent='جارٍ التنزيل…';try{await zadAudioSave(item);download.textContent='✓ محفوظ على الهاتف';playing.textContent='تم حفظ التسجيل للاستماع دون إنترنت'}catch(error){download.textContent='تعذّر التنزيل';playing.textContent='لم يسمح مصدر الملف بالتنزيل داخل التطبيق. يلزم تفعيل الوصول المباشر للملفات من المصدر.'}finally{download.disabled=false}});
+    download.addEventListener('click',async()=>{download.disabled=true;download.textContent='جارٍ التنزيل…';try{await zadAudioSave(item);await renderSaved();download.textContent='✓ محفوظ على الهاتف';playing.textContent='تم حفظ التسجيل للاستماع دون إنترنت'}catch(error){download.textContent='تعذّر التنزيل';playing.textContent='لم يسمح مصدر الملف بالتنزيل داخل التطبيق. يلزم تفعيل الوصول المباشر للملفات من المصدر.'}finally{download.disabled=false}});
     actions.append(play,download);row.append(name,meta,actions);list.append(row);
    });
   };
