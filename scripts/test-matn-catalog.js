@@ -63,6 +63,14 @@ assert.match(source, /النص الكامل غير مضمّن؛ افتح الم�
 assert.match(source, /reviewLabel\.textContent='حالة المراجعة العلمية: '\+\(x\.reviewStatus\|\|'لم تتم مراجعته من مختص'\)/, 'Every matn must show a clear default scholarly-review status');
 assert.match(source, /if\(!filteredItems\.length\)\{[\s\S]*?ما لقيناش متن يطابق البحث أو التصنيف المختار\.[\s\S]*?إظهار جميع المتون[\s\S]*?matnSearch\.value='';if\(matnFilter\)matnFilter\.value='الكل'/, 'Empty matn searches must explain the result and provide an accessible reset action');
 assert.ok(source.includes('function normalizeMatnSearch(value){') && source.includes(".replace(/[\\u064B-\\u065F\\u0670\\u06D6-\\u06ED\\u0640]/g,'').replace(/[أإآٱ]/g,'ا').replace(/ى/g,'ي')"), 'Matn search must ignore Arabic diacritics, tatweel and common alef/yaa variants');
+const normalizerMatch = source.match(/function normalizeMatnSearch\\(value\\)\\{[^}]+\\}/);
+assert.ok(normalizerMatch, 'Arabic search normalizer must be extractable for behavior tests');
+const normalizeMatnSearch = vm.runInNewContext('(' + normalizerMatch[0] + ')');
+assert.equal(normalizeMatnSearch('إِبْنُ الْقَيِّمِ'), 'ابن القيم', 'Search must match Arabic words regardless of tashkeel and hamza form');
+assert.equal(normalizeMatnSearch('مُحَمَّــــد'), 'محمد', 'Search must ignore diacritics and tatweel');
+assert.equal(normalizeMatnSearch('الهدى'), 'الهدي', 'Search must normalize alif maqsurah to yaa');
+assert.equal(normalizeMatnSearch('  آدابُ  '), 'اداب', 'Search must normalize alef variants and trim surrounding spaces');
+assert.equal(normalizeMatnSearch(null), '', 'Search normalizer must safely handle empty values');
 assert.match(source, /const filteredAudioItems=zadAudioItems\.filter[\s\S]*?ما لقيناش تسجيل يطابق البحث\.[\s\S]*?إظهار جميع التسجيلات[\s\S]*?search\.value='';renderList\(\)/, 'Audio searches with no matches must offer an accessible reset action');
 assert.match(source, /normalizeMatnSearch\(x\.name\)\.includes\(q\)\|\|normalizeMatnSearch\(x\.category\)\.includes\(q\)/, 'Matn names and categories must both use normalized Arabic search');
 assert.match(source, /info\.append\(title,category,availabilityLabel,reviewLabel\)/, 'Scholarly-review status must be visible in each matn card');
