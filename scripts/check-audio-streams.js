@@ -3,7 +3,7 @@ const fs = require('node:fs');
 const source = fs.readFileSync('audio-matn-library.js', 'utf8');
 const recordings = [...source.matchAll(/\{title:'([^']+)',pageUrl:'([^']+)'\}/g)]
   .map(match => ({ title: match[1], pageUrl: match[2] }));
-if (recordings.length !== 20) {
+if (recordings.length !== 26) {
   console.error('Expected 20 indexed listening pages across five scholars, found', recordings.length);
   process.exit(1);
 }
@@ -28,7 +28,7 @@ if (recordings.length !== 20) {
       const hasSalafRoadSeries = html.includes('kashf-01.mp3') && html.includes('kashf-05.mp3');
       const expectedAuthor = isIslamCall ? 'عباس بن جمال بتاوي'
         : isSalafRoad ? 'خالد الفليج'
-        : /\/info\/(318347|318348|318349)\//.test(recording.pageUrl) ? 'سمير مصطفى فرج'
+        : /\/info\/(318347|318348|318349|664231|664230|664176|664175|485629|485628)\//.test(recording.pageUrl) ? 'سمير مصطفى فرج'
         : /\/info\/(467352|467375)\//.test(recording.pageUrl) ? 'عبد العزيز بن مرزوق الطريفي'
         : 'أبو إسحاق الحويني';
       const hasAttribution = html.includes(expectedAuthor);
