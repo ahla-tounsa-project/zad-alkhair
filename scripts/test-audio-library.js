@@ -9,6 +9,8 @@ vm.runInNewContext(source, {
   window,
   localStorage: { getItem: () => '[]', setItem: () => {} }
 });
+assert.equal(window.zadAudioRecordingCounts.find(x=>x.id==='abu-ishaq-al-huwaini').count, 12, 'Huwaini player must contain exactly twelve indexed recordings');
+assert.equal(window.zadAudioRecordingCounts.filter(x=>x.count>0).length, 1, 'only scholars with verified direct audio URLs may show the internal player');
 assert.deepEqual(Array.from(window.zadAudioScholarIds), [
   'samir-mustafa', 'abu-ishaq-al-huwaini', 'mahmoud-shaaban',
   'abdulaziz-al-turaifi', 'khalid-al-fulaij', 'abbas-battawi'
@@ -35,7 +37,7 @@ assert.ok(source.includes('https://samirmoustafa.com/podcast.xml'));
 assert.ok(source.includes('https://www.youtube.com/@Dr.Mahmoud_Shaban'));
 assert.ok(source.includes('https://audio.islamweb.net/audio/index.php/audio/index.php?page=lecview&sid=452'), 'Huwaini archive catalogue must remain available as a distinct non-official source');
 assert.ok(source.includes("recordings:[") && source.includes("كيف تصلي") && source.includes("حياة القلب"), 'Huwaini catalogue must include the twelve indexed Islamweb recordings');
-assert.ok(source.includes('https://audio.islamweb.net/audio/info/87465/كيف-تصلي'), 'Huwaini recordings must link back to the podcast index that lists their MP3 sources');
+assert.ok(source.includes('https://audio.islamweb.net/audio/info/87465/كيف-تصلي'), 'Huwaini recordings must link back to their exact Islamweb source pages');
 assert.ok(source.includes("document.createElement('audio')"), 'audio detail must provide a real HTML audio player');
 assert.ok(source.includes("player.controls=true"), 'audio player must expose native playback controls');
 assert.ok(source.includes("player.preload='none'"), 'audio player must not preload large recordings');
