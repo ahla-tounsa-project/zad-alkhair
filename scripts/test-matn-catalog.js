@@ -52,7 +52,7 @@ assert.ok(jazariyyahEntry.includes('نص مصنّف مجهول المصدر') &&
 assert.ok(source.includes("name:'البيقونية'") && source.includes("licenseName:'CC BY-SA 4.0'"), 'Bayquniyyah must declare its source license');
 assert.ok(source.includes("name:'تحفة الأطفال'") && source.includes("licenseUrl:'https://creativecommons.org/licenses/by-sa/4.0/'"), 'Tuhfat al-Atfal must link its exact license');
 assert.match(source, /if\(x\.licenseUrl\|\|x\.licenseName\|\|x\.licenseNotice\)\{const license=document\.createElement\('small'\)/, 'Reader must display rights status even when no license URL is available');
-assert.match(source, /licenseLink\.rel='noopener noreferrer'/, 'External license link must use safe rel attributes');
+assert.match(source, /link\.rel='noopener noreferrer'/, 'All validated external source and license links must use safe rel attributes');
 assert.match(source, /function zadMatnSafeExternalUrl\(value\)/, 'Matn source and license links must pass through a strict URL validator');
 assert.match(source, /const safeUrl=zadMatnSafeExternalUrl\(url\);if\(!safeUrl\)return null/, 'Invalid external URLs must not produce clickable links');
 assert.match(source, /const licenseLink=makeLink\(' قراءة شروط الرخصة',x\.licenseUrl\);if\(licenseLink\)license\.append\(licenseLink\)/, 'License links must use the same URL validation as source links');
