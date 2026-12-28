@@ -16,6 +16,11 @@ assert.equal(new Set(names).size, names.length, 'Matn names must be unique');
 assert.equal(sourceUrls.length, names.length, 'Every matn must have a source URL');
 assert.equal(sourceLabels.length, names.length, 'Every matn must have a visible source label');
 assert.ok(embeddedTexts.length >= 3, 'Keep at least three in-app matn readers');
+const catalogEntries = [...source.matchAll(/\\{name:'([^']+)'/g)].map((match, index, all) => source.slice(match.index, all[index + 1]?.index ?? source.length));
+for (const entry of catalogEntries.filter(item => /,text:`/.test(item))) {
+  assert.match(entry, /sourceLabel:'[^']+'/,'Every embedded matn must retain visible source attribution');
+  assert.ok(/licenseName:'[^']+'|licenseNotice:'[^']+'/.test(entry), 'Every embedded matn must disclose a reuse-rights status, including when the status is unknown');
+}
 assert.ok(source.includes("name:'القواعد الأربع'") && source.includes("### القاعدة الأولى") && source.includes("### القاعدة الرابعة"), 'Qawaid must include all four rules');
 const qawaidMatch = source.match(/name:'القواعد الأربع'[\s\S]*?text:`([\s\S]*?)`\},/);
 assert.ok(qawaidMatch && qawaidMatch[1].length > 3500, 'Qawaid in-app text must include its complete main body');
