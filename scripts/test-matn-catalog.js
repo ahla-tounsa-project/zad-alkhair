@@ -21,6 +21,7 @@ assert.ok(source.includes("name:'تحفة الأطفال'") && source.includes("
 assert.match(source, /if\(x\.licenseUrl\)\{const license=document\.createElement\('small'\)/, 'Reader must display license metadata when supplied');
 assert.match(source, /licenseLink\.rel='noopener noreferrer'/, 'External license link must use safe rel attributes');
 assert.match(source, /أُعيد تنسيقه داخل التطبيق/);
+assert.equal((source.match(/هذا النص المعاد تنسيقه متاح كذلك بموجب CC BY-SA 4.0\./g)||[]).length, 2, 'Both adapted texts must be explicitly marked ShareAlike');
 assert.ok(source.includes("name:'الآجرومية'") && source.includes("sourceLabel:'ويكي مصدر — طبعة مصر 1343، ملكية عامة؛ تفريغ نصي يحتاج مقابلة ومراجعة',text:`"), 'Ajurrumiyya must have an in-app transcription and explicit review status');
 assert.match(source, /تم المتن بحمد الله`\},/);
 assert.match(source, /المتون المتاحة للقراءة داخل التطبيق/);
