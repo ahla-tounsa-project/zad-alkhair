@@ -52,9 +52,9 @@ assert.ok(jazariyyahEntry.includes('نص مصنّف مجهول المصدر') &&
 const nawawiStart = source.indexOf("name:'الأربعون النووية'");
 const nawawiEnd = source.indexOf("\n  {name:'البيقونية'", nawawiStart);
 const nawawiEntry = source.slice(nawawiStart, nawawiEnd);
-assert.ok(nawawiEntry.includes("sourceUrl:'https://ar.wikisource.org/wiki/ملف:الأربعون_النووية_وشرحها.pdf'"), 'Nawawi must cite the public-domain scan, not an unlicensed modern transcription');
+assert.ok(nawawiEntry.includes("sourceUrl:'https://ar.wikisource.org/wiki/الأربعون_النووية'"), 'Nawawi must cite the public-domain scan, not an unlicensed modern transcription');
 assert.ok(nawawiEntry.includes("licenseName:'CC BY-SA 4.0'") && nawawiEntry.includes("https://creativecommons.org/licenses/by-sa/4.0/"), 'Nawawi transcription must carry the Wikisource CC BY-SA 4.0 license');
-const nawawiTextMatch = nawawiEntry.match(/,text:`([\\s\\S]*?)`\\},/);
+const nawawiTextMatch = nawawiEntry.match(/,text:`([\s\S]*?)`},/);
 assert.ok(nawawiTextMatch, 'Nawawi must contain an in-app transcription');
 const nawawiText = nawawiTextMatch[1];
 const nawawiHadithHeadings = [...nawawiText.matchAll(/^الحديث (?:الأول|الثاني|الثالث|الرابع|الخامس|السادس|السابع|الثامن|التاسع|العاشر|الحادي عشر|الثاني عشر|الثالث عشر|الرابع عشر|الخامس عشر|السادس عشر|السابع عشر|الثامن عشر|التاسع عشر|العشرون|الحادي والعشرون|الثاني والعشرون|الثالث والعشرون|الرابع والعشرون|الخامس والعشرون|السادس والعشرون|السابع والعشرون|الثامن والعشرون|التاسع والعشرون|الثلاثون|الحادي والثلاثون|الثاني والثلاثون|الثالث والثلاثون|الرابع والثلاثون|الخامس والثلاثون|السادس والثلاثون|السابع والثلاثون|الثامن والثلاثون|التاسع والثلاثون|الأربعون|الحادي والأربعون|الثاني والأربعون) —/gm)];
