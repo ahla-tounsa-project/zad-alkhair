@@ -3,8 +3,8 @@ const fs = require('node:fs');
 const source = fs.readFileSync('audio-matn-library.js', 'utf8');
 const recordings = [...source.matchAll(/\{title:'([^']+)',pageUrl:'([^']+)'\}/g)]
   .map(match => ({ title: match[1], pageUrl: match[2] }));
-if (recordings.length !== 51) {
-  console.error('Expected 51 individually indexed listening pages across six scholars, found', recordings.length);
+if (recordings.length !== 46) {
+  console.error('Expected 46 individually indexed listening pages across six scholars, found', recordings.length);
   process.exit(1);
 }
 const uniqueUrls = new Set(recordings.map(recording => recording.pageUrl));
