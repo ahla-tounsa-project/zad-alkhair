@@ -39,6 +39,8 @@ assert.match(source, /النص الكامل متاح داخل التطبيق/);
 assert.match(source, /النص الكامل غير مضمّن؛ افتح المصدر الأصلي/);
 assert.match(source, /reviewLabel\.textContent='حالة المراجعة العلمية: '\+\(x\.reviewStatus\|\|'لم تتم مراجعته من مختص'\)/, 'Every matn must show a clear default scholarly-review status');
 assert.match(source, /if\(!filteredItems\.length\)\{[\s\S]*?ما لقيناش متن يطابق البحث أو التصنيف المختار\.[\s\S]*?إظهار جميع المتون[\s\S]*?matnSearch\.value='';if\(matnFilter\)matnFilter\.value='الكل'/, 'Empty matn searches must explain the result and provide an accessible reset action');
+assert.match(source, /function normalizeMatnSearch\(value\)[\s\S]*?replace\(\/\[\\u064B-\\u065F\\u0670\\u06D6-\\u06ED\\u0640\]\/g,''\)[\s\S]*?replace\(\/[أإآٱ]\/g,'ا'\)[\s\S]*?replace\(\/ى\/g,'ي'\)/, 'Matn search must ignore Arabic diacritics, tatweel and common alef/yaa variants');
+assert.match(source, /normalizeMatnSearch\(x\.name\)\.includes\(q\)\|\|normalizeMatnSearch\(x\.category\)\.includes\(q\)/, 'Matn names and categories must both use normalized Arabic search');
 assert.match(source, /info\.append\(title,category,availabilityLabel,reviewLabel\)/, 'Scholarly-review status must be visible in each matn card');
 assert.match(source, /credit\.textContent\s*=\s*'المصدر: '\s*\+\s*\(x\.sourceLabel\s*\|\|/);
 assert.doesNotMatch(source, /النص:\s*ويكي مصدر\s*[—-]\s*رخصة CC BY-SA/);
