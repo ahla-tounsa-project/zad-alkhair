@@ -8,8 +8,11 @@ assert.ok(match, 'verse data must exist');
 const verses = vm.runInNewContext(match[1]);
 assert.equal(verses.length, 34, 'the poem must contain 34 couplets');
 const window = {};
-const searchHelpers = source.match(/ const normalizeSearch=[^\\n]+\\n const filterMatnVerses=[^\\n]+\\n window\\.zadFilterMatnVerses=filterMatnVerses;/);
-assert.ok(searchHelpers, 'reader search helpers must exist');
+const helperStart = source.indexOf(' const normalizeSearch=');
+const helperEnd = source.indexOf('\\n const root=', helperStart);
+assert.ok(helperStart >= 0 && helperEnd > helperStart, 'reader search helpers must exist');
+const searchHelpers = source.slice(helperStart, helperEnd);
+assert.ok(searchHelpers.includes('window.zadFilterMatnVerses=filterMatnVerses'), 'reader filter helper must be exposed');
 vm.runInNewContext(searchHelpers[0], { window });
 assert.equal(typeof window.zadFilterMatnVerses, 'function', 'reader search helper must be exposed for testing');
 assert.deepEqual(
