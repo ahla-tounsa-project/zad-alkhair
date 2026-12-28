@@ -4,6 +4,7 @@ const vm = require('node:vm');
 
 const html = fs.readFileSync('index.html', 'utf8');
 const audioLibrary = fs.readFileSync('audio-matn-library.js', 'utf8');
+const serviceWorker = fs.readFileSync('sw.js', 'utf8');
 const stableIdLine = audioLibrary.split('\n').find(line => line.trim().startsWith('const zadAudioStableId='));
 assert.ok(stableIdLine, 'audio library stable ID helper exists');
 const zadAudioStableId = vm.runInNewContext(stableIdLine + '\n zadAudioStableId', { Math });
@@ -21,6 +22,8 @@ assert.match(audioLibrary, /Capacitor\.convertFileSrc\(saved\.uri\)/, 'Android s
 assert.match(audioLibrary, /URL\.createObjectURL\(saved\.blob\)/, 'web saved audio plays from local blob storage');
 assert.match(audioLibrary, /player\.src=item\.url/, 'stream playback uses the in-app audio player');
 assert.doesNotMatch(audioLibrary, /youtube\.com|youtu\.be|instagram\.com/i, 'audio library does not redirect to YouTube or Instagram');
+assert.match(serviceWorker, /const CACHE='zad-alkhair-shell-v81'/, 'service worker cache version is bumped for the offline audio shell');
+assert.match(serviceWorker, /'\.\/audio-matn-library\.js'/, 'audio library bundle is precached for first-launch offline startup');
 
 
 const start = html.indexOf('function createDailyDhikrProgress(');
