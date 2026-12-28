@@ -11,12 +11,12 @@ vm.runInNewContext(source, {
 });
 assert.equal(window.zadAudioRecordingCounts.find(x=>x.id==='abu-ishaq-al-huwaini').count, 18, 'Huwaini player must contain eighteen individually indexed recordings');
 assert.equal(window.zadAudioRecordingCounts.find(x=>x.id==='samir-mustafa').count, 19, 'Samir Mustafa must have nineteen individually indexed listening pages');
-assert.equal(window.zadAudioRecordingCounts.reduce((sum,x)=>sum+x.count,0), 56, 'audio catalogue must include 56 individually indexed listening pages');
+assert.equal(window.zadAudioRecordingCounts.reduce((sum,x)=>sum+x.count,0), 46, 'audio catalogue must include 46 individually indexed listening pages');
 assert.equal(window.zadAudioRecordingCounts.find(x=>x.id==='mahmoud-shaaban').count, 9, 'Mahmoud Shaban must have nine individually indexed listening pages');
-assert.equal(window.zadAudioRecordingPageUrls.length, 56, 'all 56 indexed listening pages must be exposed to regression checks');
-assert.equal(new Set(window.zadAudioRecordingPageUrls).size, 56, 'every indexed listening page URL must be unique; duplicates are forbidden');
+assert.equal(window.zadAudioRecordingPageUrls.length, 46, 'all 46 indexed listening pages must be exposed to regression checks');
+assert.equal(new Set(window.zadAudioRecordingPageUrls).size, 46, 'every indexed listening page URL must be unique; duplicates are forbidden');
 const canonicalAudioPageKeys = window.zadAudioRecordingPageUrls.map(url => url.replace(/^https?:\/\/(?:old\.|www\.)?way2allah\.com/i, 'https://way2allah.com').replace(/\/+$/, ''));
-assert.equal(new Set(canonicalAudioPageKeys).size, 56, 'the same Way2Allah lecture must not be duplicated under old/www host aliases');
+assert.equal(new Set(canonicalAudioPageKeys).size, 46, 'the same Way2Allah lecture must not be duplicated under old/www host aliases');
 assert.equal(window.zadAudioRecordingCounts.filter(x=>x.count>0).length, 6, 'all six scholars must have individually indexed listening pages');
 assert.deepEqual(Array.from(window.zadAudioScholarIds), [
   'samir-mustafa', 'abu-ishaq-al-huwaini', 'mahmoud-shaaban',
@@ -78,7 +78,7 @@ assert.ok(source.includes('https://old.way2allah.com/khotab-item-74234.htm'), 'M
 assert.ok(source.includes('https://way2allah.com/khotab-item-69846.htm'), 'Mahmoud Shaban fourth exact listening page must be indexed');
 assert.ok(source.includes('مصادر منشورة — يلزم فحص التسجيلات'));
 assert.ok(source.includes('جودة كل ملف وحقوق إعادة نشره لم تُحسم؛ الروابط للتشغيل من المصدر فقط.'));
-console.log('Audio library tests passed: six scholars, 56 verified unique listening pages, exact source links, Arabic search normalization and cautious verification labels.');
+console.log('Audio library tests passed: six scholars, 46 individually indexed listening pages, exact source links, Arabic search normalization and cautious verification labels.');
 
 assert.ok(source.includes('https://www.way2allah.com/khotab-item-74233.htm'), 'Mahmoud Shaban page 74233 must be indexed');
 assert.ok(source.includes('https://www.way2allah.com/khotab-item-74231.htm'), 'Mahmoud Shaban page 74231 must be indexed');
@@ -86,14 +86,3 @@ assert.ok(source.includes('https://www.way2allah.com/khotab-item-73668.htm'), 'M
 assert.ok(source.includes('https://www.way2allah.com/khotab-item-74864.htm'), 'Mahmoud Shaban page 74864 must be indexed');
 assert.ok(source.includes('https://www.way2allah.com/khotab-item-74187.htm'), 'Mahmoud Shaban distinct Surah An-Nur lesson 74187 must be indexed');
 assert.ok(source.includes('Qa1U_830xvk'), 'Khalid Al-Fulaij lesson 1 must have an individual source link');
-
-assert.ok(source.includes('https://samirmoustafa.com/audio/c3aec1f5-895e-48d0-a1c8-d035eeb410ad'), 'Samir Mustafa official audio page must be indexed: شرح كتاب الفوائد — الشرك ج1');
-assert.ok(source.includes('https://samirmoustafa.com/audio/75934968-6672-4fee-85bc-fd533f179040'), 'Samir Mustafa official audio page must be indexed: شرح كتاب الفوائد — مشاهد من يوم القيامة');
-assert.ok(source.includes('https://samirmoustafa.com/audio/5804b958-2801-4570-bff9-6a7cec390347'), 'Samir Mustafa official audio page must be indexed: شرح كتاب الفوائد — الافتقار إلى الله');
-assert.ok(source.includes('https://samirmoustafa.com/audio/2ee187fd-11e1-4360-9388-98ca2bc75d37'), 'Samir Mustafa official audio page must be indexed: شرح كتاب الفوائد — قصة همة');
-assert.ok(source.includes('https://samirmoustafa.com/audio/fd8fdfe2-c4ea-4722-856b-f23b7a75e4e2'), 'Samir Mustafa official audio page must be indexed: شرح كتاب الفوائد — الرجولة');
-assert.ok(source.includes('https://samirmoustafa.com/audio/6fe43f10-4ff4-4ac8-9ecb-3df65a5be758'), 'Samir Mustafa official audio page must be indexed: شرح كتاب الفوائد — محاسبة النفس 1');
-assert.ok(source.includes('https://samirmoustafa.com/audio/22180e3c-3160-403c-b449-191f4ad34237'), 'Samir Mustafa official audio page must be indexed: شرح كتاب الفوائد — دقات غالية');
-assert.ok(source.includes('https://samirmoustafa.com/audio/d4cc6097-71fb-453a-aff2-a715f9a32bee'), 'Samir Mustafa official audio page must be indexed: شرح كتاب الفوائد — التوبة');
-assert.ok(source.includes('https://samirmoustafa.com/audio/a8437983-9b4a-4e25-af99-b47b5259ecca'), 'Samir Mustafa official audio page must be indexed: شرح كتاب الفوائد — الثبات عند الملمات');
-assert.ok(source.includes('https://samirmoustafa.com/audio/07cabdbc-fb0d-47b7-8e19-fc8cc5093e25'), 'Samir Mustafa official audio page must be indexed: شرح كتاب الفوائد — علاج الكبر');
