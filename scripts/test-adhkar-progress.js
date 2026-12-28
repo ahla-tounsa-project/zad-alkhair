@@ -170,7 +170,7 @@ const feedStorage = memoryStorage();
 const cacheContext = {
   localStorage: feedStorage,
   zadAudioStableId: url => 'audio-' + String(url.length),
-  zadAudioIsAudioEnclosure: (url, type) => /^audio\\//i.test(type) || /\\.(mp3|m4a|aac|ogg|wav|flac)(?:$|[?#])/i.test(url)
+  zadAudioIsAudioEnclosure: (url, type) => /^audio\//i.test(type) || /\.(mp3|m4a|aac|ogg|wav|flac)(?:$|[?#])/i.test(url)
 };
 const feedCache = vm.runInNewContext(
   audioLibrary.slice(feedCacheStart, feedCacheEnd) + '\n({ zadAudioReadFeedCache, zadAudioWriteFeedCache })',
