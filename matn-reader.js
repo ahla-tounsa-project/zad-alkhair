@@ -36,6 +36,9 @@
   "وَقَدْ أَتَتْ كَالجَوْهَرِ المَكْنُونِ\nسَمَّيْتُهَا مَنْظُومَةَ البَيْقُونِي",
   "فَوْقَ الثَّلَاثِينَ بِأَرْبَعٍ أَتَتْ\nأَبْيَاتُهَا ثُمَّ بِخَيْرٍ خُتِمَتْ"
  ];
+ const normalizeSearch=value=>window.zadNormalizeArabicSearch?window.zadNormalizeArabicSearch(value):String(value||'').normalize('NFKC').replace(/[\\u064B-\\u065F\\u0670\\u0640]/g,'').replace(/[أإآٱ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه').toLowerCase().trim();
+ const filterMatnVerses=(items,query)=>{const q=normalizeSearch(query);return items.map((text,index)=>({text,index})).filter(item=>!q||normalizeSearch(item.text).includes(q));};
+ window.zadFilterMatnVerses=filterMatnVerses;
  const root=document.getElementById('zad-matn-reader');
  if(!root)return;
  const style=document.createElement('style');
@@ -46,6 +49,8 @@
   .zad-matn-reader-meta,.zad-matn-reader-source,.zad-matn-progress{color:#d4c7aa;font-size:13px}
   .zad-matn-reader-source{margin:12px 0}
   .zad-matn-reader-controls{justify-content:flex-start;margin:12px 0}
+  .zad-matn-search{width:100%;box-sizing:border-box;padding:11px 12px;border:1px solid #8a6b35;border-radius:10px;background:#211c13;color:#f5ecd9;font:inherit}
+  .zad-matn-search-count{margin:7px 2px;color:#d4c7aa;font-size:13px}
   .zad-matn-reader-controls button,.zad-matn-reader-nav button,.zad-matn-close{padding:9px 14px;border:1px solid #9c7a3b;border-radius:10px;background:#302514;color:#f6e5b7}
   .zad-matn-reader-nav button:disabled{opacity:.45}
   .zad-matn-verses{display:grid;gap:8px;max-height:65vh;overflow:auto;padding:3px}
@@ -57,7 +62,7 @@
  document.head.append(style);
  const storageKey='zad-matn-progress-v1';
  const readPosition=()=>{try{const n=Number(localStorage.getItem(storageKey));return Number.isInteger(n)&&n>=0&&n<verses.length?n:0}catch(_){return 0}};
- let current=readPosition(),fontSize=25;
+ let current=readPosition(),fontSize=25,searchQuery='';
  const make=(tag,cls,text)=>{const el=document.createElement(tag);if(cls)el.className=cls;if(text!==undefined)el.textContent=text;return el};
  function render(){
   root.replaceChildren();
@@ -73,7 +78,12 @@
   smaller.addEventListener('click',()=>{fontSize=Math.max(18,fontSize-2);render()});
   larger.addEventListener('click',()=>{fontSize=Math.min(36,fontSize+2);render()});
   controls.append(smaller,larger);
+  const search=make('input','zad-matn-search');search.type='search';search.placeholder='ابحث داخل أبيات المنظومة…';search.setAttribute('aria-label','البحث داخل أبيات البيقونية');search.value=searchQuery;
+  const searchCount=make('p','zad-matn-search-count','');
   const list=make('div','zad-matn-verses');
+  const filtered=filterMatnVerses(verses,searchQuery);
+  searchCount.textContent='نتائج البحث: '+filtered.length+' من '+verses.length;
+  search.addEventListener('input',()=>{searchQuery=search.value;const found=filterMatnVerses(verses,searchQuery);searchCount.textContent='نتائج البحث: '+found.length+' من '+verses.length;const visible=new Set(found.map(x=>x.index));Array.from(list.children).forEach((node,index)=>{node.hidden=!visible.has(index)});});
   verses.forEach((verse,index)=>{
    const item=make('button','zad-matn-verse',verse);
    item.type='button';item.style.fontSize=fontSize+'px';item.setAttribute('aria-label','البيت '+(index+1));
@@ -88,7 +98,7 @@
   previous.addEventListener('click',()=>move(-1));next.addEventListener('click',()=>move(1));
   nav.append(previous,next);
   const source=make('a','zad-matn-reader-link','مراجعة النص وبيانات التحقيق في المقرأة');source.href='https://maqraah.net/corpus/library/28/?lang=ar';source.target='_blank';source.rel='noopener noreferrer';
-  panel.append(head,notice,controls,list,progress,nav,source);root.append(panel);root.hidden=false;
+  panel.append(head,notice,controls,search,searchCount,list,progress,nav,source);root.append(panel);root.hidden=false;
   list.children[current]?.scrollIntoView({block:'center',behavior:'smooth'});
  }
  function move(delta){current=Math.max(0,Math.min(verses.length-1,current+delta));try{localStorage.setItem(storageKey,String(current))}catch(_){}render()}
