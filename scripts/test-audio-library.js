@@ -37,12 +37,13 @@ assert.ok(source.includes('https://samirmoustafa.com/podcast.xml'));
 assert.ok(source.includes('https://www.youtube.com/@Dr.Mahmoud_Shaban'));
 assert.ok(source.includes('https://audio.islamweb.net/audio/index.php/audio/index.php?page=lecview&sid=452'), 'Huwaini archive catalogue must remain available as a distinct non-official source');
 assert.ok(source.includes("recordings:[") && source.includes("كيف تصلي") && source.includes("حياة القلب"), 'Huwaini catalogue must include the twelve indexed Islamweb recordings');
-assert.ok(source.includes('https://audio.islamweb.net/audio/info/87465/كيف-تصلي'), 'Huwaini recordings must link back to their exact Islamweb source pages');
-assert.ok(source.includes("document.createElement('audio')"), 'audio detail must provide a real HTML audio player');
-assert.ok(source.includes("player.controls=true"), 'audio player must expose native playback controls');
-assert.ok(source.includes("player.preload='none'"), 'audio player must not preload large recordings');
-assert.ok(source.includes("player.play()"), 'selecting a recording must start playback from its source');
-assert.ok(source.includes("لا يتم نسخها إلى خوادم زاد الخير"), 'player must disclose external hosting and avoid implying local rehosting');
+assert.ok(source.includes('https://audio.islamweb.net/audio/info/87465/كيف-تصلي'), 'Huwaini recordings must link to the exact Islamweb listening pages');
+assert.ok(source.includes("recordingsTitle.textContent='تسجيلات متاحة للاستماع ('+scholar.recordings.length+')'"), 'Huwaini detail must show the indexed recording count');
+assert.ok(source.includes("makeLink((index+1)+'. '+recording.title,recording.pageUrl)"), 'each recording must open its exact source page for listening');
+
+
+assert.ok(source.includes('زاد الخير لا ينسخ الملفات ولا يعيد استضافتها'), 'source links must disclose that recordings remain hosted externally');
+assert.ok(!source.includes("document.createElement('audio')"), 'do not ship an internal player until direct media streams are verified');
 assert.ok(source.includes('فهرس 865 مادة صوتية (أرشيف مستقل)'), 'Huwaini archive must be labelled with its source type and catalogue count');
 assert.ok(source.includes('https://audio.islamweb.org/audio/lectures/2102/'));
 assert.ok(source.includes('https://www.al-eman.com/'));
