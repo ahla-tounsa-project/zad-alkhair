@@ -11,12 +11,12 @@ const window = {};
 vm.runInNewContext(source.slice(0, source.indexOf(" const root=document.getElementById")), { window });
 assert.equal(typeof window.zadFilterMatnVerses, 'function', 'reader search helper must be exposed for testing');
 assert.deepEqual(
-  window.zadFilterMatnVerses(verses, 'المرفوع').map(x => x.index),
+  Array.from(window.zadFilterMatnVerses(verses, 'المرفوع'), x => x.index),
   [6],
   'Arabic search must find the relevant couplet'
 );
 assert.deepEqual(
-  window.zadFilterMatnVerses(verses, 'الْحَدِيثِ').map(x => x.index),
+  Array.from(window.zadFilterMatnVerses(verses, 'الْحَدِيثِ'), x => x.index),
   [1, 2, 3, 4, 5, 6, 7, 8, 12, 14, 15, 16, 17, 20, 23, 24, 25, 28, 29, 31],
   'Arabic search must ignore tashkeel'
 );
