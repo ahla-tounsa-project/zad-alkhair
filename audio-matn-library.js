@@ -1323,6 +1323,12 @@ import { FileTransfer } from '@capacitor/file-transfer';
   if(type&&!/^(?:application|binary)\/octet-stream$/i.test(type))return false;
   return /\.(?:mp3|m4a|aac|ogg|wav|flac)(?:$|[?#])/i.test(String(url||''));
  }
+ function zadAudioIsSafeFeedResponse(response){
+  if(!response||response.ok!==true)return false;
+  try{const finalUrl=new URL(response.url||ZAD_AUDIO_FEED);if(finalUrl.protocol!=='https:')return false}catch(_){return false}
+  const contentType=String(response.headers?.get?.('content-type')||'').split(';')[0].trim().toLowerCase();
+  return !/^(?:text\\/html|application\\/(?:json|problem\\+json))$/.test(contentType);
+ }
  function zadAudioParse(xml){
   const doc=new DOMParser().parseFromString(xml,'application/xml');if(doc.querySelector('parsererror'))throw new Error('صيغة قائمة الصوتيات غير صالحة');
   return [...doc.querySelectorAll('item')].map(node=>{
@@ -1423,7 +1429,7 @@ import { FileTransfer } from '@capacitor/file-transfer';
   const cachedItems=zadAudioReadFeedCache();
   if(cachedItems.length){zadAudioItems=cachedItems;status.textContent='نعرض '+cachedItems.length+' تسجيلاً من آخر فهرس محفوظ؛ جارٍ التحقق من وجود تحديث.';renderList()}
   const feedController=new AbortController();const feedTimeout=setTimeout(()=>feedController.abort(),15000);
-  fetch(ZAD_AUDIO_FEED,{mode:'cors',cache:'no-cache',signal:feedController.signal}).then(response=>{if(!response.ok)throw new Error('تعذّر الوصول إلى الفهرس الصوتي');return response.text()}).then(xml=>{
+  fetch(ZAD_AUDIO_FEED,{mode:'cors',cache:'no-cache',signal:feedController.signal}).then(response=>{if(!zadAudioIsSafeFeedResponse(response))throw new Error('استجابة مصدر التسجيلات غير آمنة أو ليست فهرس RSS');return response.text()}).then(xml=>{
    zadAudioItems=zadAudioParse(xml);if(!zadAudioItems.length)throw new Error('لم نعثر على ملفات صوتية في الفهرس');
    zadAudioWriteFeedCache(zadAudioItems);
    status.textContent='تم تحديث الفهرس الرسمي: '+zadAudioItems.length+' تسجيلاً صوتياً.';
