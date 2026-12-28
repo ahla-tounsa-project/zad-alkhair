@@ -100,7 +100,7 @@ const qayrawaniEnd = source.indexOf("\\n  {name:'", qayrawaniStart);
 const qayrawani = source.slice(qayrawaniStart, qayrawaniEnd < 0 ? qayrawaniStart + 30000 : qayrawaniEnd);
 assert.match(qayrawani, /chapters:\[/, 'Qayrawani Risala must expose its chapter index');
 assert.equal((qayrawani.match(/\"title\":/g)||[]).length, 44, 'Qayrawani Risala must list all 44 chapter headings');
-assert.match(qayrawani, /text: /, 'The first Qayrawani chapter must be embedded as an initial readable text');
+assert.match(qayrawani, /\"text\":/, 'The first Qayrawani chapter must be embedded as an initial readable text');
 assert.match(qayrawani, /من ذلك الإيمان بالقلب والنطق باللسان/, 'The first Qayrawani chapter must begin with its source text');
 assert.match(qayrawani, /الأصل القديم: ملكية عامة/, 'Qayrawani source must distinguish the public-domain historical edition');
 assert.match(qayrawani, /نص أولي|نصاً أولياً|تحت المراجعة|يحتاج مقابلة/, 'Qayrawani transcription must not be represented as a fully verified edition');
