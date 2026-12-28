@@ -1064,7 +1064,7 @@ import { FileTransfer } from '@capacitor/file-transfer';
 أبياتها قاف وزاي بالعدد
 
 من يحسن التجويد يظفر بالرشد`},
-  {name:'الآجرومية',category:'اللغة',sourceUrl:'https://ar.wikisource.org/wiki/ملف:الآجرومية.pdf',sourceLabel:'ويكي مصدر — طبعة مصر 1343، ملكية عامة؛ تفريغ نصي يحتاج مقابلة ومراجعة',text:`بسم الله الرحمن الرحيم
+  {name:'الآجرومية',category:'اللغة',sourceUrl:'https://ar.wikisource.org/wiki/ملف:الآجرومية.pdf',sourceLabel:'ويكي مصدر — طبعة مصر 1343؛ التفريغ النصي يحتاج مقابلة ومراجعة',licenseName:'حقوق التفريغ الرقمي غير محددة',licenseNotice:'الطبعة التاريخية موصوفة في المصدر بأنها ملكية عامة، لكن لم نتحقق مستقلاً من شروط إعادة استخدام هذا التفريغ الرقمي؛ لا تعتبر هذه العبارة ترخيصاً لإعادة النشر.',text:`بسم الله الرحمن الرحيم
 
 أنواع الكلام
 
@@ -1415,7 +1415,7 @@ import { FileTransfer } from '@capacitor/file-transfer';
    button.setAttribute('aria-pressed',saved.includes(x.name)?'true':'false');
    button.addEventListener('click',()=>{const next=readSaved();const i=next.indexOf(x.name);if(i>=0)next.splice(i,1);else next.push(x.name);writeSaved(next);renderMatn()});
    actions.className='zad-matn-actions';actions.append(button);
-   if(x.text){const reader=document.createElement('details'),summary=document.createElement('summary'),body=document.createElement('p'),credit=document.createElement('small');reader.className='zad-matn-reader';summary.textContent='قراءة المتن داخل التطبيق';body.textContent=x.text;body.style.whiteSpace='pre-line';body.style.lineHeight='2.1';credit.textContent='المصدر: '+(x.sourceLabel||'راجع رابط المصدر')+'؛ افتح المصدر لمراجعة النسخة الأصلية.';reader.append(summary,body,credit);if(x.licenseUrl){const license=document.createElement('small'),licenseLink=document.createElement('a');license.className='zad-library-note';license.textContent=(x.licenseNotice||'')+' الرخصة: '+(x.licenseName||'رخصة المصدر')+' — ';licenseLink.href=x.licenseUrl;licenseLink.target='_blank';licenseLink.rel='noopener noreferrer';licenseLink.textContent='قراءة شروط الرخصة';license.append(licenseLink);reader.append(license)}actions.append(reader)}
+   if(x.text){const reader=document.createElement('details'),summary=document.createElement('summary'),body=document.createElement('p'),credit=document.createElement('small');reader.className='zad-matn-reader';summary.textContent='قراءة المتن داخل التطبيق';body.textContent=x.text;body.style.whiteSpace='pre-line';body.style.lineHeight='2.1';credit.textContent='المصدر: '+(x.sourceLabel||'راجع رابط المصدر')+'؛ افتح المصدر لمراجعة النسخة الأصلية.';reader.append(summary,body,credit);if(x.licenseUrl||x.licenseName||x.licenseNotice){const license=document.createElement('small');license.className='zad-library-note';license.textContent=(x.licenseNotice||'')+(x.licenseName?' الحالة: '+x.licenseName+'.':'');if(x.licenseUrl){const licenseLink=document.createElement('a');licenseLink.href=x.licenseUrl;licenseLink.target='_blank';licenseLink.rel='noopener noreferrer';licenseLink.textContent=' قراءة شروط الرخصة';license.append(licenseLink)}reader.append(license)}actions.append(reader)}
    if(x.sourceUrl)actions.append(makeLink('فتح المصدر',x.sourceUrl));
    row.append(info,actions);matnList.append(row);
   });
