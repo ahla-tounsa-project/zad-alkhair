@@ -1311,6 +1311,20 @@ import { FileTransfer } from '@capacitor/file-transfer';
    return url&&/^https:\/\//i.test(url)&&zadAudioIsAudioEnclosure(url,mimeType)?{id:zadAudioStableId(url),title:zadAudioXmlText(node,'title')||'محاضرة صوتية',url,mimeType,duration:(node.getElementsByTagName('itunes:duration')[0]?.textContent||zadAudioXmlText(node,'duration')),category:zadAudioXmlText(node,'category')||'محاضرات'}:null;
   }).filter(Boolean);
  }
+ const ZAD_AUDIO_FEED_CACHE='zad-audio-feed-cache-v1';
+ function zadAudioReadFeedCache(){
+  try{
+   const stored=JSON.parse(localStorage.getItem(ZAD_AUDIO_FEED_CACHE)||'null');
+   const items=Array.isArray(stored)?stored:(stored?.version===1&&Array.isArray(stored.items)?stored.items:[]);
+   return items.filter(item=>item&&typeof item.title==='string'&&item.title.trim()&&typeof item.url==='string'&&/^https:\/\//i.test(item.url)&&zadAudioIsAudioEnclosure(item.url,item.mimeType||'')).slice(0,300).map(item=>({id:zadAudioStableId(item.url),title:item.title.trim().slice(0,240),url:item.url,mimeType:String(item.mimeType||'').slice(0,100),duration:String(item.duration||'').slice(0,40),category:String(item.category||'محاضرات').slice(0,100)}));
+  }catch(_){return []}
+ }
+ function zadAudioWriteFeedCache(items){
+  try{
+   const safe=items.filter(item=>item&&typeof item.title==='string'&&item.title.trim()&&typeof item.url==='string'&&/^https:\/\//i.test(item.url)&&zadAudioIsAudioEnclosure(item.url,item.mimeType||'')).slice(0,300).map(item=>({title:item.title.trim().slice(0,240),url:item.url,mimeType:String(item.mimeType||'').slice(0,100),duration:String(item.duration||'').slice(0,40),category:String(item.category||'محاضرات').slice(0,100)}));
+   localStorage.setItem(ZAD_AUDIO_FEED_CACHE,JSON.stringify({version:1,items:safe}));
+  }catch(_){}
+ }
  function zadAudioFormatDuration(value){
   if(!value)return '';const parts=value.split(':').map(Number);if(parts.some(Number.isNaN))return value;
   if(parts.length===3)return parts[0]+' س '+parts[1]+' د';if(parts.length===2)return parts[0]+' د';return value+' ث';
@@ -1386,12 +1400,15 @@ import { FileTransfer } from '@capacitor/file-transfer';
   };
   search.addEventListener('input',renderList);
   renderSaved();
+  const cachedItems=zadAudioReadFeedCache();
+  if(cachedItems.length){zadAudioItems=cachedItems;status.textContent='نعرض '+cachedItems.length+' تسجيلاً من آخر فهرس محفوظ؛ جارٍ التحقق من وجود تحديث.';renderList()}
   const feedController=new AbortController();const feedTimeout=setTimeout(()=>feedController.abort(),15000);
   fetch(ZAD_AUDIO_FEED,{mode:'cors',cache:'no-cache',signal:feedController.signal}).then(response=>{if(!response.ok)throw new Error('تعذّر الوصول إلى الفهرس الصوتي');return response.text()}).then(xml=>{
    zadAudioItems=zadAudioParse(xml);if(!zadAudioItems.length)throw new Error('لم نعثر على ملفات صوتية في الفهرس');
-   status.textContent='تم العثور على '+zadAudioItems.length+' تسجيلاً صوتياً من الفهرس الرسمي.';
+   zadAudioWriteFeedCache(zadAudioItems);
+   status.textContent='تم تحديث الفهرس الرسمي: '+zadAudioItems.length+' تسجيلاً صوتياً.';
    renderList();renderSaved();
-  }).catch(error=>{status.textContent=error?.name==='AbortError'?'تأخّر ردّ مصدر التسجيلات أكثر من 15 ثانية؛ تثبّت من الاتصال وحاول من جديد.':'تعذّر تحميل فهرس التسجيلات حالياً. لن نعرض روابط خارجية بديلة؛ أعد المحاولة عند توفر الاتصال.';const retry=document.createElement('button');retry.type='button';retry.textContent='إعادة المحاولة';retry.addEventListener('click',renderScholars);wrap.append(retry)}).finally(()=>clearTimeout(feedTimeout));
+  }).catch(error=>{status.textContent=cachedItems.length?'تعذّر تحديث الفهرس؛ نواصل عرض آخر قائمة محفوظة ويمكنك المحاولة لاحقاً.':error?.name==='AbortError'?'تأخّر ردّ مصدر التسجيلات أكثر من 15 ثانية؛ تثبّت من الاتصال وحاول من جديد.':'تعذّر تحميل فهرس التسجيلات حالياً. لن نعرض روابط خارجية بديلة؛ أعد المحاولة عند توفر الاتصال.';const retry=document.createElement('button');retry.type='button';retry.textContent='إعادة المحاولة';retry.addEventListener('click',renderScholars);wrap.append(retry)}).finally(()=>clearTimeout(feedTimeout));
   if(audioNotice)audioNotice.hidden=true;
  }
 
