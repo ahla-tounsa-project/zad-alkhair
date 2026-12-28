@@ -10,7 +10,8 @@ vm.runInNewContext(source, {
   localStorage: { getItem: () => '[]', setItem: () => {} }
 });
 assert.equal(window.zadAudioRecordingCounts.find(x=>x.id==='abu-ishaq-al-huwaini').count, 12, 'Huwaini player must contain exactly twelve indexed recordings');
-assert.equal(window.zadAudioRecordingCounts.filter(x=>x.count>0).length, 1, 'only scholars with verified direct audio URLs may show the internal player');
+assert.equal(window.zadAudioRecordingCounts.reduce((sum,x)=>sum+x.count,0), 20, 'audio catalogue must include twelve Huwaini pages plus eight verified entries across four other scholars');
+assert.equal(window.zadAudioRecordingCounts.filter(x=>x.count>0).length, 5, 'five scholars currently have individually indexed listening pages');
 assert.deepEqual(Array.from(window.zadAudioScholarIds), [
   'samir-mustafa', 'abu-ishaq-al-huwaini', 'mahmoud-shaaban',
   'abdulaziz-al-turaifi', 'khalid-al-fulaij', 'abbas-battawi'
@@ -45,8 +46,14 @@ assert.ok(source.includes("makeLink((index+1)+'. '+recording.title,recording.pag
 assert.ok(source.includes('زاد الخير لا ينسخ الملفات ولا يعيد استضافتها'), 'source links must disclose that recordings remain hosted externally');
 assert.ok(!source.includes("document.createElement('audio')"), 'do not ship an internal player until direct media streams are verified');
 assert.ok(source.includes('فهرس 865 مادة صوتية (أرشيف مستقل)'), 'Huwaini archive must be labelled with its source type and catalogue count');
-assert.ok(source.includes('https://audio.islamweb.org/audio/lectures/2102/'));
+assert.ok(source.includes('https://audio.islamweb.net/audio/lectures/2102/'));
 assert.ok(source.includes('https://www.al-eman.com/'));
+assert.ok(source.includes('https://audio.islamweb.net/audio/info/318347/'));
+assert.ok(source.includes('https://audio.islamweb.net/audio/info/467352/'));
+assert.ok(source.includes('https://islam-call.com/lesson/3886/'));
+assert.ok(source.includes('https://salafroad.com/شرح-كشف-الشبهات-للشيخ-خالد-الفليج/'));
+assert.ok(source.includes('307 مواد صوتية'));
+assert.ok(source.includes('484 مادة صوتية'));
 assert.ok(source.includes('https://baheth.ieasybooks.com/en/media/'), 'Khalid Al-Fulaij indexed audio sample must be included as an independent source');
 assert.ok(source.includes('منصة باحث — عينة صوتية مفهرسة'), 'Khalid sample source must not be confused with the official channel');
 assert.ok(source.includes('مصادر منشورة — يلزم فحص التسجيلات'));
