@@ -10,6 +10,7 @@ on:
       - "package.json"
       - "audio-matn-library.js"
       - "scripts/test-audio-library.js"
+      - "scripts/check-audio-streams.js"
       - ".github/workflows/android-widget-check.yml"
 permissions:
   contents: read
@@ -32,6 +33,9 @@ jobs:
         run: npm install --no-audit --no-fund
       - name: Test scholar audio catalogue
         run: npm run test:audio
+      - name: Verify external MP3 streams over HTTPS
+        run: npm run verify:audio-streams
+        continue-on-error: true
       - name: Prepare web app
         run: npm run build:web
       - name: Generate Android project
