@@ -56,6 +56,8 @@ assert.ok(source.includes('https://audio.islamweb.net/audio/info/467352/'));
 assert.ok(source.includes('https://islam-call.com/lesson/3886/'));
 assert.ok(source.includes('https://salafroad.com/شرح-كشف-الشبهات-للشيخ-خالد-الفليج/'));
 assert.ok(fs.readFileSync('scripts/check-audio-streams.js', 'utf8').includes('hasAttribution'), 'automated source check must validate lecturer attribution as well as audio availability');
+assert.ok(fs.readFileSync('scripts/check-audio-streams.js', 'utf8').includes('SKIP 403 Islamweb restricts automated GitHub runner'), 'anti-bot 403 must be reported as a skipped automated check, not a broken recording');
+assert.ok(fs.readFileSync('scripts/check-audio-streams.js', 'utf8').includes('let skipped = 0;'), 'source verifier must report pages blocked to CI separately from verified pages');
 assert.ok(source.includes('307 مواد صوتية'));
 assert.ok(source.includes('484 مادة صوتية'));
 assert.ok(source.includes('شرح كشف الشبهات — خمسة دروس للاستماع'), 'Khalid Al-Fulaij five-lesson listening series must be included');
