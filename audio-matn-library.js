@@ -22,7 +22,7 @@
   {name:'متن ابن عاشر',category:'الفقه',sourceUrl:'https://walidshawish.com/الفِقْه-المالكي/متن-ابن-عاشر/',sourceLabel:'مشروع إحياء المتون العملية',keywords:["فقه مالكي","المالكية","العبادات","ابن عاشر"]},
   {name:'رسالة ابن أبي زيد القيرواني',category:'الفقه',sourceUrl:'https://ar.wikisource.org/wiki/ملف:متن_الرسالة_لابن_أبي_زيد_القيرواني.pdf',sourceLabel:'ويكي مصدر — نسخة ملكية عامة',keywords:["فقه مالكي","المالكية","العبادات","القيرواني"]}
  ];
- const normalizeArabic=value=>String(value||'').normalize('NFKC').replace(/[\\u064B-\\u065F\\u0670\\u0640]/g,'').replace(/[أإآٱ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه').toLowerCase().trim();
+ const normalizeArabic=value=>String(value||'').normalize('NFKC').replace(/[\u064B-\u065F\u0670\u0640]/g,'').replace(/[أإآٱ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه').toLowerCase().trim();
  const matchesMatnSearch=(item,query,category='الكل')=>{
   const haystack=[item.name,item.category,...(item.keywords||[])].join(' ');
   return (!query||normalizeArabic(haystack).includes(normalizeArabic(query)))&&(category==='الكل'||item.category===category);
