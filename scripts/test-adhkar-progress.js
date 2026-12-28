@@ -4,9 +4,9 @@ const vm = require('node:vm');
 
 const html = fs.readFileSync('index.html', 'utf8');
 const audioLibrary = fs.readFileSync('audio-matn-library.js', 'utf8');
-const stableIdLine = audioLibrary.split('\\n').find(line => line.trim().startsWith('const zadAudioStableId='));
+const stableIdLine = audioLibrary.split('\n').find(line => line.trim().startsWith('const zadAudioStableId='));
 assert.ok(stableIdLine, 'audio library stable ID helper exists');
-const zadAudioStableId = vm.runInNewContext(stableIdLine + '\\n zadAudioStableId', { Math });
+const zadAudioStableId = vm.runInNewContext(stableIdLine + '\n zadAudioStableId', { Math });
 const audioUrlA = 'https://example.org/audio/lecture-a.mp3';
 assert.equal(zadAudioStableId(audioUrlA), zadAudioStableId(audioUrlA), 'same audio URL keeps the same offline ID');
 assert.notEqual(zadAudioStableId(audioUrlA), zadAudioStableId('https://example.org/audio/lecture-b.mp3'), 'different audio URLs receive different IDs');
