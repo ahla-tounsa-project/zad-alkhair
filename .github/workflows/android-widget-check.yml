@@ -35,7 +35,6 @@ jobs:
         run: npm run test:audio
       - name: Verify external MP3 streams over HTTPS
         run: npm run verify:audio-streams
-        continue-on-error: true
       - name: Prepare web app
         run: npm run build:web
       - name: Generate Android project
