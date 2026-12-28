@@ -40,4 +40,7 @@ assert.ok(source.includes('سجل طبعة تونس 1873 — المكتبة ال
 assert.ok(source.includes('روابط منشورة — يلزم فحص كل تسجيل'), 'audio source links must not be described as fully verified recordings');
 assert.ok(!source.includes('مصادر منشورة موثقة'), 'audio catalogue must avoid overstating source verification');
 assert.ok(source.includes('طبعة مصر 1343هـ موصوفة بالملكية العامة'), 'Ajurrumiyya source must identify the public-domain historical edition used as a reference');
+assert.ok(source.includes('طبعة مصر 1324هـ بتصحيح أحمد الأمين الشنقيطي — ويكي مصدر'), 'Ajurrumiyya must expose the second historical edition for textual comparison');
+assert.ok(source.includes('بينهما قبل إدراجه'), 'Ajurrumiyya must remain external until its historical editions are compared');
+
 console.log('Arabic matn search checks passed: tashkeel/alef normalization, keyword search and category filtering.');
