@@ -3,8 +3,13 @@ const fs = require('node:fs');
 const source = fs.readFileSync('audio-matn-library.js', 'utf8');
 const recordings = [...source.matchAll(/\{title:'([^']+)',pageUrl:'([^']+)'\}/g)]
   .map(match => ({ title: match[1], pageUrl: match[2] }));
-if (recordings.length !== 37) {
-  console.error('Expected 20 indexed listening pages across five scholars, found', recordings.length);
+if (recordings.length !== 41) {
+  console.error('Expected 41 individually indexed listening pages across six scholars, found', recordings.length);
+  process.exit(1);
+}
+const uniqueUrls = new Set(recordings.map(recording => recording.pageUrl));
+if (uniqueUrls.size !== recordings.length) {
+  console.error('Duplicate listening page URLs detected:', recordings.length - uniqueUrls.size);
   process.exit(1);
 }
 (async () => {
@@ -29,16 +34,19 @@ if (recordings.length !== 37) {
         continue;
       }
       const isSalafRoad = recording.pageUrl.includes('salafroad.com');
+      const isWay2Allah = recording.pageUrl.includes('way2allah.com');
       const hasEmbeddedMp3 = /data-file="https:\/\/[^\"]+\.mp3"/.test(html);
       const hasIslamCallMp3 = /audio\/series\/[^" ]+\.mp3/.test(html);
       const hasSalafRoadSeries = html.includes('kashf-01.mp3') && html.includes('kashf-05.mp3');
+      const hasWay2AllahAudio = /khotab-mirror-[^\"']+\.htm/i.test(html) && /رابط صوت|MP3/i.test(html);
       const expectedAuthor = isIslamCall ? 'عباس بن جمال بتاوي'
         : isSalafRoad ? 'خالد الفليج'
+        : isWay2Allah ? 'محمود شعبان'
         : /\/info\/(318347|318348|318349|664231|664230|664176|664175|485629|485628)\//.test(recording.pageUrl) ? 'سمير مصطفى فرج'
         : /\/info\/(467352|467375|415042|415043|415044|415058|415059)\//.test(recording.pageUrl) ? 'عبد العزيز بن مرزوق الطريفي'
         : 'أبو إسحاق الحويني';
       const hasAttribution = html.includes(expectedAuthor);
-      const validPlayer = (isIslamweb && hasEmbeddedMp3) || (isIslamCall && hasIslamCallMp3) || (isSalafRoad && hasSalafRoadSeries);
+      const validPlayer = (isIslamweb && hasEmbeddedMp3) || (isIslamCall && hasIslamCallMp3) || (isSalafRoad && hasSalafRoadSeries) || (isWay2Allah && hasWay2AllahAudio);
       if (response.status === 200 && validPlayer && hasAttribution) {
         console.log('OK ' + response.status + ' verified source and attribution (' + expectedAuthor + '): ' + recording.title);
       } else {
@@ -52,6 +60,6 @@ if (recordings.length !== 37) {
       clearTimeout(timer);
     }
   }
-  console.log('Verified ' + (recordings.length - failures - skipped) + '/' + recordings.length + ' listening pages; skipped ' + skipped + ' Islamweb pages blocked to GitHub automation (403).');
+  console.log('Verified ' + (recordings.length - failures - skipped) + '/' + recordings.length + ' unique listening pages; skipped ' + skipped + ' Islamweb pages blocked to GitHub automation (403).');
   if (failures) process.exitCode = 1;
 })().catch(error => { console.error(error); process.exitCode = 1; });
