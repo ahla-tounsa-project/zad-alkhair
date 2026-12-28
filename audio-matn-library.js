@@ -1270,6 +1270,22 @@ import { FileTransfer } from '@capacitor/file-transfer';
  ];
  const audioGrid=$('zad-audio-scholars'),audioSearch=$('zad-audio-search'),audioNotice=$('zad-audio-notice'),audioDetail=$('zad-audio-detail');
  const matnList=$('zad-matn-list'),matnSearch=$('zad-matn-search'),matnFilter=$('zad-matn-filter');
+ const matnFontSizeKey='zad-matn-font-size-v1';
+ function zadMatnReadFontSize(name){
+  try{
+   const values=JSON.parse(localStorage.getItem(matnFontSizeKey)||'{}');
+   const raw=Number(values&&typeof values==='object'&&!Array.isArray(values)?values[name]:NaN);
+   return Number.isFinite(raw)?Math.min(30,Math.max(14,Math.round(raw/2)*2)):18;
+  }catch(_){return 18}
+ }
+ function zadMatnWriteFontSize(name,size){
+  try{
+   const stored=JSON.parse(localStorage.getItem(matnFontSizeKey)||'{}');
+   const values=stored&&typeof stored==='object'&&!Array.isArray(stored)?stored:{};
+   values[name]=Math.min(30,Math.max(14,Math.round(Number(size)/2)*2));
+   localStorage.setItem(matnFontSizeKey,JSON.stringify(values));
+  }catch(_){}
+ }
  const savedKey='zad-library-bookmarks-v1';
  const readSaved=()=>{try{const value=JSON.parse(localStorage.getItem(savedKey)||'[]');return Array.isArray(value)?value.filter(x=>typeof x==='string'):[]}catch(_){return []}};
  const writeSaved=x=>{try{localStorage.setItem(savedKey,JSON.stringify(x))}catch(_){}};
@@ -1445,7 +1461,7 @@ import { FileTransfer } from '@capacitor/file-transfer';
    button.setAttribute('aria-pressed',saved.includes(x.name)?'true':'false');
    button.addEventListener('click',()=>{const next=readSaved();const i=next.indexOf(x.name);if(i>=0)next.splice(i,1);else next.push(x.name);writeSaved(next);renderMatn()});
    actions.className='zad-matn-actions';actions.append(button);
-   if(x.text){const reader=document.createElement('details'),summary=document.createElement('summary'),body=document.createElement('p'),controls=document.createElement('div'),smaller=document.createElement('button'),larger=document.createElement('button'),resetSize=document.createElement('button'),sizeLabel=document.createElement('small'),credit=document.createElement('small');reader.className='zad-matn-reader';summary.textContent='قراءة المتن داخل التطبيق';body.textContent=x.text;body.style.whiteSpace='pre-line';body.style.lineHeight='2.1';let fontSize=18;body.style.fontSize=fontSize+'px';controls.className='zad-matn-reader-controls';smaller.type='button';smaller.textContent='أ−';smaller.setAttribute('aria-label','تصغير خط المتن');larger.type='button';larger.textContent='أ+';larger.setAttribute('aria-label','تكبير خط المتن');resetSize.type='button';resetSize.textContent='الحجم الافتراضي';resetSize.setAttribute('aria-label','إعادة حجم خط المتن إلى الافتراضي');sizeLabel.setAttribute('aria-live','polite');const updateFontSize=()=>{body.style.fontSize=fontSize+'px';sizeLabel.textContent='حجم الخط: '+fontSize+'px'};smaller.addEventListener('click',()=>{fontSize=Math.max(14,fontSize-2);updateFontSize()});larger.addEventListener('click',()=>{fontSize=Math.min(30,fontSize+2);updateFontSize()});resetSize.addEventListener('click',()=>{fontSize=18;updateFontSize()});controls.append(smaller,larger,resetSize,sizeLabel);updateFontSize();credit.textContent='المصدر: '+(x.sourceLabel||'راجع رابط المصدر')+'؛ افتح المصدر لمراجعة النسخة الأصلية.';reader.append(summary,controls,body,credit);if(x.licenseUrl||x.licenseName||x.licenseNotice){const license=document.createElement('small');license.className='zad-library-note';license.textContent=(x.licenseNotice||'')+(x.licenseName?' الحالة: '+x.licenseName+'.':'');if(x.licenseUrl){const licenseLink=document.createElement('a');licenseLink.href=x.licenseUrl;licenseLink.target='_blank';licenseLink.rel='noopener noreferrer';licenseLink.textContent=' قراءة شروط الرخصة';license.append(licenseLink)}reader.append(license)}actions.append(reader)}
+   if(x.text){const reader=document.createElement('details'),summary=document.createElement('summary'),body=document.createElement('p'),controls=document.createElement('div'),smaller=document.createElement('button'),larger=document.createElement('button'),resetSize=document.createElement('button'),sizeLabel=document.createElement('small'),credit=document.createElement('small');reader.className='zad-matn-reader';summary.textContent='قراءة المتن داخل التطبيق';body.textContent=x.text;body.style.whiteSpace='pre-line';body.style.lineHeight='2.1';let fontSize=zadMatnReadFontSize(x.name);body.style.fontSize=fontSize+'px';controls.className='zad-matn-reader-controls';smaller.type='button';smaller.textContent='أ−';smaller.setAttribute('aria-label','تصغير خط المتن');larger.type='button';larger.textContent='أ+';larger.setAttribute('aria-label','تكبير خط المتن');resetSize.type='button';resetSize.textContent='الحجم الافتراضي';resetSize.setAttribute('aria-label','إعادة حجم خط المتن إلى الافتراضي');sizeLabel.setAttribute('aria-live','polite');const updateFontSize=()=>{body.style.fontSize=fontSize+'px';sizeLabel.textContent='حجم الخط: '+fontSize+'px';zadMatnWriteFontSize(x.name,fontSize)};smaller.addEventListener('click',()=>{fontSize=Math.max(14,fontSize-2);updateFontSize()});larger.addEventListener('click',()=>{fontSize=Math.min(30,fontSize+2);updateFontSize()});resetSize.addEventListener('click',()=>{fontSize=18;updateFontSize()});controls.append(smaller,larger,resetSize,sizeLabel);updateFontSize();credit.textContent='المصدر: '+(x.sourceLabel||'راجع رابط المصدر')+'؛ افتح المصدر لمراجعة النسخة الأصلية.';reader.append(summary,controls,body,credit);if(x.licenseUrl||x.licenseName||x.licenseNotice){const license=document.createElement('small');license.className='zad-library-note';license.textContent=(x.licenseNotice||'')+(x.licenseName?' الحالة: '+x.licenseName+'.':'');if(x.licenseUrl){const licenseLink=document.createElement('a');licenseLink.href=x.licenseUrl;licenseLink.target='_blank';licenseLink.rel='noopener noreferrer';licenseLink.textContent=' قراءة شروط الرخصة';license.append(licenseLink)}reader.append(license)}actions.append(reader)}
    if(x.sourceUrl)actions.append(makeLink('فتح المصدر',x.sourceUrl));
    row.append(info,actions);matnList.append(row);
   });
