@@ -27,4 +27,8 @@ assert.ok(source.includes('فهرس المخطوطات — المكتبة الو
 assert.ok(source.includes('طبعة تاريخية 1907/1908 — مكتبة بيت الحكمة'), 'Ibn Ashir must expose the historical Beit Al Hikma edition record');
 assert.ok(source.includes('contentStatus:'), 'Ibn Ashir source limitations must be visible until a digital text is approved');
 assert.ok(source.includes('(x.referenceLinks||[]).forEach'), 'catalogue must render additional institutional references');
+assert.equal((source.match(/readingStatus:/g)||[]).length, 11, 'all 11 catalogue entries must declare their in-app reading availability');
+assert.ok(source.includes('قارئ كامل داخل التطبيق متاح — 34 بيتاً.'), 'Bayquniyyah must be marked as available in the in-app reader');
+assert.ok(source.includes('المصدر الخارجي فقط — لم يُدرج النص الكامل داخل التطبيق بعد.'), 'other matn entries must not be presented as in-app full texts');
+assert.ok(source.includes('x.readingStatus||x.contentStatus'), 'reading availability must be visible in each catalogue row');
 console.log('Arabic matn search checks passed: tashkeel/alef normalization, keyword search and category filtering.');
