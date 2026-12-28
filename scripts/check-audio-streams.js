@@ -3,8 +3,8 @@ const fs = require('node:fs');
 const source = fs.readFileSync('audio-matn-library.js', 'utf8');
 const recordings = [...source.matchAll(/\{title:'([^']+)',pageUrl:'([^']+)'\}/g)]
   .map(match => ({ title: match[1], pageUrl: match[2] }));
-if (recordings.length !== 46) {
-  console.error('Expected 46 verified individually indexed listening pages across six scholars, found', recordings.length);
+if (recordings.length !== 56) {
+  console.error('Expected 56 verified individually indexed listening pages across six scholars, found', recordings.length);
   process.exit(1);
 }
 const uniqueUrls = new Set(recordings.map(recording => recording.pageUrl));
@@ -37,6 +37,8 @@ if (uniqueUrls.size !== recordings.length) {
       const isWay2Allah = recording.pageUrl.includes('way2allah.com');
       const isBaheth = recording.pageUrl.includes('baheth.ieasybooks.com');
       const isKhalidYouTube = recording.pageUrl.includes('youtube.com/watch?v=Qa1U_830xvk');
+      const isSamirOfficial = recording.pageUrl.includes('samirmoustafa.com/audio/');
+      const hasSamirOfficialAudio = isSamirOfficial && /<audio|\\.mp3(?:\\?|[\"'])|audio\\//i.test(html) && html.includes('سمير مصطفى');
       const hasEmbeddedMp3 = /data-file="https:\/\/[^\"]+\.mp3"/.test(html);
       const hasIslamCallMp3 = /audio\/series\/[^" ]+\.mp3/.test(html);
       const hasSalafRoadSeries = html.includes('kashf-01.mp3') && html.includes('kashf-05.mp3');
@@ -46,12 +48,13 @@ if (uniqueUrls.size !== recordings.length) {
       const expectedAuthor = isIslamCall ? 'عباس بن جمال بتاوي'
         : isSalafRoad ? 'خالد الفليج'
         : isWay2Allah ? 'محمود شعبان'
+         : isSamirOfficial ? 'سمير مصطفى'
         : (isBaheth || isKhalidYouTube) ? 'خالد الفليج'
         : /\/info\/(318347|318348|318349|664231|664230|664176|664175|485629|485628)\//.test(recording.pageUrl) ? 'سمير مصطفى فرج'
         : /\/info\/(467352|467375|415042|415043|415044|415058|415059)\//.test(recording.pageUrl) ? 'عبد العزيز بن مرزوق الطريفي'
         : 'أبو إسحاق الحويني';
       const hasAttribution = html.includes(expectedAuthor);
-      const validPlayer = (isIslamweb && hasEmbeddedMp3) || (isIslamCall && hasIslamCallMp3) || (isSalafRoad && hasSalafRoadSeries) || (isWay2Allah && hasWay2AllahAudio) || (isBaheth && hasBahethMedia) || (isKhalidYouTube && hasKhalidYouTube);
+      const validPlayer = (isIslamweb && hasEmbeddedMp3) || (isIslamCall && hasIslamCallMp3) || (isSalafRoad && hasSalafRoadSeries) || (isWay2Allah && hasWay2AllahAudio) || (isBaheth && hasBahethMedia) || (isKhalidYouTube && hasKhalidYouTube) || (isSamirOfficial && hasSamirOfficialAudio);
       if (response.status === 200 && validPlayer && hasAttribution) {
         console.log('OK ' + response.status + ' verified source and attribution (' + expectedAuthor + '): ' + recording.title);
       } else {
