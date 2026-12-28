@@ -222,6 +222,7 @@ assert.match(source, /sizeLabel\.setAttribute\('aria-live','polite'\)/, 'Font-si
 assert.match(app, /\.zad-matn-reader-controls\{display:flex;align-items:center;flex-wrap:wrap;gap:8px/, 'Reader controls must wrap cleanly on narrow screens');
 assert.match(app, /\.zad-matn-reader-controls button\{min-height:42px/, 'Reader controls must have touch-friendly button targets');
 assert.match(app, /\.zad-matn-reader-controls button:focus-visible/, 'Reader controls must expose a visible keyboard focus state');
+// External source and license URLs are restricted to credential-free HTTPS.
 console.log('Matn catalog checks passed:', {
   entries: names.length,
   uniqueNames: new Set(names).size,
