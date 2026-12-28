@@ -4,6 +4,7 @@ on:
     branches: ["main"]
     paths:
       - "index.html"
+      - "audio-matn-library.js"
       - "extra-features.js"
       - "scripts/native-notifications.js"
       - "scripts/install-android-adhan.py"
@@ -44,3 +45,10 @@ jobs:
         run: |
           cd android
           ./gradlew assembleDebug --no-daemon
+      - name: Upload Android debug APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: zad-alkhair-android-debug
+          path: android/app/build/outputs/apk/debug/app-debug.apk
+          if-no-files-found: error
+          retention-days: 7
