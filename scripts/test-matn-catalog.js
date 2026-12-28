@@ -7,7 +7,7 @@ const catalogPath = 'audio-matn-library.js';
 const source = fs.readFileSync(catalogPath, 'utf8');
 const names = [...source.matchAll(/\{name:'([^']+)'/g)].map(match => match[1]);
 const sourceUrls = [...source.matchAll(/sourceUrl:'https?:\/\//g)];
-const sourceLabels = [...source.matchAll(/sourceLabel:'/g);
+const sourceLabels = [...source.matchAll(/sourceLabel:'/g)];
 const embeddedTexts = [...source.matchAll(/,text:`/g)];
 
 assert.ok(names.length > 0, 'Matn catalog must contain entries');
