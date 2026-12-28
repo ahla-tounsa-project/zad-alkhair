@@ -45,7 +45,7 @@
    const card=document.createElement('article');card.className='zad-library-card';
    const title=document.createElement('h3');title.textContent=x.name;
    const note=document.createElement('p');note.textContent=x.note;
-   const status=document.createElement('span');status.className='zad-library-status';status.textContent=x.sources?'مصادر منشورة موثقة':'قيد التثبت';
+   const status=document.createElement('span');status.className='zad-library-status';status.textContent=x.sources?'روابط منشورة — يلزم فحص كل تسجيل':'قيد التثبت';
    card.append(title,note,status);card.tabIndex=0;card.setAttribute('role','button');card.addEventListener('click',()=>openScholar(x));card.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openScholar(x)}});audioGrid.append(card);
   });
   if(audioNotice)audioNotice.textContent='نربط بالمصادر الأصلية للاستماع الخارجي. لا نستضيف التسجيلات ولا نعيد نشرها دون إذن واضح.';
