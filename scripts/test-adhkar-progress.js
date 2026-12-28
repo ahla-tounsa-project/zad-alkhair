@@ -22,7 +22,7 @@ assert.match(audioLibrary, /Capacitor\.convertFileSrc\(saved\.uri\)/, 'Android s
 assert.match(audioLibrary, /URL\.createObjectURL\(saved\.blob\)/, 'web saved audio plays from local blob storage');
 assert.match(audioLibrary, /player\.src=item\.url/, 'stream playback uses the in-app audio player');
 assert.doesNotMatch(audioLibrary, /youtube\.com|youtu\.be|instagram\.com/i, 'audio library does not redirect to YouTube or Instagram');
-assert.match(serviceWorker, /const CACHE='zad-alkhair-shell-v82'/, 'service worker cache version is bumped for the offline audio shell');
+assert.match(serviceWorker, /const CACHE='zad-alkhair-shell-v83'/, 'service worker cache version is bumped for the offline audio shell');
 assert.match(serviceWorker, /'\.\/audio-matn-library\.js'/, 'audio library bundle is precached for first-launch offline startup');
 
 
