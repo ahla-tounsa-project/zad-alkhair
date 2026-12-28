@@ -27,6 +27,7 @@ assert.equal(matches({name:'الشيخ سمير مصطفى'}, ''), true);
 assert.ok(source.includes("عدد الشيوخ المطابقين: '+matches.length+' من '+audioScholars.length"), 'audio catalogue must announce the live result count');
 assert.ok(source.includes("ما لقيناش شيخ بالاسم هذا"), 'audio search must show a helpful empty state');
 assert.ok(source.includes("matches.forEach(x=>{"), 'audio scholar cards must render only the filtered matches');
+assert.ok(source.includes("x.recordings?.length?'صفحات استماع مفهرسة: '+x.recordings.length"), 'scholar cards must show the number of indexed listening pages');
 assert.ok(source.includes("card.setAttribute('aria-controls','zad-audio-detail')"), 'scholar cards must expose their detail region to assistive technology');
 assert.ok(source.includes("card.setAttribute('aria-expanded','false')"), 'scholar cards must expose collapsed state');
 assert.ok(source.includes("triggerCard.setAttribute('aria-expanded','true')"), 'opening a scholar must update expanded state');
