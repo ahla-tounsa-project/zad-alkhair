@@ -94,6 +94,20 @@ assert.match(source, /if\(!x\.text&&x\.sourceLabel\)\{sourceInfo\.className='zad
 assert.match(source, /if\(!x\.text&&\(x\.licenseName\|\|x\.licenseNotice\)\)\{rightsInfo\.className='zad-library-note'/, 'Catalog entries without embedded text must show their rights status');
 assert.ok(source.includes("name:'الآجرومية'") && source.includes("sourceLabel:'ويكي مصدر — طبعة مصر 1343؛ التفريغ النصي يحتاج مقابلة ومراجعة'") && source.includes("licenseName:'حقوق التفريغ الرقمي غير محددة'") && source.includes('لم نتحقق مستقلاً من شروط إعادة استخدام هذا التفريغ الرقمي'), 'Ajurrumiyya must distinguish the historical edition status from unverified digital-transcription rights');
 assert.match(source, /تم المتن بحمد الله`\},/);
+
+const qayrawaniStart = source.indexOf("name:'رسالة ابن أبي زيد القيرواني'");
+const qayrawaniEnd = source.indexOf("\\n  {name:'", qayrawaniStart);
+const qayrawani = source.slice(qayrawaniStart, qayrawaniEnd < 0 ? qayrawaniStart + 30000 : qayrawaniEnd);
+assert.match(qayrawani, /chapters:\[/, 'Qayrawani Risala must expose its chapter index');
+assert.equal((qayrawani.match(/title: /g)||[]).length, 44, 'Qayrawani Risala must list all 44 chapter headings');
+assert.match(qayrawani, /text: /, 'The first Qayrawani chapter must be embedded as an initial readable text');
+assert.match(qayrawani, /من ذلك الإيمان بالقلب والنطق باللسان/, 'The first Qayrawani chapter must begin with its source text');
+assert.match(qayrawani, /الأصل القديم: ملكية عامة/, 'Qayrawani source must distinguish the public-domain historical edition');
+assert.match(qayrawani, /نص أولي|نصاً أولياً|تحت المراجعة|يحتاج مقابلة/, 'Qayrawani transcription must not be represented as a fully verified edition');
+assert.match(source, /item\.chapters\|\|\[\]\)\.map\(chapter=>chapter\.title\+' '\+\(chapter\.text\|\|''\)\)/, 'Qayrawani chapter titles and text must be searchable');
+assert.match(source, /فهرس الرسالة — '\+x\.chapters\.length\+' باباً'/, 'The app must render the Qayrawani chapter index in its matn card');
+assert.match(source, /متن جزئي: '\+x\.chapters\.filter\(chapter=>chapter\.text\)\.length\+' من '\+x\.chapters\.length\+' باب متاح داخل التطبيق'/, 'The app must label a partial transcription accurately');
+
 assert.match(source, /المتون المتاحة للقراءة داخل التطبيق/);
 assert.match(source, /النص الكامل متاح داخل التطبيق/);
 assert.match(source, /النص الكامل غير مضمّن؛ افتح المصدر الأصلي/);
