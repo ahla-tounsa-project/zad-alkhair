@@ -8,7 +8,7 @@ const catalogPath = 'audio-matn-library.js';
 const source = fs.readFileSync(catalogPath, 'utf8');
 const app = fs.readFileSync('index.html', 'utf8');
 const serviceWorker = fs.readFileSync('sw.js', 'utf8');
-assert.match(serviceWorker, /const CACHE='zad-alkhair-shell-v86'/, 'Bump the PWA shell cache when bundled app assets change');
+assert.match(serviceWorker, /const CACHE='zad-alkhair-shell-v87'/, 'Bump the PWA shell cache when bundled app assets change');
 assert.match(serviceWorker, /'\.\/audio-matn-library\.js'/, 'Keep the audio and matn library in the precached app shell');
 assert.match(serviceWorker, /!\[CACHE,QURAN_TEXT,QURAN_AUDIO,'zad-quran-audio-v1'\]\.includes\(key\)/, 'Updating the shell cache must preserve downloaded Quran text and audio caches');
 const names = [...source.matchAll(/\{name:'([^']+)'/g)].map(match => match[1]);
@@ -71,6 +71,34 @@ assert.equal(normalizeMatnSearch('مُحَمَّــــد'), 'محمد', 'Searc
 assert.equal(normalizeMatnSearch('الهدى'), 'الهدي', 'Search must normalize alif maqsurah to yaa');
 assert.equal(normalizeMatnSearch('  آدابُ  '), 'اداب', 'Search must normalize alef variants and trim surrounding spaces');
 assert.equal(normalizeMatnSearch(null), '', 'Search normalizer must safely handle empty values');
+
+const fontReadMatch = source.match(/function zadMatnReadFontSize\(name\)\{[\\s\\S]*?\\n \}/);
+const fontWriteMatch = source.match(/function zadMatnWriteFontSize\(name,size\)\{[\\s\\S]*?\\n \}/);
+assert.ok(fontReadMatch && fontWriteMatch, 'Matn font preference helpers must exist');
+const fontStorage = new Map();
+const fontContext = {
+  localStorage: {
+    getItem: key => fontStorage.has(key) ? fontStorage.get(key) : null,
+    setItem: (key, value) => fontStorage.set(key, value)
+  }
+};
+const fontHelpers = vm.runInNewContext('(' + fontReadMatch[0] + ')', fontContext);
+const fontWriter = vm.runInNewContext('(' + fontWriteMatch[0] + ')', fontContext);
+assert.equal(fontHelpers('الأصول الثلاثة'), 18, 'Matn font size defaults to 18px');
+fontWriter('الأصول الثلاثة', 24);
+assert.equal(fontHelpers('الأصول الثلاثة'), 24, 'Matn font size persists per title');
+fontWriter('الآجرومية', 30);
+assert.equal(fontHelpers('الأصول الثلاثة'), 24, 'Changing one matn does not overwrite another matn preference');
+assert.equal(fontHelpers('الآجرومية'), 30, 'Each matn keeps its own font size');
+fontWriter('الأصول الثلاثة', 99);
+assert.equal(fontHelpers('الأصول الثلاثة'), 30, 'Stored font size is clamped to the maximum');
+fontWriter('الأصول الثلاثة', 1);
+assert.equal(fontHelpers('الأصول الثلاثة'), 14, 'Stored font size is clamped to the minimum');
+fontStorage.set('zad-matn-font-size-v1', '{bad json');
+assert.equal(fontHelpers('الأصول الثلاثة'), 18, 'Corrupt font preference storage falls back safely');
+assert.match(source, /let fontSize=zadMatnReadFontSize\\(x\\.name\\)/, 'Matn reader restores its saved font size');
+assert.match(source, /zadMatnWriteFontSize\\(x\\.name,fontSize\\)/, 'Matn reader persists font changes');
+
 const audioFilterExpression = source.match(/const filteredAudioItems=zadAudioItems\.filter\(x=>normalizeMatnSearch\(x\.title\)\.includes\(q\)\)/);
 assert.ok(audioFilterExpression, 'Audio title filtering must use the shared Arabic search normalizer');
 const filterAudioItems = new Function('zadAudioItems','q','normalizeMatnSearch','return zadAudioItems.filter(x=>normalizeMatnSearch(x.title).includes(q));');
