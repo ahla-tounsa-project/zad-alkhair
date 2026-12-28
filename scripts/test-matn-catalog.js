@@ -5,6 +5,7 @@ const fs = require('node:fs');
 
 const catalogPath = 'audio-matn-library.js';
 const source = fs.readFileSync(catalogPath, 'utf8');
+const app = fs.readFileSync('index.html', 'utf8');
 const names = [...source.matchAll(/\{name:'([^']+)'/g)].map(match => match[1]);
 const sourceUrls = [...source.matchAll(/sourceUrl:'https?:\/\//g)];
 const sourceLabels = [...source.matchAll(/sourceLabel:'/g)];
@@ -24,6 +25,24 @@ assert.doesNotMatch(source, /النص:\s*ويكي مصدر\s*[—-]\s*رخصة C
 // The in-app audio library must not regress to social/video link lists.
 assert.ok(source.includes("const ZAD_AUDIO_FEED='https://samirmoustafa.com/podcast.xml'"), 'Audio library must use the official RSS feed');
 assert.doesNotMatch(source, /youtube\.com|youtu\.be|instagram\.com/i, 'Audio library must not add YouTube or Instagram destinations');
+
+// Protect the approved primary navigation and the removed home shortcuts.
+const navStart = app.indexOf('<nav class="nav" aria-label="أقسام الموقع">');
+const navEnd = app.indexOf('</nav>', navStart);
+assert.ok(navStart >= 0 && navEnd > navStart, 'Primary navigation must exist');
+const nav = app.slice(navStart, navEnd);
+const orderedNav = ['data-page="home"', 'data-page="morning"', 'data-page="evening"', 'data-page="audio-library"', 'data-page="matn-library"', 'data-page="settings"'];
+const navPositions = orderedNav.map(item => nav.indexOf(item));
+assert.ok(navPositions.every(position => position >= 0), 'All six primary navigation items must remain');
+assert.deepEqual(navPositions, [...navPositions].sort((a, b) => a - b), 'Primary navigation order must remain approved');
+assert.match(nav, /data-page="prayer-times"/);
+assert.match(nav, /data-page="quran"/);
+assert.doesNotMatch(nav, /data-page="tasbeeh"/);
+const homeStart = app.indexOf('<section class="view active" id="home">');
+const homeEnd = app.indexOf('</section>', homeStart);
+const home = app.slice(homeStart, homeEnd);
+assert.ok(homeStart >= 0 && homeEnd > homeStart, 'Home view must exist');
+assert.doesNotMatch(home, /وردك اليوم|data-go="tasbeeh"|data-page="tasbeeh"/, 'Removed daily wird and tasbeeh shortcuts must stay absent');
 
 console.log('Matn catalog checks passed:', {
   entries: names.length,
