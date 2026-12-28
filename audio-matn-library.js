@@ -1,3 +1,4 @@
+// Audio feed downloads require CORS permission from the feed host; offline playback uses IndexedDB blobs.
 (()=> {
  'use strict';
  const $=id=>document.getElementById(id);
