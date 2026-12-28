@@ -741,7 +741,16 @@ import { FileTransfer } from '@capacitor/file-transfer';
   const embeddedCount=matnItems.filter(item=>typeof item.text==='string'&&item.text.trim()).length;
   availability.textContent='المتون المتاحة للقراءة داخل التطبيق: '+embeddedCount+' من '+matnItems.length+'؛ وبقية المتون تفتح مصادرها الأصلية للمراجعة.';
   matnList.append(availability);
-  matnItems.filter(x=>(x.name.toLowerCase().includes(q)||x.category.includes(q))&&(cat==='الكل'||x.category===cat)).forEach(x=>{
+  const filteredItems=matnItems.filter(x=>(x.name.toLowerCase().includes(q)||x.category.includes(q))&&(cat==='الكل'||x.category===cat));
+  if(!filteredItems.length){
+   const empty=document.createElement('p'),reset=document.createElement('button');
+   empty.className='zad-library-note';empty.setAttribute('role','status');empty.setAttribute('aria-live','polite');
+   empty.textContent='ما لقيناش متن يطابق البحث أو التصنيف المختار.';
+   reset.type='button';reset.textContent='إظهار جميع المتون';
+   reset.addEventListener('click',()=>{if(matnSearch)matnSearch.value='';if(matnFilter)matnFilter.value='الكل';renderMatn()});
+   matnList.append(empty,reset);return;
+  }
+  filteredItems.forEach(x=>{
    const row=document.createElement('article');row.className='zad-matn-item';
    const info=document.createElement('div'),title=document.createElement('strong'),category=document.createElement('span'),availabilityLabel=document.createElement('small'),reviewLabel=document.createElement('small'),actions=document.createElement('div'),button=document.createElement('button');
    title.textContent=x.name;category.textContent=x.category;category.className='zad-matn-category';
