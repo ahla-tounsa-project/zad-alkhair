@@ -28,6 +28,7 @@ if (uniqueUrls.size !== recordings.length) {
       const html = type.includes('text/html') ? await response.text() : '';
       const isIslamweb = recording.pageUrl.includes('audio.islamweb.net');
       const isIslamCall = recording.pageUrl.includes('islam-call.com');
+      const isSamirOfficial = recording.pageUrl.includes('samirmoustafa.com/audio/');
       if (response.status === 403 && isIslamweb) {
         console.log('SKIP 403 Islamweb restricts automated GitHub runner; source page requires browser-side review: ' + recording.title);
         skipped++;
@@ -38,12 +39,14 @@ if (uniqueUrls.size !== recordings.length) {
       const isBaheth = recording.pageUrl.includes('baheth.ieasybooks.com');
       const isKhalidYouTube = recording.pageUrl.includes('youtube.com/watch?v=Qa1U_830xvk');
       const hasEmbeddedMp3 = /data-file="https:\/\/[^\"]+\.mp3"/.test(html);
+      const hasSamirOfficialMp3 = isSamirOfficial && /(?:\\.mp3|<audio\\b)/i.test(html);
       const hasIslamCallMp3 = /audio\/series\/[^" ]+\.mp3/.test(html);
       const hasSalafRoadSeries = html.includes('kashf-01.mp3') && html.includes('kashf-05.mp3');
       const hasWay2AllahAudio = /khotab-mirror-[^\"']+\.htm/i.test(html) && /رابط صوت|MP3/i.test(html);
       const hasBahethMedia = isBaheth && html.includes('خالد الفليج') && /audio|media|youtube|mp3/i.test(html);
       const hasKhalidYouTube = isKhalidYouTube && html.includes('قناة الشيخ خالد الفليج');
-      const expectedAuthor = isIslamCall ? 'عباس بن جمال بتاوي'
+      const expectedAuthor = isSamirOfficial ? 'سمير مصطفى'
+        : isIslamCall ? 'عباس بن جمال بتاوي'
         : isSalafRoad ? 'خالد الفليج'
         : isWay2Allah ? 'محمود شعبان'
         : (isBaheth || isKhalidYouTube) ? 'خالد الفليج'
@@ -51,7 +54,7 @@ if (uniqueUrls.size !== recordings.length) {
         : /\/info\/(467352|467375|415042|415043|415044|415058|415059)\//.test(recording.pageUrl) ? 'عبد العزيز بن مرزوق الطريفي'
         : 'أبو إسحاق الحويني';
       const hasAttribution = html.includes(expectedAuthor);
-      const validPlayer = (isIslamweb && hasEmbeddedMp3) || (isIslamCall && hasIslamCallMp3) || (isSalafRoad && hasSalafRoadSeries) || (isWay2Allah && hasWay2AllahAudio) || (isBaheth && hasBahethMedia) || (isKhalidYouTube && hasKhalidYouTube);
+      const validPlayer = (isSamirOfficial && hasSamirOfficialMp3) || (isIslamweb && hasEmbeddedMp3) || (isIslamCall && hasIslamCallMp3) || (isSalafRoad && hasSalafRoadSeries) || (isWay2Allah && hasWay2AllahAudio) || (isBaheth && hasBahethMedia) || (isKhalidYouTube && hasKhalidYouTube);
       if (response.status === 200 && validPlayer && hasAttribution) {
         console.log('OK ' + response.status + ' verified source and attribution (' + expectedAuthor + '): ' + recording.title);
       } else {
