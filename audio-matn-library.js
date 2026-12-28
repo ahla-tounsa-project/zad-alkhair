@@ -1711,8 +1711,8 @@ import { FileTransfer } from '@capacitor/file-transfer';
 
  function normalizeMatnSearch(value){return String(value||'').normalize('NFC').replace(/[\u064B-\u065F\u0670\u06D6-\u06ED\u0640]/g,'').replace(/[أإآٱ]/g,'ا').replace(/ى/g,'ي').toLowerCase().trim()}
  function buildMatnSearchIndex(items){return items.map(item=>({item,searchText:normalizeMatnSearch([item.name,item.category,item.sourceLabel,item.text,(item.chapters||[]).map(chapter=>chapter.title+' '+(chapter.text||'')).join(' ')].filter(Boolean).join(' '))}))}
- function findMatchingMatnChapters(item,query){const q=normalizeMatnSearch(query);if(!q)return [];return (item.chapters||[]).filter(chapter=>normalizeMatnSearch([chapter.title,chapter.text].filter(Boolean).join(' ')).includes(q))}
  const matnSearchIndex=buildMatnSearchIndex(matnItems);
+ function findMatchingMatnChapters(item,query){const q=normalizeMatnSearch(query);if(!q)return [];return (item.chapters||[]).filter(chapter=>normalizeMatnSearch([chapter.title,chapter.text].filter(Boolean).join(' ')).includes(q))}
  function renderMatn(){
   if(!matnList)return;
   const q=normalizeMatnSearch(matnSearch?.value||''),cat=matnFilter?.value||'الكل',saved=readSaved();
