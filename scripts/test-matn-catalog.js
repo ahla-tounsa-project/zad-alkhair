@@ -72,6 +72,8 @@ assert.ok(audioTypeHelper, 'Audio RSS parser must include a reusable enclosure-t
 const isAudioEnclosure = vm.runInNewContext('(' + audioTypeHelper[0] + ')');
 assert.equal(isAudioEnclosure('https://cdn.example.test/lesson.mp3', ''), true, 'Known audio extensions must be accepted when RSS omits MIME type');
 assert.equal(isAudioEnclosure('https://cdn.example.test/lesson.mp3', 'audio/mpeg'), true, 'Audio MIME types must be accepted');
+assert.equal(isAudioEnclosure('https://cdn.example.test/lesson.mp3', 'application/octet-stream'), true, 'Generic binary MIME types must allow known audio extensions');
+assert.equal(isAudioEnclosure('https://cdn.example.test/lesson.mp3', 'binary/octet-stream'), true, 'Binary MIME types must allow known audio extensions');
 assert.equal(isAudioEnclosure('https://cdn.example.test/lesson.mp3', 'text/html'), false, 'Declared non-audio MIME types must be rejected even when the URL ends in .mp3');
 assert.equal(isAudioEnclosure('https://cdn.example.test/document.pdf', ''), false, 'Unknown non-audio extensions must be rejected when MIME type is absent');
 assert.match(source, /zadAudioIsAudioEnclosure\(url,mimeType\)/, 'RSS parsing must apply the enclosure-type validator before adding a track');
