@@ -1296,11 +1296,17 @@ import { FileTransfer } from '@capacitor/file-transfer';
  const zadAudioDelete=async item=>{const saved=await zadAudioSaved(item.url);if(!saved)return;if(ZAD_NATIVE_AUDIO){await Filesystem.deleteFile({directory:Directory.Data,path:saved.path});zadAudioWriteNativeSaved(zadAudioNativeSaved().filter(x=>x.url!==item.url));return}const db=await zadAudioDb();await new Promise((resolve,reject)=>{const q=db.transaction(ZAD_AUDIO_STORE,'readwrite').objectStore(ZAD_AUDIO_STORE).delete(item.url);q.onsuccess=resolve;q.onerror=()=>reject(q.error)})};
  const zadAudioXmlText=(node,selector)=>node.querySelector(selector)?.textContent?.trim()||'';
  const zadAudioStableId=url=>{let hash=2166136261;for(let i=0;i<url.length;i++){hash^=url.charCodeAt(i);hash=Math.imul(hash,16777619)}return 'audio-'+(hash>>>0).toString(16)};
+ function zadAudioIsAudioEnclosure(url,mimeType){
+  const type=String(mimeType||'').split(';')[0].trim();
+  if(type)return /^audio\//i.test(type);
+  return /\.(?:mp3|m4a|aac|ogg|wav|flac)(?:$|[?#])/i.test(String(url||''));
+ }
  function zadAudioParse(xml){
   const doc=new DOMParser().parseFromString(xml,'application/xml');if(doc.querySelector('parsererror'))throw new Error('صيغة قائمة الصوتيات غير صالحة');
-  return [...doc.querySelectorAll('item')].map((node,index)=>{
+  return [...doc.querySelectorAll('item')].map(node=>{
    const enc=node.querySelector('enclosure'),url=enc?.getAttribute('url')||node.querySelector('link[rel="enclosure"]')?.getAttribute('href');
-   return url&&/^https:\/\//i.test(url)?{id:zadAudioStableId(url),title:zadAudioXmlText(node,'title')||'محاضرة صوتية',url,mimeType:enc?.getAttribute('type')||'',duration:(node.getElementsByTagName('itunes:duration')[0]?.textContent||zadAudioXmlText(node,'duration')),category:zadAudioXmlText(node,'category')||'محاضرات'}:null;
+   const mimeType=enc?.getAttribute('type')||'';
+   return url&&/^https:\/\//i.test(url)&&zadAudioIsAudioEnclosure(url,mimeType)?{id:zadAudioStableId(url),title:zadAudioXmlText(node,'title')||'محاضرة صوتية',url,mimeType,duration:(node.getElementsByTagName('itunes:duration')[0]?.textContent||zadAudioXmlText(node,'duration')),category:zadAudioXmlText(node,'category')||'محاضرات'}:null;
   }).filter(Boolean);
  }
  function zadAudioFormatDuration(value){
