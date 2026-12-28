@@ -8,6 +8,8 @@ on:
       - "scripts/native-notifications.js"
       - "scripts/install-android-adhan.py"
       - "package.json"
+      - "audio-matn-library.js"
+      - "scripts/test-audio-library.js"
       - ".github/workflows/android-widget-check.yml"
 permissions:
   contents: read
