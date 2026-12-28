@@ -22,7 +22,7 @@ assert.match(audioLibrary, /Capacitor\.convertFileSrc\(saved\.uri\)/, 'Android s
 assert.match(audioLibrary, /URL\.createObjectURL\(saved\.blob\)/, 'web saved audio plays from local blob storage');
 assert.match(audioLibrary, /player\.src=item\.url/, 'stream playback uses the in-app audio player');
 assert.doesNotMatch(audioLibrary, /youtube\.com|youtu\.be|instagram\.com/i, 'audio library does not redirect to YouTube or Instagram');
-assert.match(serviceWorker, /const CACHE='zad-alkhair-shell-v85'/, 'service worker cache version is bumped for the offline audio shell');
+assert.match(serviceWorker, /const CACHE='zad-alkhair-shell-v86'/, 'service worker cache version is bumped for the offline audio shell');
 assert.match(serviceWorker, /'\.\/audio-matn-library\.js'/, 'audio library bundle is precached for first-launch offline startup');
 
 
@@ -160,5 +160,48 @@ assert.equal(normalizeDhikrSequence(sequenceKeys, required, sequenceProgress, ke
 assert.deepEqual(sequenceKeys.map(key => sequenceProgress.get(key)), [1, 3, 3, 1]);
 sequenceProgress.set('nas', 3, 3);
 assert.equal(normalizeDhikrSequence(sequenceKeys, required, sequenceProgress, keyOf), -1, 'fully completed sequence remains completed');
+
+
+const feedCacheStart = audioLibrary.indexOf('function zadAudioReadFeedCache()');
+const feedCacheEnd = audioLibrary.indexOf('\n function zadAudioFormatDuration', feedCacheStart);
+assert.notEqual(feedCacheStart, -1, 'offline audio feed cache reader exists');
+assert.notEqual(feedCacheEnd, -1, 'offline audio feed cache helpers have a stable boundary');
+const feedCacheHelpers = vm.runInNewContext(
+  audioLibrary.slice(feedCacheStart, feedCacheEnd) + '\n({ zadAudioReadFeedCache, zadAudioWriteFeedCache })',
+  {
+    localStorage: memoryStorage(),
+    zadAudioStableId: url => 'audio-' + Buffer.from(url).toString('hex').slice(0, 16),
+    zadAudioIsAudioEnclosure: (url, type) => /^audio\\//i.test(type) || /\\.(mp3|m4a|aac|ogg|wav|flac)(?:$|[?#])/i.test(url)
+  }
+);
+const feedStorage = memoryStorage();
+const cacheContext = {
+  localStorage: feedStorage,
+  zadAudioStableId: url => 'audio-' + Buffer.from(url).toString('hex').slice(0, 16),
+  zadAudioIsAudioEnclosure: (url, type) => /^audio\\//i.test(type) || /\\.(mp3|m4a|aac|ogg|wav|flac)(?:$|[?#])/i.test(url)
+};
+const feedCache = vm.runInNewContext(
+  audioLibrary.slice(feedCacheStart, feedCacheEnd) + '\n({ zadAudioReadFeedCache, zadAudioWriteFeedCache })',
+  cacheContext
+);
+assert.deepEqual(Array.from(feedCache.zadAudioReadFeedCache()), [], 'empty or missing cache safely returns no items');
+feedStorage.setItem('zad-audio-feed-cache-v1', '{bad json');
+assert.deepEqual(Array.from(feedCache.zadAudioReadFeedCache()), [], 'corrupt feed cache safely falls back to network');
+feedCache.zadAudioWriteFeedCache([
+  { title: 'محاضرة صحيحة', url: 'https://example.org/lecture.mp3', mimeType: 'audio/mpeg', category: 'علم' },
+  { title: 'رابط غير آمن', url: 'http://example.org/lecture.mp3', mimeType: 'audio/mpeg' },
+  { title: 'ملف غير صوتي', url: 'https://example.org/page.html', mimeType: 'text/html' }
+]);
+const restoredFeed = feedCache.zadAudioReadFeedCache();
+assert.equal(restoredFeed.length, 1, 'cache stores only valid HTTPS audio records');
+assert.equal(restoredFeed[0].title, 'محاضرة صحيحة');
+assert.match(restoredFeed[0].id, /^audio-/);
+feedCache.zadAudioWriteFeedCache(Array.from({ length: 350 }, (_, i) => ({
+  title: 'تسجيل ' + i, url: 'https://example.org/audio-' + i + '.mp3', mimeType: 'audio/mpeg'
+})));
+assert.equal(feedCache.zadAudioReadFeedCache().length, 300, 'feed cache is bounded to 300 records');
+assert.match(audioLibrary, /نعرض '\+cachedItems\.length\+' تسجيلاً من آخر فهرس محفوظ/, 'cached feed is rendered before the network refresh');
+assert.match(audioLibrary, /zadAudioWriteFeedCache\(zadAudioItems\)/, 'successful feed refresh persists the parsed catalog');
+assert.match(audioLibrary, /نواصل عرض آخر قائمة محفوظة/, 'network failure keeps the last cached catalog available');
 
 console.log('PASS: storage versioning, daily reset, same-day resume, sequence recovery, morning/evening isolation, clamping, reset, and corrupt-storage handling');
