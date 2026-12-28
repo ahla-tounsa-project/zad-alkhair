@@ -3,7 +3,18 @@
  const $=id=>document.getElementById(id);
  const audioScholars=[
   {id:'samir-mustafa',name:'الشيخ سمير مصطفى',note:'مصادر رسمية مرتبطة بحسابات الشيخ. توجد منشورات صوتية فعلية بالقناة الرسمية؛ جودة كل تسجيل تحتاج فحصاً مستقلاً قبل وصفه بالنقي أو العالي.',audioQuality:'لم تُقَس الجودة تقنياً بعد — لا نعتمد وصف «صوت واضح» قبل اختبار العينة.',sources:[{label:'يوتيوب الرسمي',url:'https://www.youtube.com/@samirmoustafa'},{label:'المكتبة الصوتية الرسمية — 560 محاضرة MP3',url:'https://samirmoustafa.com/audio'},{label:'خلاصة البودكاست الرسمية',url:'https://samirmoustafa.com/podcast.xml'},{label:'تيليغرام الرسمي',url:'https://t.me/sh_samirmostafa'},{label:'عينة صوتية منشورة بالقناة الرسمية',url:'https://t.me/s/sh_samirmostafa/17377'},{label:'ساوند كلاود الرسمي',url:'https://soundcloud.com/shsamirmostafa'},{label:'قناة الصوتيات على تيليغرام',url:'https://t.me/sotyaat_samir'}]},
-  {id:'abu-ishaq-al-huwaini',name:'الشيخ أبو إسحاق الحويني',note:'الموقع والقنوات الرسمية للشيخ رحمه الله. أضفنا فهرس إسلام ويب كمصدر أرشيفي مستقل؛ يلزم فحص كل تسجيل ونسبته وجودته قبل اعتماده داخل مشغّل التطبيق.',audioQuality:'لم تُقَس الجودة تقنياً بعد — يلزم فحص عينة قبل اعتمادها كتسجيل واضح.',sources:[{label:'يوتيوب الرسمي',url:'https://www.youtube.com/@AlHuwayni'},{label:'إسلام ويب — فهرس 865 مادة صوتية (أرشيف مستقل)',url:'https://audio.islamweb.net/audio/index.php/audio/index.php?page=lecview&sid=452'},{label:'تيليغرام الرسمي',url:'https://t.me/Alheweny'},{label:'ساوند كلاود الرسمي',url:'https://soundcloud.com/alhuwayni'},{label:'الموقع الرسمي',url:'https://alhuwayni.com'}]},
+  {id:'abu-ishaq-al-huwaini',name:'الشيخ أبو إسحاق الحويني',note:'الموقع والقنوات الرسمية للشيخ رحمه الله. أضفنا فهرس إسلام ويب، وقائمة تجريبية لتسجيلات MP3 منشورة ضمن فهرس بودكاست خارجي. المشغّل يستعمل المصدر البعيد ولا ينزّل الملفات أو يعيد استضافتها.',audioQuality:'جودة الملفات وحقوق إعادة نشرها لم تُحسم؛ الروابط للتشغيل من المصدر فقط.',recordings:[
+   {title:'فتنة النساء والترفع عن الدنايا',date:'2012-11-26',url:'https://download.media.islamway.net/lessons/ishaq//99_Al7weni_FetnatAnnesaa.mp3'},
+   {title:'أحوال النفس',date:'2012-09-19',url:'https://download.media.islamway.net/lessons/ishaq//495_Al7ewiny_A7walAlnafs.mp3'},
+   {title:'استثمار الأوقات عند العلماء',date:'2012-09-19',url:'https://download.media.islamway.net/lessons/ishaq//495_Al7ewiny_IstethmarAlwaqt3endAl3olama2.mp3'},
+   {title:'الإمام البخاري رحمه الله: نشأته وفضائله',date:'2012-09-14',url:'https://download.media.islamway.net/lessons/ishaq//506_Al7wane_Alemam_Albokhare.mp3'},
+   {title:'حديث كعب بن مالك وقصة تخلفه عن غزوة تبوك',date:'2012-09-08',url:'https://download.media.islamway.net/lessons/ishaq//495_Al7ewiny_7adeethKa3bIbnMalekWaGhazwatTabook.mp3'},
+   {title:'شرح حديث إن الشيطان قعد لابن آدم بأطرقه',date:'2012-09-04',url:'https://download.media.islamway.net/lessons/ishaq//495_Al7ewiny_Shar77adeeth.mp3'},
+   {title:'تعليق على المقال الذي يستهزئ بأبي هريرة رضي الله عنه',date:'2012-08-16',url:'https://download.media.islamway.net/lessons/ishaq//506_Al7oane_Ta3leq%20_Eastahza.mp3'},
+   {title:'محبة الرسول صلى الله عليه وسلم',date:'2012-07-12',url:'https://download.media.islamway.net/lessons/ishaq/017_Fadfada_4.mp3'},
+   {title:'التثبت من الأخبار عند الأئمة الكبار',date:'2012-07-12',url:'https://download.media.islamway.net/lessons/ishaq/452_TasabtAkbarHewany.mp3'},
+   {title:'قصة طالوت وجالوت',date:'2012-07-12',url:'https://download.media.islamway.net/lessons/ishaq//487_howainy_talot.mp3'}
+  ],sources:[{label:'يوتيوب الرسمي',url:'https://www.youtube.com/@AlHuwayni'},{label:'إسلام ويب — فهرس 865 مادة صوتية (أرشيف مستقل)',url:'https://audio.islamweb.net/audio/index.php/audio/index.php?page=lecview&sid=452'},{label:'تيليغرام الرسمي',url:'https://t.me/Alheweny'},{label:'ساوند كلاود الرسمي',url:'https://soundcloud.com/alhuwayni'},{label:'الموقع الرسمي',url:'https://alhuwayni.com'}]},
   {id:'mahmoud-shaaban',name:'الشيخ محمود شعبان',note:'توجد قناة يوتيوب موثّقة باسم الدكتور محمود شعبان، وتصف نفسها بأنها القناة الرسمية. نعتمدها كمصدر نشر، مع بقاء فحص كل تسجيل على حدة.',sources:[{label:'قناة يوتيوب موثّقة',url:'https://www.youtube.com/@Dr.Mahmoud_Shaban'}]},
   {id:'abdulaziz-al-turaifi',name:'الشيخ عبد العزيز الطريفي',note:'أرشيف لحفظ تراث الشيخ، وفهرس صوتيات مستقل يضم مواد كثيرة باسمه. المصدر مؤسسي/أرشيفي وليس قناة شخصية؛ تُراجع نسبة كل مادة قبل اعتمادها.',sources:[{label:'أرشيف حفظ تراث الشيخ',url:'https://altarefe.com/ar/'},{label:'مكتبة إسلام ويب — 484 مادة صوتية',url:'https://audio.islamweb.org/audio/lectures/2102/%D8%B9%D8%A8%D8%AF-%D8%A7%D9%84%D8%B9%D8%B2%D9%8A%D8%B2-%D8%A8%D9%86-%D9%85%D8%B1%D8%B2%D9%88%D9%82-%D8%A7%D9%84%D8%B7%D8%B1%D9%8A%D9%81%D9%8A'}]},
   {id:'khalid-al-fulaij',name:'الشيخ خالد الفليج',note:'قناة يوتيوب تصرّح بأنها القناة الرسمية للشيخ. أضفنا عينة مفهرسة على منصة باحث كمصدر مستقل، ولا نخلط بينها وبين القناة الرسمية.',sources:[{label:'يوتيوب الرسمي',url:'https://www.youtube.com/@SHKALED1'},{label:'منصة باحث — عينة صوتية مفهرسة (موعظة مؤثرة)',url:'https://baheth.ieasybooks.com/en/media/%D9%85%D9%88%D8%B9%D8%B8%D8%A9-%D9%85%D8%A4%D8%AB%D8%B1%D8%A9-%D9%84%D9%84%D8%B4%D9%8A%D8%AE-%D8%AE%D8%A7%D9%84%D8%AF-%D8%A8%D9%86-%D8%A5%D8%A8%D8%B1%D8%A7%D9%87%D9%8A%D9%85-%D8%A7%D9%84%D9%81%D9%84%D9%8A%D8%AC-%D8%AD%D9%81%D8%B8%D9%87-%D8%A7%D9%84%D9%84%D9%87/download_transcription_in_pdf#page=1'}]},
@@ -70,6 +81,25 @@
    section.append(list);
   }else{
    const status=document.createElement('p');status.className='zad-library-note';status.textContent='لن نضيف رابطاً أو تسجيلاً حتى نتحقق من هوية القناة ومصدر المادة وحقوق استعمالها.';section.append(status);
+  }
+  if(scholar.recordings&&scholar.recordings.length){
+   const playerSection=document.createElement('section');playerSection.className='zad-library-card';playerSection.setAttribute('aria-label','مشغّل التسجيلات الصوتية');
+   const playerTitle=document.createElement('h4');playerTitle.textContent='استمع إلى تسجيلات متاحة من المصدر';
+   const currentTitle=document.createElement('p');currentTitle.className='zad-library-note';currentTitle.textContent='اختر تسجيلاً لبدء التشغيل. لا يبدأ الصوت تلقائياً.';
+   const player=document.createElement('audio');player.controls=true;player.preload='none';player.setAttribute('controlsList','nodownload');player.setAttribute('aria-label','مشغّل تسجيلات الشيخ '+scholar.name);
+   const tracks=document.createElement('div');tracks.className='zad-library-links';
+   scholar.recordings.forEach((recording,index)=>{
+    const item=document.createElement('button');item.type='button';item.className='zad-library-source';item.textContent=(index+1)+'. '+recording.title+' — '+recording.date;
+    item.addEventListener('click',()=>{
+     currentTitle.textContent='التسجيل الحالي: '+recording.title;
+     if(player.src!==recording.url){player.src=recording.url;player.load();}
+     const attempt=player.play();if(attempt&&typeof attempt.catch==='function')attempt.catch(()=>{currentTitle.textContent='تعذّر تشغيل التسجيل من المصدر. جرّب فتح رابط المصدر الخارجي.';});
+    });
+    tracks.append(item);
+   });
+   const sourceNote=document.createElement('p');sourceNote.className='zad-library-note';sourceNote.textContent='التسجيلات مستضافة لدى المصدر الخارجي؛ لا يتم نسخها إلى خوادم زاد الخير. قد يختلف توفر التشغيل حسب اتصال المصدر.';
+   playerSection.append(playerTitle,currentTitle,player,tracks,sourceNote);
+   audioDetail.append(playerSection);
   }
   audioDetail.append(back,section);
  }
