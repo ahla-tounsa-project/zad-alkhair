@@ -3,6 +3,20 @@ const fs = require('node:fs');
 const vm = require('node:vm');
 
 const html = fs.readFileSync('index.html', 'utf8');
+const audioLibrary = fs.readFileSync('audio-matn-library.js', 'utf8');
+const stableIdStart = audioLibrary.indexOf('const zadAudioStableId=url=>');
+const stableIdEnd = audioLibrary.indexOf(';', stableIdStart) + 1;
+assert.notEqual(stableIdStart, -1, 'audio library stable ID helper exists');
+assert.ok(stableIdEnd > stableIdStart, 'audio library stable ID helper is complete');
+const zadAudioStableId = vm.runInNewContext(
+  audioLibrary.slice(stableIdStart, stableIdEnd) + '\\n zadAudioStableId',
+  { Math }
+);
+const audioUrlA = 'https://example.org/audio/lecture-a.mp3';
+assert.equal(zadAudioStableId(audioUrlA), zadAudioStableId(audioUrlA), 'same audio URL keeps the same offline ID');
+assert.notEqual(zadAudioStableId(audioUrlA), zadAudioStableId('https://example.org/audio/lecture-b.mp3'), 'different audio URLs receive different IDs');
+assert.match(zadAudioStableId(audioUrlA), /^audio-[a-f0-9]+$/, 'offline ID is safe for a local filename');
+
 const start = html.indexOf('function createDailyDhikrProgress(');
 const end = html.indexOf('\nfunction setupDhikr(', start);
 assert.notEqual(start, -1, 'daily progress helper exists');
