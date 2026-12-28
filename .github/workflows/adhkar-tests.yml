@@ -4,12 +4,18 @@ on:
     branches: ["main"]
     paths:
       - "index.html"
+      - "audio-matn-library.js"
+      - "package.json"
+      - "sw.js"
       - "scripts/test-adhkar-progress.js"
       - ".github/workflows/adhkar-tests.yml"
   push:
     branches: ["main"]
     paths:
       - "index.html"
+      - "audio-matn-library.js"
+      - "package.json"
+      - "sw.js"
       - "scripts/test-adhkar-progress.js"
       - ".github/workflows/adhkar-tests.yml"
 permissions:
@@ -28,6 +34,8 @@ jobs:
         run: node scripts/test-adhkar-progress.js
       - name: Validate new feature script syntax
         run: node --check extra-features.js
+      - name: Validate audio and matn library syntax
+        run: node --check audio-matn-library.js
       - name: Verify Android web asset packaging
         run: |
           npm install --no-audit --no-fund

@@ -1,9 +1,24 @@
 name: Zad Android widget build check
 on:
+  push:
+    branches: ["feature/offline-audio-library"]
+    paths:
+      - "index.html"
+      - "audio-matn-library.js"
+      - "sw.js"
+      - "scripts/test-adhkar-progress.js"
+      - "extra-features.js"
+      - "scripts/native-notifications.js"
+      - "scripts/install-android-adhan.py"
+      - "package.json"
+      - ".github/workflows/android-widget-check.yml"
   pull_request:
     branches: ["main"]
     paths:
       - "index.html"
+      - "audio-matn-library.js"
+      - "sw.js"
+      - "scripts/test-adhkar-progress.js"
       - "extra-features.js"
       - "scripts/native-notifications.js"
       - "scripts/install-android-adhan.py"
@@ -28,6 +43,10 @@ jobs:
           java-version: "21"
       - name: Install dependencies
         run: npm install --no-audit --no-fund
+      - name: Run adhkar and audio library regression tests
+        run: npm run test:adhkar
+      - name: Validate matn catalog and in-app readers
+        run: npm run test:matn
       - name: Prepare web app
         run: npm run build:web
       - name: Generate Android project
@@ -44,3 +63,10 @@ jobs:
         run: |
           cd android
           ./gradlew assembleDebug --no-daemon
+      - name: Upload Android debug APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: zad-alkhair-android-debug
+          path: android/app/build/outputs/apk/debug/app-debug.apk
+          if-no-files-found: error
+          retention-days: 7

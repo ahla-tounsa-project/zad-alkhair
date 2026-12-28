@@ -3,6 +3,29 @@ const fs = require('node:fs');
 const vm = require('node:vm');
 
 const html = fs.readFileSync('index.html', 'utf8');
+const audioLibrary = fs.readFileSync('audio-matn-library.js', 'utf8');
+const serviceWorker = fs.readFileSync('sw.js', 'utf8');
+const stableIdLine = audioLibrary.split('\n').find(line => line.trim().startsWith('const zadAudioStableId='));
+assert.ok(stableIdLine, 'audio library stable ID helper exists');
+const zadAudioStableId = vm.runInNewContext(stableIdLine + '\n zadAudioStableId', { Math });
+const audioUrlA = 'https://example.org/audio/lecture-a.mp3';
+assert.equal(zadAudioStableId(audioUrlA), zadAudioStableId(audioUrlA), 'same audio URL keeps the same offline ID');
+assert.notEqual(zadAudioStableId(audioUrlA), zadAudioStableId('https://example.org/audio/lecture-b.mp3'), 'different audio URLs receive different IDs');
+assert.match(zadAudioStableId(audioUrlA), /^audio-[a-f0-9]+$/, 'offline ID is safe for a local filename');
+ 
+// Audio library guardrails: keep playback and downloads inside the app,
+// preserve offline storage on both Android and web, and avoid social redirects.
+assert.match(audioLibrary, /const ZAD_AUDIO_FEED='https:\/\/samirmoustafa\.com\/podcast\.xml'/, 'audio library uses its configured official RSS feed');
+assert.match(audioLibrary, /FileTransfer\.downloadFile/, 'Android audio downloads use native file transfer');
+assert.match(audioLibrary, /indexedDB\.open\(ZAD_AUDIO_DB/, 'web audio downloads use IndexedDB');
+assert.match(audioLibrary, /Capacitor\.convertFileSrc\(saved\.uri\)/, 'Android saved audio plays from local app storage');
+assert.match(audioLibrary, /URL\.createObjectURL\(saved\.blob\)/, 'web saved audio plays from local blob storage');
+assert.match(audioLibrary, /player\.src=item\.url/, 'stream playback uses the in-app audio player');
+assert.doesNotMatch(audioLibrary, /youtube\.com|youtu\.be|instagram\.com/i, 'audio library does not redirect to YouTube or Instagram');
+assert.match(serviceWorker, /const CACHE='zad-alkhair-shell-v91'/, 'service worker cache version is bumped for the offline audio shell');
+assert.match(serviceWorker, /'\.\/audio-matn-library\.js'/, 'audio library bundle is precached for first-launch offline startup');
+
+
 const start = html.indexOf('function createDailyDhikrProgress(');
 const end = html.indexOf('\nfunction setupDhikr(', start);
 assert.notEqual(start, -1, 'daily progress helper exists');
@@ -137,5 +160,48 @@ assert.equal(normalizeDhikrSequence(sequenceKeys, required, sequenceProgress, ke
 assert.deepEqual(sequenceKeys.map(key => sequenceProgress.get(key)), [1, 3, 3, 1]);
 sequenceProgress.set('nas', 3, 3);
 assert.equal(normalizeDhikrSequence(sequenceKeys, required, sequenceProgress, keyOf), -1, 'fully completed sequence remains completed');
+
+
+const feedCacheStart = audioLibrary.indexOf('function zadAudioReadFeedCache()');
+const feedCacheEnd = audioLibrary.indexOf('\n function zadAudioFormatDuration', feedCacheStart);
+assert.notEqual(feedCacheStart, -1, 'offline audio feed cache reader exists');
+assert.notEqual(feedCacheEnd, -1, 'offline audio feed cache helpers have a stable boundary');
+const feedStorage = memoryStorage();
+const cacheContext = {
+  localStorage: feedStorage,
+  ZAD_AUDIO_FEED_CACHE: 'zad-audio-feed-cache-v1',
+  zadAudioStableId: url => 'audio-' + String(url.length),
+  zadAudioSafeEnclosureUrl: (() => {
+    const match = audioLibrary.match(/function zadAudioSafeEnclosureUrl\(value\)\{[\s\S]*?\n \}/);
+    assert.ok(match, 'audio cache must use the shared enclosure URL validator');
+    return vm.runInNewContext('(' + match[0] + ')', {URL});
+  })(),
+  zadAudioIsAudioEnclosure: (url, type) => /^audio\//i.test(type) || /\.(mp3|m4a|aac|ogg|wav|flac)(?:$|[?#])/i.test(url)
+};
+const feedCache = vm.runInNewContext(
+  audioLibrary.slice(feedCacheStart, feedCacheEnd) + '\n({ zadAudioReadFeedCache, zadAudioWriteFeedCache })',
+  cacheContext
+);
+assert.deepEqual(Array.from(feedCache.zadAudioReadFeedCache()), [], 'empty or missing cache safely returns no items');
+feedStorage.setItem('zad-audio-feed-cache-v1', '{bad json');
+assert.deepEqual(Array.from(feedCache.zadAudioReadFeedCache()), [], 'corrupt feed cache safely falls back to network');
+feedCache.zadAudioWriteFeedCache([
+  { title: 'محاضرة صحيحة', url: 'https://example.org/lecture.mp3', mimeType: 'audio/mpeg', category: 'علم' },
+  { title: 'رابط غير آمن', url: 'http://example.org/lecture.mp3', mimeType: 'audio/mpeg' },
+  { title: 'ملف غير صوتي', url: 'https://example.org/page.html', mimeType: 'text/html' },
+  { title: 'بيانات دخول مرفوضة', url: 'https://user:pass@example.org/lecture.mp3', mimeType: 'audio/mpeg' },
+  { title: 'عنوان محلي مرفوض', url: 'https://localhost/lecture.mp3', mimeType: 'audio/mpeg' }
+]);
+const restoredFeed = feedCache.zadAudioReadFeedCache();
+assert.equal(restoredFeed.length, 1, 'cache stores only valid HTTPS audio records');
+assert.equal(restoredFeed[0].title, 'محاضرة صحيحة');
+assert.match(restoredFeed[0].id, /^audio-/);
+feedCache.zadAudioWriteFeedCache(Array.from({ length: 350 }, (_, i) => ({
+  title: 'تسجيل ' + i, url: 'https://example.org/audio-' + i + '.mp3', mimeType: 'audio/mpeg'
+})));
+assert.equal(feedCache.zadAudioReadFeedCache().length, 300, 'feed cache is bounded to 300 records');
+assert.match(audioLibrary, /نعرض '\+cachedItems\.length\+' تسجيلاً من آخر فهرس محفوظ/, 'cached feed is rendered before the network refresh');
+assert.match(audioLibrary, /zadAudioWriteFeedCache\(zadAudioItems\)/, 'successful feed refresh persists the parsed catalog');
+assert.match(audioLibrary, /نواصل عرض آخر قائمة محفوظة/, 'network failure keeps the last cached catalog available');
 
 console.log('PASS: storage versioning, daily reset, same-day resume, sequence recovery, morning/evening isolation, clamping, reset, and corrupt-storage handling');
