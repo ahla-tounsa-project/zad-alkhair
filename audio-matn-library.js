@@ -15,7 +15,7 @@
   {name:'العقيدة الواسطية',readingStatus:'المصدر الخارجي فقط — لم يُدرج النص الكامل داخل التطبيق بعد.',category:'العقيدة',sourceUrl:'https://islamhouse.com/ar/books/1880/',sourceLabel:'إسلام هاوس — نسخة محققة',keywords:["أسماء الله وصفاته","السلف","العقيدة"]},
   {name:'الأربعون النووية',readingStatus:'المصدر الخارجي فقط — لم يُدرج النص الكامل داخل التطبيق بعد.',category:'الحديث',sourceUrl:'https://islamhouse.com/ar/books/5271',sourceLabel:'إسلام هاوس — النص والملفات',keywords:["حديث","أحاديث","النووي","الأربعين"]},
   {name:'البيقونية',readingStatus:'قارئ كامل داخل التطبيق متاح — 34 بيتاً.',category:'الحديث',sourceUrl:'https://ar.wikisource.org/wiki/البيقونية',sourceLabel:'ويكي مصدر — نص المنظومة',keywords:["مصطلح الحديث","علوم الحديث","الصحيح","الحسن","الضعيف"]},
-  {name:'تحفة الأطفال',readingStatus:'المصدر الخارجي فقط — لم يُدرج النص الكامل داخل التطبيق بعد.',category:'التجويد',sourceUrl:'https://islamhouse.com/ar/books/2101',sourceLabel:'إسلام هاوس — نسخ محققة',keywords:["التجويد","النون الساكنة","التنوين","الميم الساكنة"]},
+  {name:'تحفة الأطفال',readingStatus:'قارئ كامل داخل التطبيق متاح — 61 بيتاً. أُدرج النص من ضبط منشور، وتبقى المقابلة والمراجعة العلمية داخل التطبيق مطلوبة.',category:'التجويد',sourceUrl:'https://d1.islamhouse.com/data/ar/ih_books/single_01/ar_Tuhfat_Alatfal1.pdf',sourceLabel:'إسلام هاوس — ضبط حسن الوراقي، مدرس القراءات وعلومها',keywords:["التجويد","النون الساكنة","التنوين","الميم الساكنة"],referenceLinks:[{label:'سجل طبعة صفاقس 2016 — المكتبة الوطنية التونسية',url:'https://www.bibliotheque.nat.tn/KHNU/doc/SYRACUSE/1615752/%D9%85%D8%AA%D9%86-%D8%AA%D8%AD%D9%81%D8%A9-%D8%A7%D9%84%D8%A7%D8%B7%D9%81%D8%A7%D9%84-%D9%88%D8%A7%D9%84%D8%BA%D9%84%D9%85%D8%A7%D9%86?_lg=ar-TN'}]},
   {name:'المقدمة الجزرية',readingStatus:'المصدر الخارجي فقط — لم يُدرج النص الكامل داخل التطبيق بعد.',category:'التجويد',sourceUrl:'https://quranpedia.net/book/254',sourceLabel:'موسوعة قرآنية — النص ومقارنة المطبوع',keywords:["التجويد","مخارج الحروف","صفات الحروف","ابن الجزري"]},
   {name:'الآجرومية',readingStatus:'المصدر الخارجي فقط — لم يُدرج النص الكامل داخل التطبيق بعد. توجد طبعة قديمة موصوفة بالملكية العامة، وتبقى مقابلة النص الرقمي قبل إدراجه.',category:'اللغة',sourceUrl:'https://ar.wikisource.org/wiki/ملف:الآجرومية.pdf',sourceLabel:'ويكي مصدر — طبعة مصر 1343هـ موصوفة بالملكية العامة',keywords:["النحو","اللغة العربية","الإعراب","ابن آجروم"],referenceLinks:[{label:'سجل طبعة تونس 1873 — المكتبة الوطنية التونسية',url:'https://www.bibliotheque.nat.tn/BNT/detailstatic.aspx?RSC_BASE=SYRACUSE&RSC_DOCID=1346634&TITLE=&_lg=en-US'}]},
   {name:'ألفية ابن مالك',readingStatus:'المصدر الخارجي فقط — لم يُدرج النص الكامل داخل التطبيق بعد.',category:'اللغة',sourceUrl:'https://islamhouse.com/ar/books/2794460/',sourceLabel:'إسلام هاوس — طبعات محققة',keywords:["النحو","الصرف","اللغة العربية","ابن مالك"]},
@@ -80,7 +80,7 @@
    button.setAttribute('aria-pressed',saved.includes(x.name)?'true':'false');
    button.addEventListener('click',()=>{const next=readSaved();const i=next.indexOf(x.name);if(i>=0)next.splice(i,1);else next.push(x.name);writeSaved(next);renderMatn()});
    actions.className='zad-matn-actions';actions.append(button);
-   if(x.name==='البيقونية'){
+   if(x.name==='البيقونية'||x.name==='تحفة الأطفال'){
     const readButton=document.createElement('button');readButton.type='button';readButton.textContent='اقرأ داخل التطبيق';
     readButton.addEventListener('click',()=>window.zadOpenMatnReader?.(x.name));actions.append(readButton);
    }
