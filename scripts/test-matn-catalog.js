@@ -165,6 +165,9 @@ assert.match(source, /const filteredAudioItems=zadAudioItems\.filter[\s\S]*?ما
 assert.match(source, /function buildMatnSearchIndex\(items\)\{return items\.map\(item=>\(\{item,searchText:normalizeMatnSearch\(\[item\.name,item\.category,item\.sourceLabel,item\.text,\(item\.chapters\|\|\[\]\)\.map\(chapter=>chapter\.title\+' '\+\(chapter\.text\|\|''\)\)\.join\(' '\)\]\.filter\(Boolean\)\.join\(' '\)\)\}\)\)\}/, 'Matn search index must normalize catalog metadata, embedded text and chapter text once when built');
 assert.match(source, /const matnSearchIndex=buildMatnSearchIndex\(matnItems\)/, 'The normalized matn index must be built once from the catalog');
 assert.match(app, /id="zad-matn-search"[^>]*placeholder="ابحث في اسم المتن أو مصدره أو نصه\.\.\."/, 'Search placeholder must explain that titles, sources and full text are searchable');
+assert.match(app, /id="zad-matn-clear-search" type="button" hidden>مسح البحث<\/button>/, 'Matn library must expose a hidden-until-needed clear-search control');
+assert.match(source, /if\(matnClearSearch\)matnClearSearch\.hidden=!q/, 'Clear-search control must only appear while a query is active');
+assert.match(source, /matnClearSearch\?\.addEventListener\('click',\(\)=>\{if\(matnSearch\)matnSearch\.value='';renderMatn\(\);matnSearch\?\.focus\(\)\}\)/, 'Clearing matn search must reset the query, rerender and return focus to the search field');
 const indexBuilderMatch = source.match(/function buildMatnSearchIndex\(items\)\{[\s\S]*?\}\n const matnSearchIndex=/);
 assert.ok(indexBuilderMatch, 'Matn search-index builder must be extractable for behavior tests');
 const indexBuilderSource = indexBuilderMatch[0].replace(/\n const matnSearchIndex=$/, '');
