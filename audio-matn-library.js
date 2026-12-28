@@ -80,5 +80,87 @@
  audioSearch?.addEventListener('input',renderScholars);
  matnSearch?.addEventListener('input',renderMatn);
  matnFilter?.addEventListener('change',renderMatn);
+
+ // مشغّل داخلي للمكتبة الصوتية — مصدر RSS الرسمي للشيخ سمير مصطفى.
+ const ZAD_AUDIO_FEED='https://samirmoustafa.com/podcast.xml';
+ const ZAD_AUDIO_DB='zad-audio-offline-v1', ZAD_AUDIO_STORE='tracks';
+ let zadAudioItems=[], zadAudioCurrent=null, zadAudioObjectUrl=null;
+ const zadAudioDb=()=>new Promise((resolve,reject)=>{
+  const req=indexedDB.open(ZAD_AUDIO_DB,1);
+  req.onupgradeneeded=()=>{if(!req.result.objectStoreNames.contains(ZAD_AUDIO_STORE))req.result.createObjectStore(ZAD_AUDIO_STORE,{keyPath:'url'})};
+  req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error);
+ });
+ const zadAudioSaved=async url=>{try{const db=await zadAudioDb();return await new Promise((resolve,reject)=>{const q=db.transaction(ZAD_AUDIO_STORE).objectStore(ZAD_AUDIO_STORE).get(url);q.onsuccess=()=>resolve(q.result||null);q.onerror=()=>reject(q.error)})}catch(_){return null}};
+ const zadAudioSave=async item=>{const response=await fetch(item.url,{mode:'cors'});if(!response.ok)throw new Error('تعذّر تنزيل الملف من المصدر');const blob=await response.blob();if(!blob.size)throw new Error('الملف الصوتي فارغ');const db=await zadAudioDb();await new Promise((resolve,reject)=>{const q=db.transaction(ZAD_AUDIO_STORE,'readwrite').objectStore(ZAD_AUDIO_STORE).put({url:item.url,title:item.title,blob,savedAt:Date.now()});q.onsuccess=resolve;q.onerror=()=>reject(q.error)});return blob};
+ const zadAudioXmlText=(node,selector)=>node.querySelector(selector)?.textContent?.trim()||'';
+ function zadAudioParse(xml){
+  const doc=new DOMParser().parseFromString(xml,'application/xml');if(doc.querySelector('parsererror'))throw new Error('صيغة قائمة الصوتيات غير صالحة');
+  return [...doc.querySelectorAll('item')].map((node,index)=>{
+   const enc=node.querySelector('enclosure'),url=enc?.getAttribute('url')||node.querySelector('link[rel="enclosure"]')?.getAttribute('href');
+   return url&&/^https:\/\//i.test(url)?{id:String(index),title:zadAudioXmlText(node,'title')||'محاضرة صوتية',url,duration:zadAudioXmlText(node,'itunes\\:duration, duration'),category:zadAudioXmlText(node,'category')||'محاضرات'}:null;
+  }).filter(Boolean);
+ }
+ function zadAudioFormatDuration(value){
+  if(!value)return '';const parts=value.split(':').map(Number);if(parts.some(Number.isNaN))return value;
+  if(parts.length===3)return parts[0]+' س '+parts[1]+' د';if(parts.length===2)return parts[0]+' د';return value+' ث';
+ }
+ async function zadAudioPlay(item,player,status){
+  const saved=await zadAudioSaved(item.url);
+  if(zadAudioObjectUrl){URL.revokeObjectURL(zadAudioObjectUrl);zadAudioObjectUrl=null}
+  if(saved?.blob){zadAudioObjectUrl=URL.createObjectURL(saved.blob);player.src=zadAudioObjectUrl;status.textContent='تشغيل من الهاتف دون إنترنت'}
+  else{player.src=item.url;status.textContent='تشغيل مباشر — يلزم الإنترنت'}
+  zadAudioCurrent=item;try{await player.play()}catch(_){status.textContent='اضغط تشغيل من مشغّل الصوت لبدء الاستماع'}
+ }
+ function renderScholars(){
+  if(!audioGrid)return;
+  audioGrid.replaceChildren();audioGrid.hidden=false;
+  if(audioSearch)audioSearch.hidden=true;
+  if(audioDetail){audioDetail.hidden=false;audioDetail.replaceChildren()}
+  const wrap=document.createElement('section');wrap.className='zad-library-card';
+  const title=document.createElement('h3');title.textContent='المكتبة الصوتية — الشيخ سمير مصطفى';
+  const intro=document.createElement('p');intro.textContent='تسجيلات مرتّبة من خلاصة الصوتيات الرسمية. استمع من داخل زاد الخير، ونزّل ما تريد للاحتفاظ به والاستماع دون إنترنت.';
+  const status=document.createElement('p');status.className='zad-library-note';status.textContent='جارٍ تحميل فهرس التسجيلات…';
+  const search=document.createElement('input');search.type='search';search.placeholder='ابحث في عناوين المحاضرات';search.setAttribute('aria-label','ابحث في عناوين المحاضرات');
+  search.style.cssText='width:100%;padding:12px;border-radius:12px;margin:10px 0';
+  const player=document.createElement('audio');player.controls=true;player.preload='none';player.style.cssText='width:100%;margin:12px 0';
+  const playing=document.createElement('p');playing.className='zad-library-note';playing.textContent='اختر تسجيلاً للاستماع';
+  const list=document.createElement('div');list.className='zad-library-links';
+  const savedTitle=document.createElement('h3');savedTitle.textContent='التسجيلات المحفوظة على الهاتف';
+  const savedList=document.createElement('div');savedList.className='zad-library-links';
+  wrap.append(title,intro,status,search,player,playing,list,savedTitle,savedList);audioGrid.append(wrap);
+  const renderList=()=>{
+   list.replaceChildren();const q=search.value.trim().toLocaleLowerCase('ar');
+   zadAudioItems.filter(x=>x.title.toLocaleLowerCase('ar').includes(q)).forEach(item=>{
+    const row=document.createElement('div');row.className='zad-library-card';
+    const name=document.createElement('strong');name.textContent=item.title;
+    const meta=document.createElement('p');meta.className='zad-library-note';meta.textContent=[item.category,zadAudioFormatDuration(item.duration)].filter(Boolean).join(' • ');
+    const actions=document.createElement('div');actions.className='zad-library-links';
+    const play=document.createElement('button');play.type='button';play.textContent='▶ استمع داخل التطبيق';play.addEventListener('click',()=>zadAudioPlay(item,player,playing));
+    const download=document.createElement('button');download.type='button';download.textContent='↓ تنزيل للاستماع دون إنترنت';
+    download.addEventListener('click',async()=>{download.disabled=true;download.textContent='جارٍ التنزيل…';try{await zadAudioSave(item);download.textContent='✓ محفوظ على الهاتف';playing.textContent='تم حفظ التسجيل للاستماع دون إنترنت'}catch(error){download.textContent='تعذّر التنزيل';playing.textContent='لم يسمح مصدر الملف بالتنزيل داخل التطبيق. يلزم تفعيل الوصول المباشر للملفات من المصدر.'}finally{download.disabled=false}});
+    actions.append(play,download);row.append(name,meta,actions);list.append(row);
+   });
+  };
+  const renderSaved=async()=>{
+   savedList.replaceChildren();
+   for(const item of zadAudioItems){const saved=await zadAudioSaved(item.url);if(!saved)continue;
+    const row=document.createElement('div');row.className='zad-library-card';
+    const name=document.createElement('strong');name.textContent=saved.title;
+    const play=document.createElement('button');play.type='button';play.textContent='▶ تشغيل دون إنترنت';play.addEventListener('click',()=>zadAudioPlay(item,player,playing));
+    const remove=document.createElement('button');remove.type='button';remove.textContent='حذف التنزيل';
+    remove.addEventListener('click',async()=>{const db=await zadAudioDb();await new Promise((resolve,reject)=>{const q=db.transaction(ZAD_AUDIO_STORE,'readwrite').objectStore(ZAD_AUDIO_STORE).delete(item.url);q.onsuccess=resolve;q.onerror=()=>reject(q.error)});renderSaved()});
+    row.append(name,play,remove);savedList.append(row);
+   }
+   if(!savedList.children.length){const empty=document.createElement('p');empty.className='zad-library-note';empty.textContent='ما ثماش تسجيلات محمّلة إلى حدّ الآن.';savedList.append(empty)}
+  };
+  search.addEventListener('input',renderList);
+  fetch(ZAD_AUDIO_FEED,{mode:'cors',cache:'no-cache'}).then(response=>{if(!response.ok)throw new Error('تعذّر الوصول إلى الفهرس الصوتي');return response.text()}).then(xml=>{
+   zadAudioItems=zadAudioParse(xml);if(!zadAudioItems.length)throw new Error('لم نعثر على ملفات صوتية في الفهرس');
+   status.textContent='تم العثور على '+zadAudioItems.length+' تسجيلاً صوتياً من الفهرس الرسمي.';
+   renderList();renderSaved();
+  }).catch(()=>{status.textContent='تعذّر تحميل فهرس التسجيلات حالياً. لن نعرض روابط خارجية بديلة؛ أعد المحاولة عند توفر الاتصال.'});
+  if(audioNotice)audioNotice.hidden=true;
+ }
+
  renderScholars();renderMatn();
 })();
