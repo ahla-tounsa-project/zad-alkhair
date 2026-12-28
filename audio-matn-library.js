@@ -412,7 +412,7 @@ import { FileTransfer } from '@capacitor/file-transfer';
    button.setAttribute('aria-pressed',saved.includes(x.name)?'true':'false');
    button.addEventListener('click',()=>{const next=readSaved();const i=next.indexOf(x.name);if(i>=0)next.splice(i,1);else next.push(x.name);writeSaved(next);renderMatn()});
    actions.className='zad-matn-actions';actions.append(button);
-   if(x.text){const reader=document.createElement('details'),summary=document.createElement('summary'),body=document.createElement('p'),credit=document.createElement('small');reader.className='zad-matn-reader';summary.textContent='قراءة المتن داخل التطبيق';body.textContent=x.text;body.style.whiteSpace='pre-line';body.style.lineHeight='2.1';credit.textContent='النص: ويكي مصدر — رخصة CC BY-SA؛ افتح المصدر لمراجعة النسخة الأصلية.';reader.append(summary,body,credit);actions.append(reader)}
+   if(x.text){const reader=document.createElement('details'),summary=document.createElement('summary'),body=document.createElement('p'),credit=document.createElement('small');reader.className='zad-matn-reader';summary.textContent='قراءة المتن داخل التطبيق';body.textContent=x.text;body.style.whiteSpace='pre-line';body.style.lineHeight='2.1';credit.textContent='المصدر: '+(x.sourceLabel||'راجع رابط المصدر')+'؛ افتح المصدر لمراجعة النسخة الأصلية.';reader.append(summary,body,credit);actions.append(reader)}
    if(x.sourceUrl)actions.append(makeLink('فتح المصدر',x.sourceUrl));
    row.append(info,actions);matnList.append(row);
   });
