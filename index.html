@@ -2052,6 +2052,18 @@ body.zad-dark .zad-personal-photo-change{background:#263640;color:#d7eafa;border
 .zad-khair-item.done{background:#f2f8f2;color:#53715c}.zad-khair-item.done span{text-decoration:line-through}
 @media(max-width:420px){.zad-widget-actions{flex-direction:column}.zad-widget-dhikr{font-size:20px!important}}
 </style>
+
+<style id="zad-navigation-groups">
+.nav{flex-wrap:wrap;overflow:visible;align-items:flex-start}
+.nav-group{display:flex;flex:0 1 auto;flex-wrap:wrap;align-items:center;gap:5px;min-width:0}
+.nav-group>summary{list-style:none;white-space:nowrap;border:0;border-radius:20px;background:#f2ead8;color:#765b2a;padding:6px 11px;font:700 12px Tajawal;cursor:pointer}
+.nav-group>summary::-webkit-details-marker{display:none}
+.nav-group>summary::after{content:" ▾";font-size:10px}
+.nav-group[open]{flex-basis:100%;padding:4px 0 2px;border-bottom:1px solid #eadfc9}
+.nav-group-menu{display:flex;flex:1 1 100%;flex-wrap:wrap;gap:5px;padding:6px 0 2px}
+.nav-group-menu button{white-space:nowrap}
+@media(max-width:480px){.nav{gap:5px;padding:7px}.nav-group>summary{padding:6px 9px;font-size:12px}.nav-group-menu{gap:4px}.nav-group-menu button{padding:6px 9px;font-size:12px}}
+</style>
 </head>
 <body>
 <div class="live-clock-bar" role="timer" aria-label="الساعة والتاريخ بتوقيت تونس"><span class="live-clock-label">الوقت الآن</span><span class="live-clock-time" id="zad-live-clock">--:--:--</span><span class="live-clock-date" id="zad-live-date">جاري تحديث التاريخ</span></div>
@@ -2082,7 +2094,19 @@ body.zad-dark .zad-personal-photo-change{background:#263640;color:#d7eafa;border
 </div>
 
 <nav class="nav" aria-label="أقسام الموقع">
-<button class="active" data-page="home">الرئيسية</button><button data-page="morning">أذكار الصباح</button><button data-page="evening">أذكار المساء</button><button data-page="hisn">حصن المسلم</button><button data-page="parents">برّ الوالدين</button><button data-page="prayer">بعد الصلاة</button><button data-page="sleep">قبل النوم</button><button data-page="duas">الأدعية</button><button data-page="names">الأسماء الحسنى</button><button data-page="tasbeeh">📿 المسبحة الإلكترونية</button><button data-page="khair">باب الخير</button><button data-page="tracker">متابعتي</button><button data-page="prayer-times">مواقيت الصلاة</button><button data-page="quran">القرآن الكريم</button><button data-page="qibla">القبلة</button><button data-page="khatma">الختمة</button><button data-page="calendar">الرزنامة</button><button data-page="settings">⚙️ الإعدادات</button>
+<button class="active" data-page="home">الرئيسية</button>
+<details class="nav-group"><summary>الأذكار والأدعية</summary><div class="nav-group-menu">
+<button data-page="morning">أذكار الصباح</button><button data-page="evening">أذكار المساء</button><button data-page="hisn">حصن المسلم</button><button data-page="prayer">بعد الصلاة</button><button data-page="sleep">قبل النوم</button><button data-page="duas">الأدعية</button><button data-page="names">الأسماء الحسنى</button><button data-page="tasbeeh">📿 المسبحة الإلكترونية</button>
+</div></details>
+<details class="nav-group"><summary>الصلاة والقرآن</summary><div class="nav-group-menu">
+<button data-page="prayer-times">مواقيت الصلاة</button><button data-page="quran">القرآن الكريم</button><button data-page="qibla">القبلة</button><button data-page="khatma">الختمة</button><button data-page="calendar">الرزنامة</button>
+</div></details>
+<details class="nav-group"><summary>أعمال الخير</summary><div class="nav-group-menu">
+<button data-page="parents">برّ الوالدين</button><button data-page="khair">باب الخير</button><button data-page="tracker">متابعتي</button>
+</div></details>
+<details class="nav-group"><summary>المزيد</summary><div class="nav-group-menu">
+<button data-page="settings">⚙️ الإعدادات</button>
+</div></details>
 </nav>
 <main>
 <section class="view active" id="home">
