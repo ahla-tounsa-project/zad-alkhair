@@ -41,11 +41,11 @@ assert.ok(jazariyyahEntry.includes("sourceUrl:'https://ar.wikisource.org/wiki/ا
 assert.ok(jazariyyahEntry.includes('نص مصنّف مجهول المصدر') && jazariyyahEntry.includes('لم تتم مقابلته'), 'Al-Jazariyyah must disclose its source and unreviewed status');
 assert.ok(source.includes("name:'البيقونية'") && source.includes("licenseName:'CC BY-SA 4.0'"), 'Bayquniyyah must declare its source license');
 assert.ok(source.includes("name:'تحفة الأطفال'") && source.includes("licenseUrl:'https://creativecommons.org/licenses/by-sa/4.0/'"), 'Tuhfat al-Atfal must link its exact license');
-assert.match(source, /if\(x\.licenseUrl\)\{const license=document\.createElement\('small'\)/, 'Reader must display license metadata when supplied');
+assert.match(source, /if\(x\.licenseUrl\|\|x\.licenseName\|\|x\.licenseNotice\)\{const license=document\.createElement\('small'\)/, 'Reader must display rights status even when no license URL is available');
 assert.match(source, /licenseLink\.rel='noopener noreferrer'/, 'External license link must use safe rel attributes');
 assert.match(source, /أُعيد تنسيقه داخل التطبيق/);
 assert.equal((source.match(/هذا النص المعاد تنسيقه متاح كذلك بموجب CC BY-SA 4.0\./g)||[]).length, 2, 'Both adapted texts must be explicitly marked ShareAlike');
-assert.ok(source.includes("name:'الآجرومية'") && source.includes("sourceLabel:'ويكي مصدر — طبعة مصر 1343، ملكية عامة؛ تفريغ نصي يحتاج مقابلة ومراجعة',text:`"), 'Ajurrumiyya must have an in-app transcription and explicit review status');
+assert.ok(source.includes("name:'الآجرومية'") && source.includes("sourceLabel:'ويكي مصدر — طبعة مصر 1343؛ التفريغ النصي يحتاج مقابلة ومراجعة'") && source.includes("licenseName:'حقوق التفريغ الرقمي غير محددة'") && source.includes('لم نتحقق مستقلاً من شروط إعادة استخدام هذا التفريغ الرقمي'), 'Ajurrumiyya must distinguish the historical edition status from unverified digital-transcription rights');
 assert.match(source, /تم المتن بحمد الله`\},/);
 assert.match(source, /المتون المتاحة للقراءة داخل التطبيق/);
 assert.match(source, /النص الكامل متاح داخل التطبيق/);
