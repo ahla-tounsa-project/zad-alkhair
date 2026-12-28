@@ -178,6 +178,20 @@ const searchFixtures = [
   {name:'متن تجريبي',category:'لغة',sourceLabel:'مصدر الفهرسة',text:'باب المبتدأ والخبر'}
 ];
 const indexedFixtures = buildMatnSearchIndex(searchFixtures);
+const chapterFixtures = {name:'رسالة تجريبية',chapters:[
+  {title:'باب الطهارة',text:'الماء الطهور يرفع الحدث'},
+  {title:'باب الصلاة',text:'شروط الصلاة وأركانها'},
+  {title:'باب الزكاة',text:''}
+]};
+const chapterMatcherSource = source.match(/function findMatchingMatnChapters\(item,query\)\{[\\s\\S]*?\\n?\}/);
+assert.ok(chapterMatcherSource, 'Chapter matching must be isolated for direct behavior tests');
+const findMatchingMatnChapters = new Function('normalizeMatnSearch','return (' + chapterMatcherSource[0].replace(/^function findMatchingMatnChapters/, 'function') + ')')(normalizeMatnSearch);
+assert.deepEqual(findMatchingMatnChapters(chapterFixtures,'الطهارة').map(x=>x.title),['باب الطهارة'],'Chapter search must match normalized chapter titles');
+assert.deepEqual(findMatchingMatnChapters(chapterFixtures,'يرفع الحدث').map(x=>x.title),['باب الطهارة'],'Chapter search must match embedded chapter text');
+assert.deepEqual(findMatchingMatnChapters(chapterFixtures,'باب الصلاة').map(x=>x.title),['باب الصلاة'],'Chapter search must return only matching chapters');
+assert.deepEqual(findMatchingMatnChapters(chapterFixtures,'غير موجود'),[],'Chapter search must return no false matches');
+assert.deepEqual(findMatchingMatnChapters(chapterFixtures,''),[],'An empty query must not mark every chapter as a search match');
+
 assert.equal(indexedFixtures.length, searchFixtures.length, 'Each catalog item must receive one precomputed search entry');
 assert.equal(indexedFixtures[0].searchText, 'الاصول الثلاثة عقيدة مكتبة العقيدة اعلم رحمك الله', 'Search index must store normalized searchable fields');
 assert.deepEqual(filterMatnItems(indexedFixtures,'مكتبة العقيدة','الكل').map(x=>x.name),['الأصول الثلاثة'], 'Search must find a matn by its source label');
