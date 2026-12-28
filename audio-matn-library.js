@@ -4,18 +4,18 @@
  const audioScholars=[
   {id:'samir-mustafa',name:'الشيخ سمير مصطفى',note:'مصادر رسمية مرتبطة بحسابات الشيخ. توجد منشورات صوتية فعلية بالقناة الرسمية؛ جودة كل تسجيل تحتاج فحصاً مستقلاً قبل وصفه بالنقي أو العالي.',audioQuality:'لم تُقَس الجودة تقنياً بعد — لا نعتمد وصف «صوت واضح» قبل اختبار العينة.',sources:[{label:'يوتيوب الرسمي',url:'https://www.youtube.com/@samirmoustafa'},{label:'المكتبة الصوتية الرسمية — 560 محاضرة MP3',url:'https://samirmoustafa.com/audio'},{label:'خلاصة البودكاست الرسمية',url:'https://samirmoustafa.com/podcast.xml'},{label:'تيليغرام الرسمي',url:'https://t.me/sh_samirmostafa'},{label:'عينة صوتية منشورة بالقناة الرسمية',url:'https://t.me/s/sh_samirmostafa/17377'},{label:'ساوند كلاود الرسمي',url:'https://soundcloud.com/shsamirmostafa'},{label:'قناة الصوتيات على تيليغرام',url:'https://t.me/sotyaat_samir'}]},
   {id:'abu-ishaq-al-huwaini',name:'الشيخ أبو إسحاق الحويني',note:'الموقع والقنوات الرسمية للشيخ رحمه الله. أضفنا فهرس إسلام ويب، وقائمة من 12 تسجيلاً MP3 بروابط مباشرة مستخرجة من صفحات المواد على إسلام ويب. المشغّل يستعمل المصدر البعيد ولا ينزّل الملفات أو يعيد استضافتها.',audioQuality:'جودة كل ملف وحقوق إعادة نشره لم تُحسم؛ الروابط للتشغيل من المصدر فقط.',recordings:[
-   {title:'كيف تصلي',url:'https://lecture-h9afefaff7fjc2h3.z01.azurefd.net/audio/lecturs/AboEshaq/64/64.mp3',pageUrl:'https://audio.islamweb.net/audio/info/87465/كيف-تصلي'},
-   {title:'أيها العاصي أقبل',url:'https://lecture-h9afefaff7fjc2h3.z01.azurefd.net/audio/lecturs/AboEshaq/92/92.mp3',pageUrl:'https://audio.islamweb.net/audio/info/103724/أيها-العاصي-أقبل'},
-   {title:'حياة القلب',url:'https://lecture-h9afefaff7fjc2h3.z01.azurefd.net/audio/lecturs/AboEshaq/490196.mp3',pageUrl:'https://audio.islamweb.net/audio/info/490196/حياة-القلب'},
-   {title:'كيف تطيل عمرك',url:'https://lecture-h9afefaff7fjc2h3.z01.azurefd.net/audio/lecturs/AboEshaq/489887.mp3',pageUrl:'https://audio.islamweb.net/audio/info/489887/كيف-تطيل-عمرك'},
-   {title:'الهدي النبوي',url:'https://lecture-h9afefaff7fjc2h3.z01.azurefd.net/audio/lecturs/AboEshaq/484353.mp3',pageUrl:'https://audio.islamweb.net/audio/info/484353/الهدي-النبوي'},
-   {title:'صيحة نذير 2016',url:'https://lecture-h9afefaff7fjc2h3.z01.azurefd.net/audio/lecturs/AboEshaq/480082.mp3',pageUrl:'https://audio.islamweb.net/audio/info/480082/صيحة-نذير-2016'},
-   {title:'أيهما آمن من صاحبه',url:'https://lecture-h9afefaff7fjc2h3.z01.azurefd.net/audio/lecturs/AboEshaq/456594.mp3',pageUrl:'https://audio.islamweb.net/audio/info/456594/أيهما-آمن-من-صاحبه'},
-   {title:'كيف يقبل عملك',url:'https://lecture-h9afefaff7fjc2h3.z01.azurefd.net/audio/lecturs/AboEshaq/456295.mp3',pageUrl:'https://audio.islamweb.net/audio/info/456295/كيف-يقبل-عملك'},
-   {title:'كيف يطول عمرك في الطاعة',url:'https://lecture-h9afefaff7fjc2h3.z01.azurefd.net/audio/lecturs/AboEshaq/456294.mp3',pageUrl:'https://audio.islamweb.net/audio/info/456294/كيف-يطول-عمرك-فى-الطاعة'},
-   {title:'كيف تحافظ على حسناتك',url:'https://lecture-h9afefaff7fjc2h3.z01.azurefd.net/audio/lecturs/AboEshaq/456292.mp3',pageUrl:'https://audio.islamweb.net/audio/info/456292/كيف-تحافظ-على-حسناتك'},
-   {title:'أسباب فتور الهمة',url:'https://lecture-h9afefaff7fjc2h3.z01.azurefd.net/audio/lecturs/AboEshaq/456285.mp3',pageUrl:'https://audio.islamweb.net/audio/info/456285/اسباب-فتور-الهمة'},
-   {title:'تعظيم النبي بين الحقيقة والادعاء',url:'https://lecture-h9afefaff7fjc2h3.z01.azurefd.net/audio/lecturs/AboEshaq/456284.mp3',pageUrl:'https://audio.islamweb.net/audio/info/456284/تعظيم-النبي-بين-الحقيقة-والادعاء'}
+   {title:'كيف تصلي',pageUrl:'https://audio.islamweb.net/audio/info/87465/كيف-تصلي'},
+   {title:'أيها العاصي أقبل',pageUrl:'https://audio.islamweb.net/audio/info/103724/أيها-العاصي-أقبل'},
+   {title:'حياة القلب',pageUrl:'https://audio.islamweb.net/audio/info/490196/حياة-القلب'},
+   {title:'كيف تطيل عمرك',pageUrl:'https://audio.islamweb.net/audio/info/489887/كيف-تطيل-عمرك'},
+   {title:'الهدي النبوي',pageUrl:'https://audio.islamweb.net/audio/info/484353/الهدي-النبوي'},
+   {title:'صيحة نذير 2016',pageUrl:'https://audio.islamweb.net/audio/info/480082/صيحة-نذير-2016'},
+   {title:'أيهما آمن من صاحبه',pageUrl:'https://audio.islamweb.net/audio/info/456594/أيهما-آمن-من-صاحبه'},
+   {title:'كيف يقبل عملك',pageUrl:'https://audio.islamweb.net/audio/info/456295/كيف-يقبل-عملك'},
+   {title:'كيف يطول عمرك في الطاعة',pageUrl:'https://audio.islamweb.net/audio/info/456294/كيف-يطول-عمرك-فى-الطاعة'},
+   {title:'كيف تحافظ على حسناتك',pageUrl:'https://audio.islamweb.net/audio/info/456292/كيف-تحافظ-على-حسناتك'},
+   {title:'أسباب فتور الهمة',pageUrl:'https://audio.islamweb.net/audio/info/456285/اسباب-فتور-الهمة'},
+   {title:'تعظيم النبي بين الحقيقة والادعاء',pageUrl:'https://audio.islamweb.net/audio/info/456284/تعظيم-النبي-بين-الحقيقة-والادعاء'}
   ],sources:[{label:'يوتيوب الرسمي',url:'https://www.youtube.com/@AlHuwayni'},{label:'Apple Podcasts — فهرس الحلقات وروابط MP3',url:'https://podcasts.apple.com/us/podcast/%D8%A7%D9%84%D9%85%D8%AD%D8%AF%D8%AB-%D8%A3%D8%A8%D9%88-%D8%A7%D8%B3%D8%AD%D8%A7%D9%82-%D8%A7%D9%84%D8%AD%D9%88%D9%8A%D9%86%D9%8A/id423183883?l=ar'},{label:'إسلام ويب — فهرس 865 مادة صوتية (أرشيف مستقل)',url:'https://audio.islamweb.net/audio/index.php/audio/index.php?page=lecview&sid=452'},{label:'تيليغرام الرسمي',url:'https://t.me/Alheweny'},{label:'ساوند كلاود الرسمي',url:'https://soundcloud.com/alhuwayni'},{label:'الموقع الرسمي',url:'https://alhuwayni.com'}]},
   {id:'mahmoud-shaaban',name:'الشيخ محمود شعبان',note:'توجد قناة يوتيوب موثّقة باسم الدكتور محمود شعبان، وتصف نفسها بأنها القناة الرسمية. نعتمدها كمصدر نشر، مع بقاء فحص كل تسجيل على حدة.',sources:[{label:'قناة يوتيوب موثّقة',url:'https://www.youtube.com/@Dr.Mahmoud_Shaban'}]},
   {id:'abdulaziz-al-turaifi',name:'الشيخ عبد العزيز الطريفي',note:'أرشيف لحفظ تراث الشيخ، وفهرس صوتيات مستقل يضم مواد كثيرة باسمه. المصدر مؤسسي/أرشيفي وليس قناة شخصية؛ تُراجع نسبة كل مادة قبل اعتمادها.',sources:[{label:'أرشيف حفظ تراث الشيخ',url:'https://altarefe.com/ar/'},{label:'مكتبة إسلام ويب — 484 مادة صوتية',url:'https://audio.islamweb.org/audio/lectures/2102/%D8%B9%D8%A8%D8%AF-%D8%A7%D9%84%D8%B9%D8%B2%D9%8A%D8%B2-%D8%A8%D9%86-%D9%85%D8%B1%D8%B2%D9%88%D9%82-%D8%A7%D9%84%D8%B7%D8%B1%D9%8A%D9%81%D9%8A'}]},
@@ -86,24 +86,18 @@
    const status=document.createElement('p');status.className='zad-library-note';status.textContent='لن نضيف رابطاً أو تسجيلاً حتى نتحقق من هوية القناة ومصدر المادة وحقوق استعمالها.';section.append(status);
   }
   if(scholar.recordings&&scholar.recordings.length){
-   const playerSection=document.createElement('section');playerSection.className='zad-library-card';playerSection.setAttribute('aria-label','مشغّل التسجيلات الصوتية');
-   const playerTitle=document.createElement('h4');playerTitle.textContent='استمع إلى تسجيلات متاحة من المصدر';
-   const currentTitle=document.createElement('p');currentTitle.className='zad-library-note';currentTitle.textContent='اختر تسجيلاً لبدء التشغيل. لا يبدأ الصوت تلقائياً.';
-   const player=document.createElement('audio');player.controls=true;player.preload='none';player.setAttribute('controlsList','nodownload');player.setAttribute('aria-label','مشغّل تسجيلات الشيخ '+scholar.name);
+   const recordingsSection=document.createElement('section');recordingsSection.className='zad-library-card';recordingsSection.setAttribute('aria-label','قائمة التسجيلات الصوتية');
+   const recordingsTitle=document.createElement('h4');recordingsTitle.textContent='تسجيلات متاحة للاستماع ('+scholar.recordings.length+')';
+   const recordingsNote=document.createElement('p');recordingsNote.className='zad-library-note';recordingsNote.textContent='افتح صفحة المادة للاستماع عبر مشغّل إسلام ويب الأصلي. لم نثبت بعد تشغيل الملفات المباشر داخل التطبيق، لذلك لا نعرض مشغّلاً داخلياً غير مضمون.';
    const tracks=document.createElement('div');tracks.className='zad-library-links';
    scholar.recordings.forEach((recording,index)=>{
     const row=document.createElement('div');row.className='zad-library-track';
-    const item=document.createElement('button');item.type='button';item.className='zad-library-source';item.textContent=(index+1)+'. '+recording.title;
-    item.addEventListener('click',()=>{
-     currentTitle.textContent='التسجيل الحالي: '+recording.title;
-     if(player.src!==recording.url){player.src=recording.url;player.load();}
-     const attempt=player.play();if(attempt&&typeof attempt.catch==='function')attempt.catch(()=>{currentTitle.textContent='تعذّر تشغيل التسجيل من المصدر. جرّب فتح رابط المصدر الخارجي.';});
-    });
-    const sourceLink=makeLink('صفحة المادة',recording.pageUrl);row.append(item,sourceLink);tracks.append(row);
+    row.append(makeLink((index+1)+'. '+recording.title,recording.pageUrl));
+    tracks.append(row);
    });
-   const sourceNote=document.createElement('p');sourceNote.className='zad-library-note';sourceNote.textContent='التسجيلات مستضافة لدى المصدر الخارجي؛ لا يتم نسخها إلى خوادم زاد الخير. قد يختلف توفر التشغيل حسب اتصال المصدر.';
-   playerSection.append(playerTitle,currentTitle,player,tracks,sourceNote);
-   audioDetail.append(back,section,playerSection);
+   const sourceNote=document.createElement('p');sourceNote.className='zad-library-note';sourceNote.textContent='التسجيلات تبقى مستضافة لدى المصدر الأصلي؛ زاد الخير لا ينسخ الملفات ولا يعيد استضافتها.';
+   recordingsSection.append(recordingsTitle,recordingsNote,tracks,sourceNote);
+   audioDetail.append(back,section,recordingsSection);
   }else{
    audioDetail.append(back,section);
   }
