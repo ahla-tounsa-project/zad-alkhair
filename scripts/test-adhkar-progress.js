@@ -166,18 +166,10 @@ const feedCacheStart = audioLibrary.indexOf('function zadAudioReadFeedCache()');
 const feedCacheEnd = audioLibrary.indexOf('\n function zadAudioFormatDuration', feedCacheStart);
 assert.notEqual(feedCacheStart, -1, 'offline audio feed cache reader exists');
 assert.notEqual(feedCacheEnd, -1, 'offline audio feed cache helpers have a stable boundary');
-const feedCacheHelpers = vm.runInNewContext(
-  audioLibrary.slice(feedCacheStart, feedCacheEnd) + '\n({ zadAudioReadFeedCache, zadAudioWriteFeedCache })',
-  {
-    localStorage: memoryStorage(),
-    zadAudioStableId: url => 'audio-' + Buffer.from(url).toString('hex').slice(0, 16),
-    zadAudioIsAudioEnclosure: (url, type) => /^audio\\//i.test(type) || /\\.(mp3|m4a|aac|ogg|wav|flac)(?:$|[?#])/i.test(url)
-  }
-);
 const feedStorage = memoryStorage();
 const cacheContext = {
   localStorage: feedStorage,
-  zadAudioStableId: url => 'audio-' + Buffer.from(url).toString('hex').slice(0, 16),
+  zadAudioStableId: url => 'audio-' + String(url.length),
   zadAudioIsAudioEnclosure: (url, type) => /^audio\\//i.test(type) || /\\.(mp3|m4a|aac|ogg|wav|flac)(?:$|[?#])/i.test(url)
 };
 const feedCache = vm.runInNewContext(
