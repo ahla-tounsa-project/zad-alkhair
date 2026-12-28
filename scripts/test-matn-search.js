@@ -31,4 +31,6 @@ assert.equal((source.match(/readingStatus:/g)||[]).length, 11, 'all 11 catalogue
 assert.ok(source.includes('قارئ كامل داخل التطبيق متاح — 34 بيتاً.'), 'Bayquniyyah must be marked as available in the in-app reader');
 assert.ok(source.includes('المصدر الخارجي فقط — لم يُدرج النص الكامل داخل التطبيق بعد.'), 'other matn entries must not be presented as in-app full texts');
 assert.ok(source.includes('x.readingStatus||x.contentStatus'), 'reading availability must be visible in each catalogue row');
+assert.ok(source.includes('سجل طبعة تونس 1873 — المكتبة الوطنية التونسية'), 'Ajurrumiyya must include the Tunisian National Library edition record');
+assert.ok(source.includes('طبعة مصر 1343هـ موصوفة بالملكية العامة'), 'Ajurrumiyya source must identify the public-domain historical edition used as a reference');
 console.log('Arabic matn search checks passed: tashkeel/alef normalization, keyword search and category filtering.');
