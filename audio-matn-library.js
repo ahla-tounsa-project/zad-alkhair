@@ -99,9 +99,10 @@
    });
    const sourceNote=document.createElement('p');sourceNote.className='zad-library-note';sourceNote.textContent='التسجيلات مستضافة لدى المصدر الخارجي؛ لا يتم نسخها إلى خوادم زاد الخير. قد يختلف توفر التشغيل حسب اتصال المصدر.';
    playerSection.append(playerTitle,currentTitle,player,tracks,sourceNote);
-   audioDetail.append(playerSection);
+   audioDetail.append(back,section,playerSection);
+  }else{
+   audioDetail.append(back,section);
   }
-  audioDetail.append(back,section);
  }
  function renderMatn(){
   if(!matnList)return;
