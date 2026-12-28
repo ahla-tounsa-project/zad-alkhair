@@ -44,6 +44,12 @@ const home = app.slice(homeStart, homeEnd);
 assert.ok(homeStart >= 0 && homeEnd > homeStart, 'Home view must exist');
 assert.doesNotMatch(home, /وردك اليوم|data-go="tasbeeh"|data-page="tasbeeh"/, 'Removed daily wird and tasbeeh shortcuts must stay absent');
 
+// Offline audio records must retain enough metadata to render saved tracks consistently on web and Android.
+assert.match(source, /put\(\{url:item\.url,id:item\.id,title:item\.title,category:item\.category\|\|'محاضرات',duration:item\.duration\|\|'',mimeType:item\.mimeType\|\|'',blob,savedAt:Date\.now\(\)\}\)/);
+assert.match(source, /if\(saved\?\.uri\).*تشغيل من ملفات التطبيق دون إنترنت/s);
+assert.match(source, /else if\(saved\?\.blob\).*تشغيل من الهاتف دون إنترنت/s);
+assert.match(source, /const ZAD_AUDIO_DB='zad-audio-offline-v1'/);
+
 console.log('Matn catalog checks passed:', {
   entries: names.length,
   uniqueNames: new Set(names).size,
