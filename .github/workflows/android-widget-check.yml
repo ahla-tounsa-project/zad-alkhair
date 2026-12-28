@@ -1,5 +1,16 @@
 name: Zad Android widget build check
 on:
+  push:
+    branches: ["feature/offline-audio-library"]
+    paths:
+      - "index.html"
+      - "audio-matn-library.js"
+      - "scripts/test-adhkar-progress.js"
+      - "extra-features.js"
+      - "scripts/native-notifications.js"
+      - "scripts/install-android-adhan.py"
+      - "package.json"
+      - ".github/workflows/android-widget-check.yml"
   pull_request:
     branches: ["main"]
     paths:
