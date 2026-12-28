@@ -19,7 +19,7 @@
   {name:'المقدمة الجزرية',category:'التجويد',sourceUrl:'https://quranpedia.net/book/254',sourceLabel:'موسوعة قرآنية — النص ومقارنة المطبوع',keywords:["التجويد","مخارج الحروف","صفات الحروف","ابن الجزري"]},
   {name:'الآجرومية',category:'اللغة',sourceUrl:'https://ar.wikisource.org/wiki/ملف:الآجرومية.pdf',sourceLabel:'ويكي مصدر — نسخة ملكية عامة',keywords:["النحو","اللغة العربية","الإعراب","ابن آجروم"]},
   {name:'ألفية ابن مالك',category:'اللغة',sourceUrl:'https://islamhouse.com/ar/books/2794460/',sourceLabel:'إسلام هاوس — طبعات محققة',keywords:["النحو","الصرف","اللغة العربية","ابن مالك"]},
-  {name:'متن ابن عاشر',category:'الفقه',sourceUrl:'https://walidshawish.com/الفِقْه-المالكي/متن-ابن-عاشر/',sourceLabel:'مشروع إحياء المتون العملية',keywords:["فقه مالكي","المالكية","العبادات","ابن عاشر"]},
+  {name:'متن ابن عاشر',category:'الفقه',sourceUrl:'https://walidshawish.com/الفِقْه-المالكي/متن-ابن-عاشر/',sourceLabel:'مشروع إحياء المتون العملية',keywords:["فقه مالكي","المالكية","العبادات","ابن عاشر"],referenceLinks:[{label:'فهرس المخطوطات — المكتبة الوطنية التونسية',url:'https://www.bibliotheque.nat.tn/BNT/doc/SYRACUSE/5539144'},{label:'طبعة تاريخية 1907/1908 — مكتبة بيت الحكمة',url:'https://www.bibliotheque.beitalhikma.tn/books/متن-ابن-عاشر-المسمى-بالمرشد-المعين-على/'}],contentStatus:'المؤلف متوفى سنة 1040هـ؛ توجد سجلات مخطوطات وطبعة تاريخية، لكن لم يُعتمد بعد نص رقمي كامل داخل التطبيق أو تُحسم شروط إعادة استخدام النسخة الرقمية.'},
   {name:'رسالة ابن أبي زيد القيرواني',category:'الفقه',sourceUrl:'https://ar.wikisource.org/wiki/ملف:متن_الرسالة_لابن_أبي_زيد_القيرواني.pdf',sourceLabel:'ويكي مصدر — نسخة ملكية عامة',keywords:["فقه مالكي","المالكية","العبادات","القيرواني"]}
  ];
  const normalizeArabic=value=>String(value||'').normalize('NFKC').replace(/[\u064B-\u065F\u0670\u0640]/g,'').replace(/[أإآٱ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه').toLowerCase().trim();
@@ -85,6 +85,8 @@
     readButton.addEventListener('click',()=>window.zadOpenMatnReader?.(x.name));actions.append(readButton);
    }
    if(x.sourceUrl)actions.append(makeLink('فتح المصدر',x.sourceUrl));
+   (x.referenceLinks||[]).forEach(reference=>actions.append(makeLink(reference.label,reference.url)));
+   if(x.contentStatus){const note=document.createElement('p');note.className='zad-library-note';note.textContent=x.contentStatus;info.append(note);}
    row.append(info,actions);matnList.append(row);
   });
  }
