@@ -41,6 +41,8 @@ if (uniqueUrls.size !== recordings.length) {
       const hasIslamCallMp3 = /audio\/series\/[^" ]+\.mp3/.test(html);
       const hasSalafRoadSeries = html.includes('kashf-01.mp3') && html.includes('kashf-05.mp3');
       const hasWay2AllahAudio = /khotab-mirror-[^\"']+\.htm/i.test(html) && /رابط صوت|MP3/i.test(html);
+      const hasBahethMedia = isBaheth && html.includes('خالد الفليج') && /audio|media|youtube|mp3/i.test(html);
+      const hasKhalidYouTube = isKhalidYouTube && html.includes('قناة الشيخ خالد الفليج');
       const expectedAuthor = isIslamCall ? 'عباس بن جمال بتاوي'
         : isSalafRoad ? 'خالد الفليج'
         : isWay2Allah ? 'محمود شعبان'
