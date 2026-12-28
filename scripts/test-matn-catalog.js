@@ -77,6 +77,7 @@ const fontWriteMatch = source.match(/function zadMatnWriteFontSize\(name,size\)\
 assert.ok(fontReadMatch && fontWriteMatch, 'Matn font preference helpers must exist');
 const fontStorage = new Map();
 const fontContext = {
+  matnFontSizeKey: 'zad-matn-font-size-v1',
   localStorage: {
     getItem: key => fontStorage.has(key) ? fontStorage.get(key) : null,
     setItem: (key, value) => fontStorage.set(key, value)
