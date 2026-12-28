@@ -41,6 +41,7 @@
  window.zadAudioScholarMatchesSearch=matchesScholarSearch;
  window.zadAudioScholarIds=audioScholars.map(scholar=>scholar.id);
  window.zadAudioRecordingCounts=audioScholars.map(scholar=>({id:scholar.id,count:(scholar.recordings||[]).length}));
+ window.zadAudioRecordingPageUrls=audioScholars.flatMap(scholar=>(scholar.recordings||[]).map(recording=>recording.pageUrl));
  const audioGrid=$('zad-audio-scholars'),audioSearch=$('zad-audio-search'),audioNotice=$('zad-audio-notice'),audioDetail=$('zad-audio-detail');
  const matnList=$('zad-matn-list'),matnSearch=$('zad-matn-search'),matnFilter=$('zad-matn-filter');
  const savedKey='zad-library-bookmarks-v1';
