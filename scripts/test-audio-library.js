@@ -11,12 +11,12 @@ vm.runInNewContext(source, {
 });
 assert.equal(window.zadAudioRecordingCounts.find(x=>x.id==='abu-ishaq-al-huwaini').count, 18, 'Huwaini player must contain eighteen individually indexed recordings');
 assert.equal(window.zadAudioRecordingCounts.find(x=>x.id==='samir-mustafa').count, 9, 'Samir Mustafa must have nine individually indexed listening pages');
-assert.equal(window.zadAudioRecordingCounts.reduce((sum,x)=>sum+x.count,0), 46, 'audio catalogue must include 46 individually indexed listening pages');
+assert.equal(window.zadAudioRecordingCounts.reduce((sum,x)=>sum+x.count,0), 50, 'audio catalogue must include 46 individually indexed listening pages');
 assert.equal(window.zadAudioRecordingCounts.find(x=>x.id==='mahmoud-shaaban').count, 9, 'Mahmoud Shaban must have nine individually indexed listening pages');
-assert.equal(window.zadAudioRecordingPageUrls.length, 46, 'all 46 indexed listening pages must be exposed to regression checks');
-assert.equal(new Set(window.zadAudioRecordingPageUrls).size, 46, 'every indexed listening page URL must be unique; duplicates are forbidden');
+assert.equal(window.zadAudioRecordingPageUrls.length, 50, 'all 50 indexed listening pages must be exposed to regression checks');
+assert.equal(new Set(window.zadAudioRecordingPageUrls).size, 50, 'every indexed listening page URL must be unique; duplicates are forbidden');
 const canonicalAudioPageKeys = window.zadAudioRecordingPageUrls.map(url => url.replace(/^https?:\/\/(?:old\.|www\.)?way2allah\.com/i, 'https://way2allah.com').replace(/\/+$/, ''));
-assert.equal(new Set(canonicalAudioPageKeys).size, 46, 'the same Way2Allah lecture must not be duplicated under old/www host aliases');
+assert.equal(new Set(canonicalAudioPageKeys).size, 50, 'the same Way2Allah lecture must not be duplicated under old/www host aliases');
 assert.equal(window.zadAudioRecordingCounts.filter(x=>x.count>0).length, 6, 'all six scholars must have individually indexed listening pages');
 assert.deepEqual(Array.from(window.zadAudioScholarIds), [
   'samir-mustafa', 'abu-ishaq-al-huwaini', 'mahmoud-shaaban',
@@ -60,6 +60,7 @@ assert.ok(source.includes('https://audio.islamweb.net/audio/info/318347/'));
 assert.ok(source.includes('https://audio.islamweb.net/audio/info/467352/'));
 assert.ok(source.includes('https://audio.islamweb.net/audio/info/415042/'), 'Turaifi first lecture in the five-part verified series must be indexed');
 assert.ok(source.includes('https://audio.islamweb.net/audio/info/415059/'), 'Turaifi fifth lecture in the five-part verified series must be indexed');
+assert.equal(window.zadAudioRecordingCounts.find(x=>x.id==='khalid-al-fulaij').count, 5, 'Khalid Al-Fulaij must have five individually indexed listening pages');
 assert.equal(window.zadAudioRecordingCounts.find(x=>x.id==='abdulaziz-al-turaifi').count, 7, 'Turaifi must have seven individually indexed listening pages');
 assert.ok(source.includes('https://islam-call.com/lesson/3886/'));
 assert.ok(source.includes('https://salafroad.com/شرح-كشف-الشبهات-للشيخ-خالد-الفليج/'));
@@ -84,3 +85,8 @@ assert.ok(source.includes('https://www.way2allah.com/khotab-item-74231.htm'), 'M
 assert.ok(source.includes('https://www.way2allah.com/khotab-item-73668.htm'), 'Mahmoud Shaban page 73668 must be indexed');
 assert.ok(source.includes('https://www.way2allah.com/khotab-item-74864.htm'), 'Mahmoud Shaban page 74864 must be indexed');
 assert.ok(source.includes('https://www.way2allah.com/khotab-item-74187.htm'), 'Mahmoud Shaban distinct Surah An-Nur lesson 74187 must be indexed');
+assert.ok(source.includes('Qa1U_830xvk'), 'Khalid Al-Fulaij lesson 1 must have an individual source link');
+assert.ok(source.includes('/ar/media/2-شرح-كشف-الشبهات'), 'Khalid Al-Fulaij lesson 2 must have an individual source link');
+assert.ok(source.includes('/ar/media/3-شرح-كشف-الشبهات'), 'Khalid Al-Fulaij lesson 3 must have an individual source link');
+assert.ok(source.includes('/ar/media/4-شرح-كشف-الشبهات'), 'Khalid Al-Fulaij lesson 4 must have an individual source link');
+assert.ok(source.includes('/ar/media/5-شرح-كشف-الشبهات'), 'Khalid Al-Fulaij lesson 5 must have an individual source link');
