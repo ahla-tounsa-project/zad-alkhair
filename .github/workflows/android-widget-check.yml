@@ -36,10 +36,14 @@ jobs:
         run: npx cap add android
       - name: Sync Capacitor
         run: npx cap sync android
-      - name: Install audio conversion tools
+      - name: Ensure audio conversion tools are available
         run: |
-          sudo apt-get update
-          sudo apt-get install -y ffmpeg
+          if command -v ffmpeg >/dev/null 2>&1; then
+            ffmpeg -version | head -n 1
+          else
+            sudo apt-get update
+            sudo apt-get install -y ffmpeg
+          fi
       - name: Generate native prayer and home-widget components
         run: python3 scripts/install-android-adhan.py
       - name: Build Android debug APK
