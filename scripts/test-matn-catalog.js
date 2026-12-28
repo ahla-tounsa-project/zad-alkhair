@@ -72,8 +72,8 @@ assert.equal(normalizeMatnSearch('الهدى'), 'الهدي', 'Search must norma
 assert.equal(normalizeMatnSearch('  آدابُ  '), 'اداب', 'Search must normalize alef variants and trim surrounding spaces');
 assert.equal(normalizeMatnSearch(null), '', 'Search normalizer must safely handle empty values');
 
-const fontReadMatch = source.match(/function zadMatnReadFontSize\(name\)\{[\\s\\S]*?\\n \}/);
-const fontWriteMatch = source.match(/function zadMatnWriteFontSize\(name,size\)\{[\\s\\S]*?\\n \}/);
+const fontReadMatch = source.match(/function zadMatnReadFontSize\(name\)\{[\s\S]*?\n \}/);
+const fontWriteMatch = source.match(/function zadMatnWriteFontSize\(name,size\)\{[\s\S]*?\n \}/);
 assert.ok(fontReadMatch && fontWriteMatch, 'Matn font preference helpers must exist');
 const fontStorage = new Map();
 const fontContext = {
