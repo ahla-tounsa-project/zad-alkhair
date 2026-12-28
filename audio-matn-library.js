@@ -1391,7 +1391,142 @@ import { FileTransfer } from '@capacitor/file-transfer';
 تم المتن بحمد الله`},
   {name:'ألفية ابن مالك',category:'اللغة',sourceUrl:'https://islamhouse.com/ar/books/2794460/',sourceLabel:'إسلام هاوس — طبعات محققة',licenseName:'حقوق التفريغ الرقمي غير محددة',licenseNotice:'النص الكامل غير مضمّن داخل التطبيق. رابط المصدر للرجوع إلى الطبعات المتاحة؛ لم نتحقق من حق إعادة نشر أي تفريغ رقمي أو طبعة محققة.'},
   {name:'متن ابن عاشر',category:'الفقه',sourceUrl:'https://walidshawish.com/الفِقْه-المالكي/متن-ابن-عاشر/',sourceLabel:'مشروع إحياء المتون العملية',licenseName:'حقوق التفريغ الرقمي غير محددة',licenseNotice:'النص الكامل غير مضمّن داخل التطبيق. المصدر الخارجي متاح للرجوع إليه؛ لم نتحقق من حق إعادة نشر تفريغه الرقمي.'},
-  {name:'رسالة ابن أبي زيد القيرواني',category:'الفقه',sourceUrl:'https://ar.wikisource.org/wiki/ملف:متن_الرسالة_لابن_أبي_زيد_القيرواني.pdf',sourceLabel:'ويكي مصدر — نسخة مصوّرة مصنّفة ملكية عامة؛ حالة حقوق التفريغ غير محددة',licenseName:'النسخة المصوّرة: ملكية عامة؛ التفريغ الرقمي: غير محدد',licenseNotice:'النص الكامل غير مضمّن داخل التطبيق. صفحة الملف تصنّف النسخة المصوّرة ضمن الملكية العامة، لكن بياناتها تذكر أن حالة حقوق النشر غير معرّفة؛ لذلك لم يُدرج أي تفريغ رقمي.'}
+  {name:'رسالة ابن أبي زيد القيرواني',category:'الفقه',sourceUrl:'https://ar.wikisource.org/wiki/ملف:متن_الرسالة_لابن_أبي_زيد_القيرواني.pdf',sourceLabel:'ويكي مصدر — صورة طبعة قديمة مصنّفة ملكية عامة؛ تفريغ الباب الأول من نسخة نداء المنابر المنقول عن طبعة المكتبة الثقافية (الملك العام)',licenseName:'الأصل القديم: ملكية عامة؛ التفريغ النصي الأولي يحتاج مقابلة',licenseNotice:'أُضيف الباب الأول فقط من تفريغ منقول عن طبعة قديمة مصنّفة ملكية عامة. التفريغ المنشور يصرّح بأنه تحت المراجعة؛ لذلك نعرضه كنص أولي لا كنسخة محققة، وبقية الأبواب فهرس عناوين فقط إلى حين تفريغها ومقابلتها على النسخة المصوّرة.',chapters:[
+  {
+    "title": "باب ما تنطق به الألسنة وتعتقده الأفئدة من واجب أمور الديانات",
+    "text": "من ذلك الإيمان بالقلب والنطق باللسان أن الله إله واحد لا إله غيره، ولا شبيه له ولا نظير له، ولا ولد له ولا والد له ولا صاحبة له ولا شريك له، ليس لأوليته ابتداء ولا لآخريته انقضاء، لا يبلغ كنه صفته الواصفون، ولا يحيط بأمره المتفكرون، يعتبر المتفكرون بآياته ولا يتفكرون في ماهية ذاته، ولا يحيطون بشيء من علمه إلا بما شاء. وسع كرسيه السموات والأرض ولا يؤوده حفظهما وهو العلي العظيم. العالم الخبير المدبر القدير، السميع البصير العلي الكبير، وأنه فوق عرشه المجيد بذاته، وهو في كل مكان بعلمه.\n\nخلق الإنسان ويعلم ما توسوس به نفسه، وهو أقرب إليه من حبل الوريد، وما تسقط من ورقة إلا يعلمها ولا حبة في ظلمات الأرض ولا رطب ولا يابس إلا في كتاب مبين. على العرش استوى وعلى الملك احتوى، وله الأسماء الحسنى والصفات العلى، لم يزل بجميع صفاته وأسمائه، تعالى أن تكون صفاته مخلوقة وأسماؤه محدثة. كلم موسى بكلامه الذي هو صفة ذاته لا خلق من خلقه، وتجلى للجبل فصار دكا من جلاله، وأن القرآن كلام الله ليس بمخلوق فيبيد ولا صفة لمخلوق فينفد.\n\nوالإيمان بالقدر خيره وشره حلوه ومره، وكل ذلك قدره الله ربنا، ومقادير الأمور بيده ومصدرها عن قضائه، علم كل شيء قبل كونه فجرى على قدره، لا يكون من عباده قول ولا عمل إلا وقد قضاه وسبق علمه به، ألا يعلم من خلق وهو اللطيف الخبير. يضل من يشاء فيخذله بعدله، ويهدي من يشاء فيوفقه بفضله. فكل ميسر بتيسيره إلى ما سبق من علمه وقدره، من شقي أو سعيد، تعالى أن يكون في ملكه ما لا يريد، أو يكون لأحد عنه غنى، أو يكون خالق لشيء إلا هو، رب العباد ورب أعمالهم، والمقدر لحركاتهم وآجالهم، الباعث الرسل إليهم لإقامة الحجة عليهم.\n\nثم ختم الرسالة والنذارة والنبوة بمحمد نبيه صلى الله عليه وسلم، فجعله آخر المرسلين، بشيرا ونذيرا وداعيا إلى الله وسراجا منيرا، وأنزل عليه كتابه الحكيم، وشرح به دينه القويم، وهدى به الصراط المستقيم. وأن الساعة آتية لا ريب فيها، وأن الله يبعث من يموت كما بدأهم يعودون، وأن الله سبحانه ضاعف لعباده المؤمنين الحسنات، وصفح لهم بالتوبة عن كبائر السيئات، وغفر لهم الصغائر باجتناب الكبائر، وجعل من لم يتب من الكبائر صائرا إلى مشيئته: إن الله لا يغفر أن يشرك به ويغفر ما دون ذلك لمن يشاء.\n\nومن عاقبه بناره أخرجه منها بإيمانه فأدخله به جنته. ومن يعمل مثقال ذرة خيرا يره، ويخرج منها بشفاعة النبي صلى الله عليه وسلم من شفع له من أهل الكبائر من أمته. وأن الله سبحانه قد خلق الجنة فأعدها دار خلود لأوليائه، وأكرمهم فيها بالنظر إلى وجهه الكريم، وهي التي أهبط منها آدم نبيه وخليفته إلى أرضه بما سبق في سابق علمه. وخلق النار فأعدها دار خلود لمن كفر به وألحد في آياته وكتبه ورسله، وجعلهم محجوبين عن رؤيته.\n\nوأن الله تبارك وتعالى يجيء يوم القيامة والملك صفا صفا لعرض الأمم وحسابها وعقوبتها وثوابها، وتوضع الموازين لوزن أعمال العباد، فمن ثقلت موازينه فأولئك هم المفلحون، ويؤتون صحائفهم بأعمالهم، فمن أوتي كتابه بيمينه فسوف يحاسب حسابا يسيرا، ومن أوتي كتابه وراء ظهره فأولئك يصلون سعيرا. وأن الصراط حق يجوزه العباد بقدر أعمالهم، فناجون متفاوتون في سرعة النجاة عليه من نار جهنم، وقوم أوبقتهم فيها أعمالهم. والإيمان بحوض رسول الله صلى الله عليه وسلم، ترده أمته لا يظمأ من شرب منه، ويذاد عنه من بدل وغير.\n\nوأن الإيمان قول باللسان وإخلاص بالقلب وعمل بالجوارح، يزيد بزيادة الأعمال وينقص بنقصها، فيكون فيها النقص وبها الزيادة، ولا يكمل قول الإيمان إلا بالعمل، ولا قول وعمل إلا بنية، ولا قول وعمل ونية إلا بموافقة السنة. وأنه لا يكفر أحد بذنب من أهل القبلة. وأن الشهداء أحياء عند ربهم يرزقون، وأرواح أهل السعادة باقية ناعمة إلى يوم يبعثون، وأرواح أهل الشقاوة معذبة إلى يوم الدين. وأن المؤمنين يفتنون في قبورهم ويسألون: يثبت الله الذين آمنوا بالقول الثابت في الحياة الدنيا وفي الآخرة.\n\nوأن على العباد حفظة يكتبون أعمالهم، ولا يسقط شيء من ذلك عن علم ربهم. وأن ملك الموت يقبض الأرواح بإذن ربه. وأن خير القرون القرن الذين رأوا رسول الله صلى الله عليه وسلم وآمنوا به، ثم الذين يلونهم ثم الذين يلونهم. وأفضل الصحابة الخلفاء الراشدون المهديون: أبو بكر ثم عمر ثم عثمان ثم علي رضي الله عنهم أجمعين. وأن لا يذكر أحد من صحابة الرسول إلا بأحسن ذكر، والإمساك عما شجر بينهم، وأنهم أحق الناس أن يلتمس لهم أحسن المخارج ويظن بهم أحسن المذاهب.\n\nوالطاعة لأئمة المسلمين من ولاة أمورهم وعلمائهم، واتباع السلف الصالح واقتفاء آثارهم، والاستغفار لهم، وترك المراء والجدال في الدين، وترك كل ما أحدثه المحدثون. وصلى الله على سيدنا محمد نبيه وعلى آله وأزواجه وذريته وسلم تسليما كثيرا.",
+    "sourcePages": "ص ٦–١٢"
+  },
+  {
+    "title": "باب ما يجب منه الوضوء والغسل"
+  },
+  {
+    "title": "باب طهارة الماء والثوب والبقعة وما يجزئ من اللباس في الصلاة"
+  },
+  {
+    "title": "باب صفة الوضوء ومسنونه ومفروضه وذكر الاستنجاء والاستجمار"
+  },
+  {
+    "title": "باب في الغسل"
+  },
+  {
+    "title": "باب فيمن لم يجد الماء وصفة التيمم"
+  },
+  {
+    "title": "باب في المسح على الخفين"
+  },
+  {
+    "title": "باب في أوقات الصلاة وأسمائها"
+  },
+  {
+    "title": "باب في الأذان والإقامة"
+  },
+  {
+    "title": "باب صفة العمل في الصلوات المفروضة وما يتصل بها من النوافل والسنن"
+  },
+  {
+    "title": "باب في الإمامة وحكم الإمام والمأموم"
+  },
+  {
+    "title": "باب جامع في الصلاة"
+  },
+  {
+    "title": "باب في سجود القرآن"
+  },
+  {
+    "title": "باب في صلاة السفر"
+  },
+  {
+    "title": "باب في صلاة الجمعة"
+  },
+  {
+    "title": "باب في صلاة الخوف"
+  },
+  {
+    "title": "باب في صلاة العيدين والتكبير أيام منى"
+  },
+  {
+    "title": "باب في صلاة الخسوف"
+  },
+  {
+    "title": "باب في صلاة الاستسقاء"
+  },
+  {
+    "title": "باب ما يفعل بالمحتضر في غسل الميت وكفنه وتحنيطه وحمله ودفنه"
+  },
+  {
+    "title": "باب في الصلاة على الجنائز والدعاء للميت"
+  },
+  {
+    "title": "باب في الدعاء للطفل والصلاة عليه وغسله"
+  },
+  {
+    "title": "باب في الصيام"
+  },
+  {
+    "title": "باب في الاعتكاف"
+  },
+  {
+    "title": "باب في زكاة الماشية"
+  },
+  {
+    "title": "باب في زكاة الفطر"
+  },
+  {
+    "title": "باب في الحج والعمرة"
+  },
+  {
+    "title": "باب في الضحايا والذبائح والعقيقة والصيد والختان وما يحرم من الأطعمة والأشربة"
+  },
+  {
+    "title": "باب في الجهاد"
+  },
+  {
+    "title": "باب في الأيمان والنذور"
+  },
+  {
+    "title": "باب في النكاح والطلاق والرجعة والظهار والإيلاء واللعان والخلع والرضاع"
+  },
+  {
+    "title": "باب في العدة والنفقة والاستبراء"
+  },
+  {
+    "title": "باب في البيوع وما شاكل البيوع"
+  },
+  {
+    "title": "باب في الوصايا والمدبر والمكاتب والمعتق وأم الولد والولاء"
+  },
+  {
+    "title": "باب في الشفعة والهبة والصدقة والحبس والرهن والعارية والوديعة واللقطة والغصب"
+  },
+  {
+    "title": "باب في أحكام الدماء والحدود"
+  },
+  {
+    "title": "باب في الأقضية والشهادات"
+  },
+  {
+    "title": "باب في الفرائض"
+  },
+  {
+    "title": "باب جمل من الفرائض والسنن الواجبة والرغائب"
+  },
+  {
+    "title": "باب في الفطرة والختان وحلق الشعر واللباس وستر العورة وما يتصل بذلك"
+  },
+  {
+    "title": "باب في الطعام والشراب"
+  },
+  {
+    "title": "باب في السلام والاستئذان والتناجي والقراءة والدعاء وذكر الله والقول في السفر"
+  },
+  {
+    "title": "باب في التعالج وذكر الرقى والطيرة والنجوم والخصاء والوسم والكلاب والرفق بالمملوك"
+  },
+  {
+    "title": "باب في الرؤيا والتثاؤب والعطاس واللعب بالنرد وغيرها والسبق بالخيل والرمي وغير ذلك"
+  }
+]}
  ];
  const audioGrid=$('zad-audio-scholars'),audioSearch=$('zad-audio-search'),audioNotice=$('zad-audio-notice'),audioDetail=$('zad-audio-detail');
  const matnList=$('zad-matn-list'),matnSearch=$('zad-matn-search'),matnFilter=$('zad-matn-filter');
@@ -1575,7 +1710,7 @@ import { FileTransfer } from '@capacitor/file-transfer';
  }
 
  function normalizeMatnSearch(value){return String(value||'').normalize('NFC').replace(/[\u064B-\u065F\u0670\u06D6-\u06ED\u0640]/g,'').replace(/[أإآٱ]/g,'ا').replace(/ى/g,'ي').toLowerCase().trim()}
- function buildMatnSearchIndex(items){return items.map(item=>({item,searchText:normalizeMatnSearch([item.name,item.category,item.sourceLabel,item.text].filter(Boolean).join(' '))}))}
+ function buildMatnSearchIndex(items){return items.map(item=>({item,searchText:normalizeMatnSearch([item.name,item.category,item.sourceLabel,item.text,(item.chapters||[]).map(chapter=>chapter.title+' '+(chapter.text||'')).join(' ')].filter(Boolean).join(' '))}))}
  const matnSearchIndex=buildMatnSearchIndex(matnItems);
  function renderMatn(){
   if(!matnList)return;
@@ -1600,7 +1735,7 @@ import { FileTransfer } from '@capacitor/file-transfer';
    const info=document.createElement('div'),title=document.createElement('strong'),category=document.createElement('span'),availabilityLabel=document.createElement('small'),reviewLabel=document.createElement('small'),sourceInfo=document.createElement('small'),rightsInfo=document.createElement('small'),actions=document.createElement('div'),button=document.createElement('button');
    title.textContent=x.name;category.textContent=x.category;category.className='zad-matn-category';
    availabilityLabel.className='zad-library-note';
-   availabilityLabel.textContent=x.text?'النص الكامل متاح داخل التطبيق':'النص الكامل غير مضمّن؛ افتح المصدر الأصلي';
+   availabilityLabel.textContent=x.text?'النص الكامل متاح داخل التطبيق':x.chapters?.some(chapter=>chapter.text)?'متن جزئي: '+x.chapters.filter(chapter=>chapter.text).length+' من '+x.chapters.length+' باب متاح داخل التطبيق':'النص الكامل غير مضمّن؛ افتح المصدر الأصلي';
    reviewLabel.className='zad-library-note';
    reviewLabel.textContent='حالة المراجعة العلمية: '+(x.reviewStatus||'لم تتم مراجعته من مختص');
    info.append(title,category,availabilityLabel,reviewLabel);if(!x.text&&x.sourceLabel){sourceInfo.className='zad-library-note';sourceInfo.textContent='المصدر: '+x.sourceLabel;info.append(sourceInfo)}if(!x.text&&(x.licenseName||x.licenseNotice)){rightsInfo.className='zad-library-note';rightsInfo.textContent=(x.licenseNotice||'')+(x.licenseName?' حالة الحقوق: '+x.licenseName+'.':'');info.append(rightsInfo)}button.type='button';button.textContent=saved.includes(x.name)?'★ محفوظ':'☆ احفظ';
@@ -1608,6 +1743,7 @@ import { FileTransfer } from '@capacitor/file-transfer';
    button.addEventListener('click',()=>{const next=readSaved();const i=next.indexOf(x.name);if(i>=0)next.splice(i,1);else next.push(x.name);writeSaved(next);renderMatn()});
    actions.className='zad-matn-actions';actions.append(button);
    if(x.text){const reader=document.createElement('details'),summary=document.createElement('summary'),body=document.createElement('p'),controls=document.createElement('div'),smaller=document.createElement('button'),larger=document.createElement('button'),resetSize=document.createElement('button'),sizeLabel=document.createElement('small'),credit=document.createElement('small');reader.className='zad-matn-reader';summary.textContent='قراءة المتن داخل التطبيق';body.textContent=x.text;body.style.whiteSpace='pre-line';body.style.lineHeight='2.1';let fontSize=zadMatnReadFontSize(x.name);body.style.fontSize=fontSize+'px';controls.className='zad-matn-reader-controls';smaller.type='button';smaller.textContent='أ−';smaller.setAttribute('aria-label','تصغير خط المتن');larger.type='button';larger.textContent='أ+';larger.setAttribute('aria-label','تكبير خط المتن');resetSize.type='button';resetSize.textContent='الحجم الافتراضي';resetSize.setAttribute('aria-label','إعادة حجم خط المتن إلى الافتراضي');sizeLabel.setAttribute('aria-live','polite');const updateFontSize=()=>{body.style.fontSize=fontSize+'px';sizeLabel.textContent='حجم الخط: '+fontSize+'px';smaller.disabled=fontSize<=14;larger.disabled=fontSize>=30;resetSize.disabled=fontSize===18;zadMatnWriteFontSize(x.name,fontSize)};smaller.addEventListener('click',()=>{fontSize=Math.max(14,fontSize-2);updateFontSize()});larger.addEventListener('click',()=>{fontSize=Math.min(30,fontSize+2);updateFontSize()});resetSize.addEventListener('click',()=>{fontSize=18;updateFontSize()});controls.append(smaller,larger,resetSize,sizeLabel);updateFontSize();credit.textContent='المصدر: '+(x.sourceLabel||'راجع رابط المصدر')+'؛ افتح المصدر لمراجعة النسخة الأصلية.';reader.append(summary,controls,body,credit);if(x.licenseUrl||x.licenseName||x.licenseNotice){const license=document.createElement('small');license.className='zad-library-note';license.textContent=(x.licenseNotice||'')+(x.licenseName?' الحالة: '+x.licenseName+'.':'');if(x.licenseUrl){const licenseLink=makeLink(' قراءة شروط الرخصة',x.licenseUrl);if(licenseLink)license.append(licenseLink)}reader.append(license)}actions.append(reader)}
+   if(x.chapters?.length){const chapterList=document.createElement('details'),chapterSummary=document.createElement('summary'),chapterItems=document.createElement('ol');chapterList.className='zad-matn-reader';chapterSummary.textContent='فهرس الرسالة — '+x.chapters.length+' باباً';x.chapters.forEach(chapter=>{const item=document.createElement('li');if(chapter.text){const reader=document.createElement('details'),summary=document.createElement('summary'),body=document.createElement('p');reader.className='zad-matn-reader';summary.textContent=chapter.title;body.textContent=chapter.text;body.style.whiteSpace='pre-line';body.style.lineHeight='2.1';body.style.fontSize='18px';reader.append(summary,body);if(chapter.sourcePages){const pageNote=document.createElement('small');pageNote.className='zad-library-note';pageNote.textContent='موضع النص في الطبعة المنقولة: '+chapter.sourcePages;reader.append(pageNote)}item.append(reader)}else{item.textContent=chapter.title+' — النص قيد التفريغ والمقابلة'}chapterItems.append(item)});chapterList.append(chapterSummary,chapterItems);actions.append(chapterList)}
    if(x.sourceUrl){const sourceLink=makeLink('فتح المصدر',x.sourceUrl);if(sourceLink)actions.append(sourceLink)}
    row.append(info,actions);matnList.append(row);
   });
