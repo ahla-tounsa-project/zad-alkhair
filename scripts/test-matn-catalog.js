@@ -22,8 +22,8 @@ assert.match(source, /credit\.textContent\s*=\s*'المصدر: '\s*\+\s*\(x\.sou
 assert.doesNotMatch(source, /النص:\s*ويكي مصدر\s*[—-]\s*رخصة CC BY-SA/);
 
 // The in-app audio library must not regress to social/video link lists.
-assert.match(source, /const ZAD_AUDIO_FEED='https:\\/\\/samirmoustafa\\.com\\/podcast\\.xml'/);
-assert.doesNotMatch(source, /https?:\\/\\/(?:www\\.)?(?:youtube\\.com|youtu\\.be|instagram\\.com)/i, 'Audio library must not add YouTube or Instagram destinations');
+assert.ok(source.includes("const ZAD_AUDIO_FEED='https://samirmoustafa.com/podcast.xml'"), 'Audio library must use the official RSS feed');
+assert.doesNotMatch(source, /youtube\.com|youtu\.be|instagram\.com/i, 'Audio library must not add YouTube or Instagram destinations');
 
 console.log('Matn catalog checks passed:', {
   entries: names.length,
