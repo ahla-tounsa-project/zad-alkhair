@@ -718,11 +718,12 @@ import { FileTransfer } from '@capacitor/file-transfer';
   };
   search.addEventListener('input',renderList);
   renderSaved();
-  fetch(ZAD_AUDIO_FEED,{mode:'cors',cache:'no-cache'}).then(response=>{if(!response.ok)throw new Error('تعذّر الوصول إلى الفهرس الصوتي');return response.text()}).then(xml=>{
+  const feedController=new AbortController();const feedTimeout=setTimeout(()=>feedController.abort(),15000);
+  fetch(ZAD_AUDIO_FEED,{mode:'cors',cache:'no-cache',signal:feedController.signal}).then(response=>{if(!response.ok)throw new Error('تعذّر الوصول إلى الفهرس الصوتي');return response.text()}).then(xml=>{
    zadAudioItems=zadAudioParse(xml);if(!zadAudioItems.length)throw new Error('لم نعثر على ملفات صوتية في الفهرس');
    status.textContent='تم العثور على '+zadAudioItems.length+' تسجيلاً صوتياً من الفهرس الرسمي.';
    renderList();renderSaved();
-  }).catch(()=>{status.textContent='تعذّر تحميل فهرس التسجيلات حالياً. لن نعرض روابط خارجية بديلة؛ أعد المحاولة عند توفر الاتصال.';const retry=document.createElement('button');retry.type='button';retry.textContent='إعادة المحاولة';retry.addEventListener('click',renderScholars);wrap.append(retry)});
+  }).catch(()=>{status.textContent='تعذّر تحميل فهرس التسجيلات حالياً. لن نعرض روابط خارجية بديلة؛ أعد المحاولة عند توفر الاتصال.';const retry=document.createElement('button');retry.type='button';retry.textContent='إعادة المحاولة';retry.addEventListener('click',renderScholars);wrap.append(retry)}).finally(()=>clearTimeout(feedTimeout));
   if(audioNotice)audioNotice.hidden=true;
  }
 
