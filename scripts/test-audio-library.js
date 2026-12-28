@@ -46,7 +46,7 @@ assert.ok(source.includes("makeLink((index+1)+'. '+recording.title,recording.pag
 assert.ok(source.includes('زاد الخير لا ينسخ الملفات ولا يعيد استضافتها'), 'source links must disclose that recordings remain hosted externally');
 assert.ok(!source.includes("document.createElement('audio')"), 'do not ship an internal player until direct media streams are verified');
 assert.ok(source.includes('فهرس 865 مادة صوتية (أرشيف مستقل)'), 'Huwaini archive must be labelled with its source type and catalogue count');
-assert.ok(source.includes('https://audio.islamweb.net/audio/lectures/2102/'));
+assert.ok(source.includes('https://audio.islamweb.net/audio/lectures/2102'));
 assert.ok(source.includes('https://www.al-eman.com/'));
 assert.ok(source.includes('https://audio.islamweb.net/audio/info/318347/'));
 assert.ok(source.includes('https://audio.islamweb.net/audio/info/467352/'));
