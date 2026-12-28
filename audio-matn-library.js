@@ -294,7 +294,7 @@ import { FileTransfer } from '@capacitor/file-transfer';
 وَالْآلِ وَالصَّحْبِ وَكُلِّ تَابِعِ
 وَكُلِّ قَارِئٍ وَكُلِّ سَامِعِ`},
   {name:'المقدمة الجزرية',category:'التجويد',sourceUrl:'https://quranpedia.net/book/254',sourceLabel:'موسوعة قرآنية — النص ومقارنة المطبوع'},
-  {name:'الآجرومية',category:'اللغة',sourceUrl:'https://ar.wikisource.org/wiki/ملف:الآجرومية.pdf',sourceLabel:'ويكي مصدر — طبعة مصر 1343، ملكية عامة',text:`بسم الله الرحمن الرحيم
+  {name:'الآجرومية',category:'اللغة',sourceUrl:'https://ar.wikisource.org/wiki/ملف:الآجرومية.pdf',sourceLabel:'ويكي مصدر — طبعة مصر 1343، ملكية عامة؛ تفريغ نصي يحتاج مقابلة ومراجعة',text:`بسم الله الرحمن الرحيم
 
 أنواع الكلام
 
