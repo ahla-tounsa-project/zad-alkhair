@@ -10,7 +10,7 @@ import { FileTransfer } from '@capacitor/file-transfer';
   {name:'القواعد الأربع',category:'العقيدة',sourceUrl:'https://islamhouse.com/ar/books/497019',sourceLabel:'إسلام هاوس — نسخة عربية'},
   {name:'العقيدة الواسطية',category:'العقيدة',sourceUrl:'https://islamhouse.com/ar/books/1880/',sourceLabel:'إسلام هاوس — نسخة محققة'},
   {name:'الأربعون النووية',category:'الحديث',sourceUrl:'https://islamhouse.com/ar/books/5271',sourceLabel:'إسلام هاوس — النص والملفات'},
-  {name:'البيقونية',category:'الحديث',sourceUrl:'https://ar.wikisource.org/wiki/البيقونية',sourceLabel:'ويكي مصدر — منظومة البيقوني؛ CC BY-SA 4.0',licenseName:'CC BY-SA 4.0',licenseUrl:'https://creativecommons.org/licenses/by-sa/4.0/',licenseNotice:'نُقل النص من ويكي مصدر وأُعيد تنسيقه داخل التطبيق؛ المصدر يصنّف النص مجهول المصدر، ولم تتم مقابلته على طبعة مطبوعة.',text:`أَبْـدَأُ بِالحَمْـدِ مُصَلِّيَـاً عَـلَـى
+  {name:'البيقونية',category:'الحديث',sourceUrl:'https://ar.wikisource.org/wiki/البيقونية',sourceLabel:'ويكي مصدر — منظومة البيقوني؛ CC BY-SA 4.0',licenseName:'CC BY-SA 4.0',licenseUrl:'https://creativecommons.org/licenses/by-sa/4.0/',licenseNotice:'نُقل النص من ويكي مصدر وأُعيد تنسيقه داخل التطبيق؛ المصدر يصنّف النص مجهول المصدر، ولم تتم مقابلته على طبعة مطبوعة. هذا النص المعاد تنسيقه متاح كذلك بموجب CC BY-SA 4.0.',text:`أَبْـدَأُ بِالحَمْـدِ مُصَلِّيَـاً عَـلَـى
 مُحَمَّـدٍ خَـيْـرِ نَـبِـيٍّ أُرْسِــلا
 
 وَذِي من أقْسَـامِ الحَديـثِ عِـدَّهْ
@@ -111,7 +111,7 @@ import { FileTransfer } from '@capacitor/file-transfer';
 
 فَـوْقَ الثَّلاثيـنَ بِأَرْبَـعٍ أَتَـتْ
 أَقْسامُها تَمَّتْ بِخَيْـرٍ خُتِمَـتْ`},
-  {name:'تحفة الأطفال',category:'التجويد',sourceUrl:'https://ar.wikisource.org/wiki/تحفة_الأطفال',sourceLabel:'ويكي مصدر — نظم سليمان الجمزوري؛ CC BY-SA 4.0',licenseName:'CC BY-SA 4.0',licenseUrl:'https://creativecommons.org/licenses/by-sa/4.0/',licenseNotice:'نُقل النص من ويكي مصدر وأُعيد تنسيقه داخل التطبيق؛ لم تتم مقابلته على طبعة مطبوعة.',text:`يَقُولُ رَاجِي رَحْمَةِ الْغَفُورِ
+  {name:'تحفة الأطفال',category:'التجويد',sourceUrl:'https://ar.wikisource.org/wiki/تحفة_الأطفال',sourceLabel:'ويكي مصدر — نظم سليمان الجمزوري؛ CC BY-SA 4.0',licenseName:'CC BY-SA 4.0',licenseUrl:'https://creativecommons.org/licenses/by-sa/4.0/',licenseNotice:'نُقل النص من ويكي مصدر وأُعيد تنسيقه داخل التطبيق؛ لم تتم مقابلته على طبعة مطبوعة. هذا النص المعاد تنسيقه متاح كذلك بموجب CC BY-SA 4.0.',text:`يَقُولُ رَاجِي رَحْمَةِ الْغَفُورِ
 دَوْمًا سُلَيْمَانُ هُوَ الْجَمْزُورِي
 
 الْحَمْدُ لِلَّهِ مُصَلِّيًا عَلَى
