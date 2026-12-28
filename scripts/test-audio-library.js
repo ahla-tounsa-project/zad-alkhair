@@ -87,7 +87,7 @@ assert.ok(source.includes('https://www.way2allah.com/khotab-item-74864.htm'), 'M
 assert.ok(source.includes('https://www.way2allah.com/khotab-item-74187.htm'), 'Mahmoud Shaban distinct Surah An-Nur lesson 74187 must be indexed');
 assert.ok(source.includes('Qa1U_830xvk'), 'Khalid Al-Fulaij lesson 1 must have an individual source link');
 
-assert.ok(source.includes('https://samirmoustafa.com/audio/c3aec1f5-895e-48c2-b7c0-d1a2'), 'Samir Mustafa official audio page must be indexed: شرح كتاب الفوائد — الشرك ج1');
+assert.ok(source.includes('https://samirmoustafa.com/audio/c3aec1f5-895e-48d0-a1c8-d035eeb410ad'), 'Samir Mustafa official audio page must be indexed: شرح كتاب الفوائد — الشرك ج1');
 assert.ok(source.includes('https://samirmoustafa.com/audio/75934968-6672-4fee-85bc-fd533f179040'), 'Samir Mustafa official audio page must be indexed: شرح كتاب الفوائد — مشاهد من يوم القيامة');
 assert.ok(source.includes('https://samirmoustafa.com/audio/5804b958-2801-4570-bff9-6a7cec390347'), 'Samir Mustafa official audio page must be indexed: شرح كتاب الفوائد — الافتقار إلى الله');
 assert.ok(source.includes('https://samirmoustafa.com/audio/2ee187fd-11e1-4360-9388-98ca2bc75d37'), 'Samir Mustafa official audio page must be indexed: شرح كتاب الفوائد — قصة همة');
