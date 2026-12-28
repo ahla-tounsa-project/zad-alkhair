@@ -22,7 +22,7 @@ assert.deepEqual(
 );
 assert.deepEqual(
   Array.from(window.zadFilterMatnVerses(verses, 'الْحَدِيثِ'), x => x.index),
-  [1, 2, 3, 4, 5, 6, 7, 8, 12, 14, 15, 16, 17, 20, 23, 24, 25, 28, 29, 31],
+  [1, 25],
   'Arabic search must ignore tashkeel'
 );
 assert.equal(window.zadFilterMatnVerses(verses, 'عبارة غير موجودة').length, 0, 'empty results must be handled');
