@@ -169,6 +169,7 @@ assert.notEqual(feedCacheEnd, -1, 'offline audio feed cache helpers have a stabl
 const feedStorage = memoryStorage();
 const cacheContext = {
   localStorage: feedStorage,
+  ZAD_AUDIO_FEED_CACHE: 'zad-audio-feed-cache-v1',
   zadAudioStableId: url => 'audio-' + String(url.length),
   zadAudioIsAudioEnclosure: (url, type) => /^audio\//i.test(type) || /\.(mp3|m4a|aac|ogg|wav|flac)(?:$|[?#])/i.test(url)
 };
