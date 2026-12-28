@@ -319,7 +319,7 @@ import { FileTransfer } from '@capacitor/file-transfer';
 والله أعلم
 
 وصلى الله على محمد وآله وصحبه وسلم تسليماً كثيراً`},
-  {name:'الأربعون النووية',category:'الحديث',sourceUrl:'https://islamhouse.com/ar/books/5271',sourceLabel:'إسلام هاوس — النص والملفات'},
+  {name:'الأربعون النووية',category:'الحديث',sourceUrl:'https://ar.wikisource.org/wiki/ملف:الأربعون_النووية_وشرحها.pdf',sourceLabel:'ويكي مصدر — نسخة مصوّرة من متن الإمام النووي',licenseName:'Public domain',licenseUrl:'https://ar.wikisource.org/wiki/ملف:الأربعون_النووية_وشرحها.pdf',licenseNotice:'المتن من تأليف الإمام النووي المتوفى سنة 676هـ. صفحة ويكي مصدر تصنّف النسخة المصوّرة ضمن الملكية العامة. لم يُدرج بعد تفريغ نصّي داخل التطبيق؛ لا تُعرض هذه المادة على أنها متن كامل قبل إتمام التفريغ والمقابلة.'},
   {name:'البيقونية',category:'الحديث',sourceUrl:'https://ar.wikisource.org/wiki/البيقونية',sourceLabel:'ويكي مصدر — منظومة البيقوني؛ CC BY-SA 4.0',licenseName:'CC BY-SA 4.0',licenseUrl:'https://creativecommons.org/licenses/by-sa/4.0/',licenseNotice:'نُقل النص من ويكي مصدر وأُعيد تنسيقه داخل التطبيق؛ المصدر يصنّف النص مجهول المصدر، ولم تتم مقابلته على طبعة مطبوعة. هذا النص المعاد تنسيقه متاح كذلك بموجب CC BY-SA 4.0.',text:`أَبْـدَأُ بِالحَمْـدِ مُصَلِّيَـاً عَـلَـى
 مُحَمَّـدٍ خَـيْـرِ نَـبِـيٍّ أُرْسِــلا
 
