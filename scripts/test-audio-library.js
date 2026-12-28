@@ -22,6 +22,7 @@ assert.equal(matches({name:'الشيخ عباس بتاوي رحمه الله'}, 
 assert.equal(matches({name:'الشيخ خالد الفليج'}, 'محمود'), false);
 assert.equal(matches({name:'الشيخ سمير مصطفى'}, ''), true);
 assert.ok(source.includes('https://samirmoustafa.com/audio'));
+assert.ok(source.includes('https://samirmoustafa.com/podcast.xml'));
 assert.ok(source.includes('https://www.youtube.com/@Dr.Mahmoud_Shaban'));
 assert.ok(source.includes('https://audio.islamweb.org/audio/lectures/2102/'));
 assert.ok(source.includes('https://www.al-eman.com/'));
