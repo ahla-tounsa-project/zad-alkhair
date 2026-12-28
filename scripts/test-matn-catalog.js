@@ -52,7 +52,7 @@ assert.ok(jazariyyahEntry.includes('نص مصنّف مجهول المصدر') &&
 const nawawiStart = source.indexOf("name:'الأربعون النووية'");
 const nawawiEnd = source.indexOf("\n  {name:'البيقونية'", nawawiStart);
 const nawawiEntry = source.slice(nawawiStart, nawawiEnd);
-assert.ok(nawawiEntry.includes("sourceUrl:'https://ar.wikisource.org/wiki/الأربعون_النووية'"), 'Nawawi must cite the public-domain scan, not an unlicensed modern transcription');
+assert.ok(nawawiEntry.includes("sourceUrl:'https://ar.wikisource.org/wiki/الأربعون_النووية'"), 'Nawawi must cite the Wikisource text transcription');
 assert.ok(nawawiEntry.includes("licenseName:'CC BY-SA 4.0'") && nawawiEntry.includes("https://creativecommons.org/licenses/by-sa/4.0/"), 'Nawawi transcription must carry the Wikisource CC BY-SA 4.0 license');
 const nawawiTextMatch = nawawiEntry.match(/,text:`([\s\S]*?)`},/);
 assert.ok(nawawiTextMatch, 'Nawawi must contain an in-app transcription');
