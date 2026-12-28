@@ -9,9 +9,9 @@ vm.runInNewContext(source, {
   window,
   localStorage: { getItem: () => '[]', setItem: () => {} }
 });
-assert.equal(window.zadAudioRecordingCounts.find(x=>x.id==='abu-ishaq-al-huwaini').count, 12, 'Huwaini player must contain exactly twelve indexed recordings');
+assert.equal(window.zadAudioRecordingCounts.find(x=>x.id==='abu-ishaq-al-huwaini').count, 18, 'Huwaini player must contain eighteen individually indexed recordings');
 assert.equal(window.zadAudioRecordingCounts.find(x=>x.id==='samir-mustafa').count, 9, 'Samir Mustafa must have nine individually indexed listening pages');
-assert.equal(window.zadAudioRecordingCounts.reduce((sum,x)=>sum+x.count,0), 26, 'audio catalogue must include twelve Huwaini pages plus fourteen verified entries across four other scholars');
+assert.equal(window.zadAudioRecordingCounts.reduce((sum,x)=>sum+x.count,0), 32, 'audio catalogue must include eighteen Huwaini pages plus fourteen verified entries across four other scholars');
 assert.equal(window.zadAudioRecordingCounts.filter(x=>x.count>0).length, 5, 'five scholars currently have individually indexed listening pages');
 assert.deepEqual(Array.from(window.zadAudioScholarIds), [
   'samir-mustafa', 'abu-ishaq-al-huwaini', 'mahmoud-shaaban',
