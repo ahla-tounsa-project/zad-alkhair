@@ -63,7 +63,7 @@
    const card=document.createElement('article');card.className='zad-library-card';
    const title=document.createElement('h3');title.textContent=x.name;
    const note=document.createElement('p');note.textContent=x.note;
-   const status=document.createElement('span');status.className='zad-library-status';status.textContent=x.sources?'مصادر منشورة — يلزم فحص التسجيلات':'قيد التثبت';
+   const status=document.createElement('span');status.className='zad-library-status';status.textContent=x.recordings?.length?'صفحات استماع مفهرسة: '+x.recordings.length:(x.sources?'مصادر منشورة — يلزم فحص التسجيلات':'قيد التثبت');
    card.append(title,note,status);card.tabIndex=0;card.setAttribute('role','button');card.setAttribute('aria-controls','zad-audio-detail');card.setAttribute('aria-expanded','false');card.setAttribute('aria-label','عرض مصادر '+x.name);card.addEventListener('click',()=>openScholar(x,card));card.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openScholar(x,card)}});audioGrid.append(card);
   });
  }
