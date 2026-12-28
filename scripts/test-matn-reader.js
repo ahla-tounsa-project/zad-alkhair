@@ -1,0 +1,10 @@
+'use strict';
+const fs = require('node:fs');
+const source = fs.readFileSync('matn-reader.js', 'utf8');
+const match = source.match(/const verses = (\[[\s\S]*?\n \]);/);
+if (!match) throw new Error('Matn verses array was not found');
+const verses = Function('return ' + match[1])();
+if (verses.length !== 34) throw new Error('Expected 34 Bayquniyyah verses, got ' + verses.length);
+if (verses.some(v => typeof v !== 'string' || !v.includes('\n'))) throw new Error('Each verse must contain two hemistichs');
+if (!source.includes('zad-matn-progress-v1')) throw new Error('Reading progress persistence is missing');
+console.log('Matn reader checks passed: 34 couplets, two hemistichs each, saved reading position.');
