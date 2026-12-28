@@ -1389,9 +1389,9 @@ import { FileTransfer } from '@capacitor/file-transfer';
 وأما ما يخفض بالإضافة فنحو قولك: غلام زيد، وهو على قسمين: ما يقدر باللام، وما يقدر بمن؛ فالذي يقدر باللام نحو غلام زيد، والذي يقدر بمن نحو ثوب خز، وباب ساج، وخاتم حديد، وما أشبه ذلك.
 
 تم المتن بحمد الله`},
-  {name:'ألفية ابن مالك',category:'اللغة',sourceUrl:'https://islamhouse.com/ar/books/2794460/',sourceLabel:'إسلام هاوس — طبعات محققة'},
-  {name:'متن ابن عاشر',category:'الفقه',sourceUrl:'https://walidshawish.com/الفِقْه-المالكي/متن-ابن-عاشر/',sourceLabel:'مشروع إحياء المتون العملية'},
-  {name:'رسالة ابن أبي زيد القيرواني',category:'الفقه',sourceUrl:'https://ar.wikisource.org/wiki/ملف:متن_الرسالة_لابن_أبي_زيد_القيرواني.pdf',sourceLabel:'ويكي مصدر — نسخة ملكية عامة'}
+  {name:'ألفية ابن مالك',category:'اللغة',sourceUrl:'https://islamhouse.com/ar/books/2794460/',sourceLabel:'إسلام هاوس — طبعات محققة',licenseName:'حقوق التفريغ الرقمي غير محددة',licenseNotice:'النص الكامل غير مضمّن داخل التطبيق. رابط المصدر للرجوع إلى الطبعات المتاحة؛ لم نتحقق من حق إعادة نشر أي تفريغ رقمي أو طبعة محققة.'},
+  {name:'متن ابن عاشر',category:'الفقه',sourceUrl:'https://walidshawish.com/الفِقْه-المالكي/متن-ابن-عاشر/',sourceLabel:'مشروع إحياء المتون العملية',licenseName:'حقوق التفريغ الرقمي غير محددة',licenseNotice:'النص الكامل غير مضمّن داخل التطبيق. المصدر الخارجي متاح للرجوع إليه؛ لم نتحقق من حق إعادة نشر تفريغه الرقمي.'},
+  {name:'رسالة ابن أبي زيد القيرواني',category:'الفقه',sourceUrl:'https://ar.wikisource.org/wiki/ملف:متن_الرسالة_لابن_أبي_زيد_القيرواني.pdf',sourceLabel:'ويكي مصدر — نسخة مصوّرة مصنّفة ملكية عامة؛ حالة حقوق التفريغ غير محددة',licenseName:'النسخة المصوّرة: ملكية عامة؛ التفريغ الرقمي: غير محدد',licenseNotice:'النص الكامل غير مضمّن داخل التطبيق. صفحة الملف تصنّف النسخة المصوّرة ضمن الملكية العامة، لكن بياناتها تذكر أن حالة حقوق النشر غير معرّفة؛ لذلك لم يُدرج أي تفريغ رقمي.'}
  ];
  const audioGrid=$('zad-audio-scholars'),audioSearch=$('zad-audio-search'),audioNotice=$('zad-audio-notice'),audioDetail=$('zad-audio-detail');
  const matnList=$('zad-matn-list'),matnSearch=$('zad-matn-search'),matnFilter=$('zad-matn-filter');
@@ -1597,13 +1597,13 @@ import { FileTransfer } from '@capacitor/file-transfer';
   }
   filteredItems.forEach(x=>{
    const row=document.createElement('article');row.className='zad-matn-item';
-   const info=document.createElement('div'),title=document.createElement('strong'),category=document.createElement('span'),availabilityLabel=document.createElement('small'),reviewLabel=document.createElement('small'),actions=document.createElement('div'),button=document.createElement('button');
+   const info=document.createElement('div'),title=document.createElement('strong'),category=document.createElement('span'),availabilityLabel=document.createElement('small'),reviewLabel=document.createElement('small'),sourceInfo=document.createElement('small'),rightsInfo=document.createElement('small'),actions=document.createElement('div'),button=document.createElement('button');
    title.textContent=x.name;category.textContent=x.category;category.className='zad-matn-category';
    availabilityLabel.className='zad-library-note';
    availabilityLabel.textContent=x.text?'النص الكامل متاح داخل التطبيق':'النص الكامل غير مضمّن؛ افتح المصدر الأصلي';
    reviewLabel.className='zad-library-note';
    reviewLabel.textContent='حالة المراجعة العلمية: '+(x.reviewStatus||'لم تتم مراجعته من مختص');
-   info.append(title,category,availabilityLabel,reviewLabel);button.type='button';button.textContent=saved.includes(x.name)?'★ محفوظ':'☆ احفظ';
+   info.append(title,category,availabilityLabel,reviewLabel);if(!x.text&&x.sourceLabel){sourceInfo.className='zad-library-note';sourceInfo.textContent='المصدر: '+x.sourceLabel;info.append(sourceInfo)}if(!x.text&&(x.licenseName||x.licenseNotice)){rightsInfo.className='zad-library-note';rightsInfo.textContent=(x.licenseNotice||'')+(x.licenseName?' حالة الحقوق: '+x.licenseName+'.':'');info.append(rightsInfo)}button.type='button';button.textContent=saved.includes(x.name)?'★ محفوظ':'☆ احفظ';
    button.setAttribute('aria-pressed',saved.includes(x.name)?'true':'false');
    button.addEventListener('click',()=>{const next=readSaved();const i=next.indexOf(x.name);if(i>=0)next.splice(i,1);else next.push(x.name);writeSaved(next);renderMatn()});
    actions.className='zad-matn-actions';actions.append(button);
