@@ -118,6 +118,9 @@ assert.match(source, /else if\(saved\?\.blob\)\{if\(saved\.blob\.size\)/, 'Web p
 assert.match(source, /player\.pause\(\);player\.removeAttribute\('src'\);player\.load\(\)/, 'Playback must stop and release the previous track before switching sources');
 assert.match(source, /const request=\+\+zadAudioPlayRequest[\s\S]*?if\(request!==zadAudioPlayRequest\)return/, 'Rapid track changes must ignore stale asynchronous playback requests');
 assert.match(source, /zadAudioPlayRequest=0/, 'Playback request sequence must be initialized');
+assert.match(source, /let zadAudioErrorHandler=null/, 'Playback errors must be tracked per active audio request');
+assert.match(source, /player\.removeEventListener\('error',zadAudioErrorHandler\)/, 'Switching tracks must detach the previous playback error handler');
+assert.match(source, /zadAudioErrorHandler=\(\)=>\{if\(request===zadAudioPlayRequest&&zadAudioCurrent===item\)/, 'A delayed media error must not overwrite the status of a newer track');
 assert.match(source, /player\.addEventListener\('error',\(\)=>\{if\(zadAudioCurrent\)playing\.textContent='تعذّر تحميل التسجيل؛ تثبّت من الاتصال أو أعد تنزيله للاستماع دون إنترنت\.'\}\)/, 'The player must report asynchronous media loading failures to the user');
 assert.match(source, /await Filesystem\.deleteFile\(\{directory:Directory\.Data,path:saved\.path\}\)/, 'Stale native offline files must be removed when validation fails');
 assert.match(source, /await zadAudioDelete\(item\)\.catch\(\(\)=>\{\}\)/, 'Empty web offline records must be removed instead of retained indefinitely');
