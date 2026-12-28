@@ -10,13 +10,13 @@ vm.runInNewContext(source, {
   localStorage: { getItem: () => '[]', setItem: () => {} }
 });
 assert.equal(window.zadAudioRecordingCounts.find(x=>x.id==='abu-ishaq-al-huwaini').count, 18, 'Huwaini player must contain eighteen individually indexed recordings');
-assert.equal(window.zadAudioRecordingCounts.find(x=>x.id==='samir-mustafa').count, 9, 'Samir Mustafa must have nine individually indexed listening pages');
-assert.equal(window.zadAudioRecordingCounts.reduce((sum,x)=>sum+x.count,0), 46, 'audio catalogue must include 46 individually indexed listening pages');
+assert.equal(window.zadAudioRecordingCounts.find(x=>x.id==='samir-mustafa').count, 14, 'Samir Mustafa must have fourteen individually indexed listening pages');
+assert.equal(window.zadAudioRecordingCounts.reduce((sum,x)=>sum+x.count,0), 51, 'audio catalogue must include 46 individually indexed listening pages');
 assert.equal(window.zadAudioRecordingCounts.find(x=>x.id==='mahmoud-shaaban').count, 9, 'Mahmoud Shaban must have nine individually indexed listening pages');
-assert.equal(window.zadAudioRecordingPageUrls.length, 46, 'all 46 indexed listening pages must be exposed to regression checks');
-assert.equal(new Set(window.zadAudioRecordingPageUrls).size, 46, 'every indexed listening page URL must be unique; duplicates are forbidden');
+assert.equal(window.zadAudioRecordingPageUrls.length, 51, 'all 46 indexed listening pages must be exposed to regression checks');
+assert.equal(new Set(window.zadAudioRecordingPageUrls).size, 51, 'every indexed listening page URL must be unique; duplicates are forbidden');
 const canonicalAudioPageKeys = window.zadAudioRecordingPageUrls.map(url => url.replace(/^https?:\/\/(?:old\.|www\.)?way2allah\.com/i, 'https://way2allah.com').replace(/\/+$/, ''));
-assert.equal(new Set(canonicalAudioPageKeys).size, 46, 'the same Way2Allah lecture must not be duplicated under old/www host aliases');
+assert.equal(new Set(canonicalAudioPageKeys).size, 51, 'the same Way2Allah lecture must not be duplicated under old/www host aliases');
 assert.equal(window.zadAudioRecordingCounts.filter(x=>x.count>0).length, 6, 'all six scholars must have individually indexed listening pages');
 assert.deepEqual(Array.from(window.zadAudioScholarIds), [
   'samir-mustafa', 'abu-ishaq-al-huwaini', 'mahmoud-shaaban',
@@ -74,7 +74,7 @@ assert.ok(source.includes('https://old.way2allah.com/khotab-item-74229.htm'), 'M
 assert.ok(source.includes('https://old.way2allah.com/khotab-item-74234.htm'), 'Mahmoud Shaban third exact listening page must be indexed');
 assert.ok(source.includes('مصادر منشورة — يلزم فحص التسجيلات'));
 assert.ok(source.includes('جودة كل ملف وحقوق إعادة نشره لم تُحسم؛ الروابط للتشغيل من المصدر فقط.'));
-console.log('Audio library tests passed: six scholars, 46 individually indexed listening pages, exact source links, Arabic search normalization and cautious verification labels.');
+console.log('Audio library tests passed: six scholars, 51 individually indexed listening pages, exact source links, Arabic search normalization and cautious verification labels.');
 assert.ok(source.includes('https://www.way2allah.com/khotab-item-74233.htm'), 'Mahmoud Shaban page 74233 must be indexed');
 assert.ok(source.includes('https://www.way2allah.com/khotab-item-74231.htm'), 'Mahmoud Shaban page 74231 must be indexed');
 assert.ok(source.includes('https://www.way2allah.com/khotab-item-73668.htm'), 'Mahmoud Shaban page 73668 must be indexed');
