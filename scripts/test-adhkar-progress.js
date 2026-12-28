@@ -9,7 +9,7 @@ const stableIdEnd = audioLibrary.indexOf(';', stableIdStart) + 1;
 assert.notEqual(stableIdStart, -1, 'audio library stable ID helper exists');
 assert.ok(stableIdEnd > stableIdStart, 'audio library stable ID helper is complete');
 const zadAudioStableId = vm.runInNewContext(
-  audioLibrary.slice(stableIdStart, stableIdEnd) + '\\n zadAudioStableId',
+  audioLibrary.slice(stableIdStart, stableIdEnd) + '\n zadAudioStableId',
   { Math }
 );
 const audioUrlA = 'https://example.org/audio/lecture-a.mp3';
