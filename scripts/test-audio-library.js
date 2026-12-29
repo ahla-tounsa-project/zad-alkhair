@@ -85,6 +85,9 @@ vm.runInNewContext(source, { document, localStorage, console, URL, window, navig
 const cards = elements['zad-audio-scholars'].children;
 assert.equal(cards.length, 6, 'all six indexed scholar cards render');
 assert.match(source, /قناة الصوتيات الرسمية على تيليغرام/,'Samir Mustafa official audio channel is indexed as a separate route from the unavailable RSS feed');
+assert.match(source,/أرشيف صوتي مستقل غير رسمي/,'the 560-item Samir audio archive is correctly identified as independent and unofficial, not attributed to the Sheikh');
+assert.match(source,/لا يُنسب إلى الشيخ ولا يُضمّن مشغّله قبل التحقق من الإذن/,'the app explains that the unofficial archive is external-only pending permission');
+assert.match(source,/audio\/5f932ead-bfbc-4832-b7d0-95a3409207c7/,'a sample item page discovered in the 560-item archive is recorded only as an external source');
 assert.match(source, /t\.me\/media_samir/,'the separately identified Samir Mustafa audio channel is available as a source link, without claiming in-app playback');
 assert.ok(!source.includes('podcast.xml'),'the known unavailable RSS endpoint is not exposed as a playable or browsable app source');
 assert.match(source, /t\.me\/sotyaat_samir\/44/,'the official source-linked Aqaaid al-Balaa audio series index is present');
