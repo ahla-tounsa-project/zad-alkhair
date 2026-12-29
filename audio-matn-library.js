@@ -106,7 +106,7 @@
     const meta=document.createElement('p');meta.textContent=track.series+' • '+track.duration;item.append(name,meta);
     if(track.mode==='external'){
      const hint=document.createElement('p');hint.className='zad-library-note';hint.textContent='التشغيل من المصدر الأصلي فقط؛ لا ننزّل الملف ولا نعيد استضافته.';
-     if(track.telegramPost&&/^[A-Za-z0-9_]+\\/\\d+$/.test(track.telegramPost)){
+     if(track.telegramPost&&track.telegramPost.split('/').length===2&&/^[A-Za-z0-9_]+$/.test(track.telegramPost.split('/')[0])&&/^\\d+$/.test(track.telegramPost.split('/')[1])){
       const embed=document.createElement('div');embed.className='zad-telegram-audio-embed';embed.setAttribute('data-source','telegram-official-widget');
       const widget=document.createElement('script');widget.async=true;widget.src='https://telegram.org/js/telegram-widget.js?22';
       widget.setAttribute('data-telegram-post',track.telegramPost);widget.setAttribute('data-width','100%');widget.setAttribute('data-userpic','false');
