@@ -109,6 +109,15 @@ assert.match(source, /youtube\.com\/watch\?v=vekGK6HA048/,'a second specific lec
 assert.match(source, /أرشيف نداء الإسلام — صفحة المحاضر/,'Abbas Battawi source archive is clearly attributed to Islam Call rather than an official channel');
 assert.match(source, /lesson\/3886\/okft-maa-mghsl-lamot/,'Abbas Battawi first specific audio page is indexed with source provenance');
 assert.match(source, /lesson\/4337\/kss-o-aabr-lbaad-lmot/,'Abbas Battawi second specific audio page is indexed with source provenance');
+assert.equal([...source.matchAll(/audioUrl:'([^']+)'/g)].length,2,'exactly two Abbas Battawi recordings use verified original MP3 stream URLs');
+assert.match(source,/audioUrl:'https:\/\/www\.islam-call\.com\/audio\/series\/3886\/alamwat-1\.mp3'/,'first Abbas stream points to the original Islam Call MP3 endpoint');
+assert.match(source,/audioUrl:'https:\/\/www\.islam-call\.com\/audio\/series\/4337\/kasswaebrlbadalmwta\.mp3'/,'second Abbas stream points to the original Islam Call MP3 endpoint');
+assert.match(source,/function safeAudioUrl\(value\)[\s\S]*parsed\.hostname!=='www\.islam-call\.com'/,'direct audio streaming is restricted to the explicitly reviewed source host');
+assert.equal([...source.matchAll(/externalOnly:true/g)].length,4,'four Islamweb archives are linked externally only because their terms restrict public redistribution');
+assert.match(source,/audio\/lectures\/1074/,'Samir Mustafa Faraj archive is linked as an external-only source after name identity confirmation');
+assert.match(source,/audio\/lectures\/452/,'Abu Ishaq Al-Huwaini archive is linked as an external-only source');
+assert.match(source,/audio\/lectures\/2102/,'Abdulaziz Al-Turaifi archive is linked as an external-only source');
+assert.match(source,/audio\/lectures\/2321/,'Abbas Battawi archive is linked as an external-only source');
 assert.match(source, /youtubeId:'OPlhZ-Ql0gM'/,'Khalid Al-Fulaij latest lecture from his official YouTube channel is indexed for in-app playback');
 assert.match(source, /youtubeId:'ELJRGg7iJgg'/,'Khalid Al-Fulaij second verified lecture is indexed');
 assert.match(source, /youtubeId:'7kMwRhh9ivU'/,'Khalid Al-Fulaij third verified lecture is indexed');
@@ -267,10 +276,30 @@ const abbasNodes=[];
 function walkAbbas(node){abbasNodes.push(node);for(const child of node.children||[])walkAbbas(child);}
 walkAbbas(abbasDetail);
 const abbasPlayers=abbasNodes.filter(node=>node.tagName==='AUDIO');
-assert.equal(abbasPlayers.length,0,'no MP3 file is hotlinked into the app without confirmed external-embedding permission');
+assert.equal(abbasPlayers.length,2,'the two Islam Call recordings with publicly exposed original play URLs render as native in-app audio players');
+assert.deepEqual(abbasPlayers.map(node=>node.src).sort(),[
+ 'https://www.islam-call.com/audio/series/3886/alamwat-1.mp3',
+ 'https://www.islam-call.com/audio/series/4337/kasswaebrlbadalmwta.mp3'
+].sort(),'audio players use the exact original MP3 URLs, not copied or rehosted files');
+assert.ok(abbasPlayers.every(node=>node.controls===true&&node.preload==='none'),'native players require a user tap and do not preload recordings');
+assert.ok(abbasPlayers.every(node=>node.attributes['aria-label'].startsWith('مشغّل الصوت:')),'audio players have accessible labels');
+assert.equal(typeof abbasPlayers[0].listeners.error,'function','direct audio playback exposes an error fallback');
+assert.equal(typeof abbasPlayers[0].listeners.playing,'function','direct audio playback reports when the original source starts playing');
+assert.equal(window.listenerCount('offline'),4,'the two audio players register online/offline listeners');
+assert.equal(window.listenerCount('online'),4,'the two audio players register reconnection listeners');
+const abbasHints=abbasNodes.filter(node=>node.tagName==='P'&&node.textContent.includes('تشغيل مباشر من خادم أرشيف نداء الإسلام'));
+assert.equal(abbasHints.length,2,'both MP3 players explain their original-source streaming provenance');
+window.dispatchEvent('offline');
+assert.ok(abbasHints.every(node=>node.textContent.includes('انقطع اتصال الإنترنت')),'both direct players report offline state');
+window.dispatchEvent('online');
+assert.ok(abbasHints.every(node=>node.textContent.includes('عاد الاتصال بالإنترنت')),'both direct players report reconnection');
+abbasPlayers[0].listeners.error();
+assert.match(abbasHints[0].textContent,/تعذر تشغيل ملف الصوت/,'failed MP3 playback offers the original page as fallback');
+abbasPlayers[0].listeners.playing();
+assert.match(abbasHints[0].textContent,/يعمل التسجيل مباشرة/,'successful playback event updates the status');
 assert.equal(abbasNodes.filter(node=>node.tagName==='A'&&node.href.includes('/lesson/3886/')).length,1,'the first Abbas Battawi recording remains available at its original source page');
 assert.equal(abbasNodes.filter(node=>node.tagName==='A'&&node.href.includes('/lesson/4337/')).length,1,'the second Abbas Battawi recording remains available at its original source page');
-assert.ok(abbasNodes.some(node=>/لم يثبت إذن تضمين ملفات الصوت/.test(node.textContent)),'the app explains why the archive recordings open on their original source');
+assert.ok(abbasNodes.some(node=>/أرشيف إسلام ويب يُفتح على موقعه فقط/.test(node.textContent)),'Islamweb archive links explain their external-only rights restriction');
 assert.equal(all.filter(node => node.tagName === 'A').length >= 14, true,
   'official collections, indexed track pages, and source links are available');
 assert.equal(all.some(node => /التشغيل داخل التطبيق غير متاح/.test(node.textContent)),
