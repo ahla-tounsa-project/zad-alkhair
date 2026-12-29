@@ -8,6 +8,9 @@ on:
       - "scripts/native-notifications.js"
       - "scripts/install-android-adhan.py"
       - "package.json"
+      - "audio-matn-library.js"
+      - "scripts/test-audio-library.js"
+      - "scripts/check-audio-streams.js"
       - ".github/workflows/android-widget-check.yml"
 permissions:
   contents: read
@@ -28,6 +31,10 @@ jobs:
           java-version: "21"
       - name: Install dependencies
         run: npm install --no-audit --no-fund
+      - name: Test scholar audio catalogue
+        run: npm run test:audio
+      - name: Verify Islamweb audio source pages
+        run: npm run verify:audio-sources
       - name: Prepare web app
         run: npm run build:web
       - name: Generate Android project
@@ -36,11 +43,23 @@ jobs:
         run: npx cap sync android
       - name: Install audio conversion tools
         run: |
-          sudo apt-get update
-          sudo apt-get install -y ffmpeg
+          if command -v ffmpeg >/dev/null 2>&1 && command -v ffprobe >/dev/null 2>&1; then
+            ffmpeg -version
+            ffprobe -version
+          else
+            sudo apt-get update -o Acquire::Retries=2 -o Acquire::http::Timeout=20
+            sudo apt-get install -y --no-install-recommends ffmpeg
+          fi
       - name: Generate native prayer and home-widget components
         run: python3 scripts/install-android-adhan.py
       - name: Build Android debug APK
         run: |
           cd android
           ./gradlew assembleDebug --no-daemon
+      - name: Upload Android debug APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: zad-alkhair-audio-library-debug-apk
+          path: android/app/build/outputs/apk/debug/app-debug.apk
+          if-no-files-found: error
+          retention-days: 14
