@@ -296,7 +296,7 @@ walkKhalid(khalidDetail);
 assert.equal(khalidNodes.filter(node=>node.tagName==='IFRAME'&&node.src.startsWith('https://www.youtube.com/embed/')).length,4,'four verified Khalid Al-Fulaij lessons render in-app players');
 assert.equal(khalidNodes.filter(node=>node.tagName==='IFRAME'&&node.src.startsWith('https://faqieh.com/')).length,0,
   'the full Faqieh webpage is not embedded as a substitute for an in-app audio player');
-assert.ok(khalidNodes.some(node=>/لا يفتح صفحة الموقع أو نخرجك من التطبيق/.test(node.textContent)),
+assert.ok(khalidNodes.some(node=>/لن نفتح صفحة الموقع أو نخرجك من التطبيق/.test(node.textContent)),
   'Faqieh recordings without a direct stream remain unavailable without sending the user to a website');
 
 cards[5].click();
