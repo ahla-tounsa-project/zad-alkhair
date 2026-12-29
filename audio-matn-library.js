@@ -123,6 +123,10 @@
       hint.textContent='لا يتوفر لهذه المادة حالياً بث مباشر يمكن تشغيله داخل زاد الخير مع التحقق من المصدر وحقوق التضمين. لن نفتح رابطاً أو موقعاً خارج التطبيق.';
      }
      item.append(hint);
+     if(typeof track.url==='string'&&track.url.startsWith('https://')){
+      const sourceLink=makeLink('فتح صفحة المصدر الأصلي خارج زاد الخير',track.url);
+      item.append(sourceLink);
+     }
     }else if(track.audioUrl && track.directPlaybackPermissionConfirmed === true){
      const player=document.createElement('audio');player.controls=true;player.preload='none';player.src=safeAudioUrl(track.audioUrl);player.setAttribute('aria-label','مشغّل الصوت: '+track.title);
      const hint=document.createElement('p');hint.className='zad-library-note';hint.textContent=track.audioUrl.includes('files.faqieh.com')?'تشغيل مباشر من ملف الصوت الذي يقدمه مشغّل فقيه لخدمة فتاوى الفليج. لا تنزيل أو إعادة استضافة، وحقوق التسجيل محفوظة لأصحابها؛ لم نجد تصريحاً صريحاً بإعادة تضمينه في تطبيق آخر، لذلك يبقى الربط تجريبياً على هذا الفرع ولا يُنشر قبل تأكيد الإذن. يتطلب اتصالاً بالإنترنت.':'تشغيل مباشر من خادم أرشيف نداء الإسلام الأصلي؛ لا تنزيل أو تخزين داخل التطبيق. الموقع يعرض رابط تشغيل عاماً، لكن لم نعثر على تصريح مستقل لإعادة تضمينه في تطبيق آخر؛ لذلك يبقى الربط تجريبياً على هذا الفرع ولا يُنشر قبل حسم الإذن. يتطلب اتصالاً بالإنترنت.';
