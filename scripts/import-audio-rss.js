@@ -71,13 +71,17 @@ async function verifyAudioUrl(track, fetchImpl = fetch) {
     return { ...track, verified: false, verification: error.name === 'AbortError' ? 'timeout' : 'request-failed' };
   } finally { clearTimeout(timer); }
 }
-async function fetchFeedWithRetry() {
+function isPermanentDnsFailure(error) {
+  const code = error && ((error.cause && error.cause.code) || error.code);
+  return ['ENOTFOUND', 'EAI_NONAME', 'ERR_NAME_NOT_RESOLVED'].includes(code);
+}
+async function fetchFeedWithRetry(fetchImpl = fetch, wait = ms => new Promise(resolve => setTimeout(resolve, ms))) {
   let lastError;
   for (let attempt = 1; attempt <= 3; attempt += 1) {
     const controller = new AbortController();
     const timer = setTimeout(() => controller.abort(), 20000);
     try {
-      const response = await fetch(FEED_URL, {
+      const response = await fetchImpl(FEED_URL, {
         headers: { Accept: 'application/rss+xml, application/xml, text/xml' },
         signal: controller.signal
       });
@@ -85,7 +89,9 @@ async function fetchFeedWithRetry() {
       return await response.text();
     } catch (error) {
       lastError = error;
-      if (attempt < 3) await new Promise(resolve => setTimeout(resolve, attempt * 2000));
+      if (error && typeof error === 'object') error.attempts = attempt;
+      if (isPermanentDnsFailure(error)) break;
+      if (attempt < 3) await wait(attempt * 2000);
     } finally {
       clearTimeout(timer);
     }
@@ -101,7 +107,7 @@ async function main() {
       source: FEED_URL,
       checkedAt: new Date().toISOString(),
       status: 'source_unreachable',
-      attempts: 3,
+      attempts: error.attempts || 3,
       error: error.name === 'AbortError' ? 'connection_timeout' : 'network_fetch_failed',
       message: String(error.message || error).slice(0, 240),
       cause: error.cause ? {
@@ -114,7 +120,8 @@ async function main() {
       note: 'No claim is made about feed contents; no audio items were imported.'
     };
     fs.writeFileSync(path.resolve(process.cwd(), 'audio-rss-fetch-status.json'), JSON.stringify(diagnostic, null, 2) + '\n');
-    console.error('SOURCE_UNREACHABLE: retried 3 times; diagnostic report written.');
+    const errorCode = error.cause && error.cause.code || error.code || 'network-error';
+    console.error('SOURCE_UNREACHABLE: ' + errorCode + '; stopped after ' + (error.attempts || 3) + ' attempt(s); diagnostic report written.');
     process.exitCode = 2;
     return;
   }
@@ -133,4 +140,4 @@ async function main() {
   if (!catalog.verifiedCount) process.exitCode = 2;
 }
 if (require.main === module) main().catch(error => { console.error(error.message); process.exitCode = 1; });
-module.exports = { parseRss, verifyAudioUrl };
+module.exports = { parseRss, verifyAudioUrl, fetchFeedWithRetry };
