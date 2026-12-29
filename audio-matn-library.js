@@ -81,7 +81,7 @@
   if(!matnList)return;
   const q=normalizeSearchText(matnSearch?.value),cat=matnFilter?.value||'الكل',saved=readSaved();
   matnList.replaceChildren();
-  matnItems.filter(x=>(!q||[x.name,x.category,x.sourceLabel].some(value=>normalizeSearchText(value).includes(q)))&&(cat==='الكل'||x.category===cat)).forEach(x=>{
+  matnItems.filter(x=>(!q||[x.name,x.category,x.sourceLabel].some(value=>normalizeSearchText(value).includes(q)))&&(cat==='الكل'||(cat==='saved'?saved.includes(x.name):x.category===cat))).forEach(x=>{
    const row=document.createElement('article');row.className='zad-matn-item';
    const info=document.createElement('div'),title=document.createElement('strong'),category=document.createElement('span'),source=document.createElement('span'),actions=document.createElement('div'),button=document.createElement('button');
    title.textContent=x.name;category.textContent=x.category;category.className='zad-matn-category';
