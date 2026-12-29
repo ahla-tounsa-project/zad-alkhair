@@ -258,12 +258,12 @@ assert.equal(huwayniTelegramWidget.attributes['data-telegram-post'],'Alheweny/58
 assert.equal(huwayniTelegramWidget.attributes['data-width'],'100%','Telegram player fills the mobile app content width');
 assert.equal(huwayniTelegramWidget.attributes['data-userpic'],'false','Telegram embed avoids unnecessary profile imagery');
 assert.equal(huwayniNodes.filter(node=>node.tagName==='AUDIO').length,0,'Telegram post is embedded through the official widget without extracting or hotlinking its media file');
-assert.ok(huwayniNodes.some(node=>node.tagName==='P'&&/مشغّل Telegram الرسمي/.test(node.textContent)),'the UI identifies the official Telegram playback route');
+assert.ok(huwayniNodes.some(node=>node.tagName==='P'&&/المشغّل الصوتي الأصلي داخل زاد الخير/.test(node.textContent)),'the UI identifies Telegram playback as an in-app player without an outbound link');
 const huwayniPlayerHint=huwayniNodes.find(node=>node.tagName==='P'&&node.textContent.includes('يتطلب اتصالاً بالإنترنت'));
 assert.ok(huwayniPlayerHint,'YouTube playback clearly states that an internet connection is required');
 assert.equal(typeof huwayniPlayers[0].listeners.error,'function','YouTube iframe has an error handler for failed player loads');
 huwayniPlayers[0].listeners.error();
-assert.match(huwayniPlayerHint.textContent,/تعذر تحميل مشغّل YouTube/,'YouTube player load errors display a recoverable source-page fallback');
+assert.match(huwayniPlayerHint.textContent,/تعذر تحميل مشغّل التسجيل داخل التطبيق/,'YouTube player load errors display an in-app retry message instead of an external link');
 window.dispatchEvent('offline');
 assert.match(huwayniPlayerHint.textContent,/انقطع اتصال الإنترنت/,'active YouTube players explain that playback cannot continue offline');
 window.dispatchEvent('online');
