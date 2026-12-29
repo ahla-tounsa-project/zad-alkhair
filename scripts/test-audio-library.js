@@ -81,6 +81,8 @@ assert.match(source, /t\.me\/Alheweny\/58862/,'a specific official Huwaini media
 assert.match(source, /t\.me\/Alheweny\/58863/,'a second specific official Huwaini media post is indexed');
 assert.match(source, /t\.me\/Alheweny\/58864/,'the identified official Huwaini clip is indexed with its subject');
 assert.match(source, /t\.me\/s\/abdulazizatarefe/,'Abdulaziz al-Turaifi official audio posts are indexed');
+assert.match(source, /t\.me\/abdulazizatarefe\/12735/,'a specific official Turaifi audio post with a 4:56 duration is indexed');
+assert.match(source, /ظهور الزنا والتعري في النساء/,'the official Turaifi audio post is indexed with its published title');
 assert.ok(source.includes('https://www.youtube.com/@Dr.Mahmoud_Shaban'),'Mahmoud Shaaban verified official YouTube channel is indexed instead of the known unofficial Telegram channel');
 assert.match(source, /أرشيف نداء الإيمان — فهرس خارجي لمحاضراته/,'Abbas Battawi third-party archive is clearly labeled as external rather than official');
 assert.equal(elements['zad-matn-list'].children.length, 11, 'all eleven matn records render');
