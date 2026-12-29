@@ -86,6 +86,21 @@ assert.match(elements['zad-matn-list'].children[0].children[0].children[2].textC
   'matn cards show source provenance');
 assert.equal(elements['zad-matn-list'].children[0].children[1].children[1].textContent, 'قراءة النص في المصدر',
   'matn source action is clearly labelled as reading');
+const firstMatnRow = elements['zad-matn-list'].children[0];
+const readerToggle = firstMatnRow.children[1].children[1];
+readerToggle.click();
+const readerPanel = firstMatnRow.children[2];
+assert.equal(readerPanel.hidden, false, 'embedded reader opens on explicit user action');
+const readerFrame = readerPanel.children[1];
+assert.equal(readerFrame.tagName, 'IFRAME', 'reader uses an embedded original source, not copied text');
+assert.equal(readerFrame.src, 'https://islamhouse.com/ar/books/2842662/', 'reader uses the indexed official source URL');
+assert.equal(readerFrame.attributes.sandbox, 'allow-scripts allow-forms', 'external content is sandboxed without top-navigation permission');
+assert.equal(readerFrame.loading, 'lazy', 'external reader loads only after user action');
+assert.equal(readerFrame.referrerPolicy, 'no-referrer', 'reader does not send the app page URL as referrer');
+assert.equal(readerToggle.attributes['aria-expanded'], 'true', 'reader toggle exposes expanded state accessibly');
+readerToggle.click();
+assert.equal(readerPanel.hidden, true, 'reader can be closed without losing bookmarks');
+
 elements['zad-matn-filter'].value = 'اللغة';
 elements['zad-matn-filter'].listeners.change();
 assert.equal(elements['zad-matn-list'].children.length, 2,
