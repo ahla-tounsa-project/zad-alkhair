@@ -118,7 +118,20 @@
     const item=document.createElement('article');item.className='zad-library-card';
     const name=document.createElement('strong');name.textContent=track.title;
     const meta=document.createElement('p');meta.textContent=track.series+' • '+track.duration;item.append(name,meta);
-    if(track.mode==='external'){
+    if(track.redcircleEmbedUrl){
+     const embedUrl=safeRedCircleEmbedUrl(track.redcircleEmbedUrl);
+     const player=document.createElement('iframe');
+     player.src=embedUrl;player.title='مشغّل الناشر الأصلي RedCircle: '+track.title;player.loading='lazy';player.referrerPolicy='strict-origin-when-cross-origin';
+     player.setAttribute('width','100%');player.setAttribute('height','180');player.setAttribute('frameborder','0');player.setAttribute('allow','autoplay');
+     const hint=document.createElement('p');hint.className='zad-library-note';hint.textContent='الاستماع من مشغّل الناشر الأصلي RedCircle مباشرة. لا نقوم بتنزيل التسجيل أو إعادة استضافته؛ يتطلب اتصالاً بالإنترنت.';
+     const retry=document.createElement('button');retry.type='button';retry.textContent='إعادة تحميل مشغّل الصوت';
+     player.addEventListener('error',()=>{hint.textContent='تعذر تحميل مشغّل RedCircle. تحقق من الاتصال ثم اضغط إعادة تحميل مشغّل الصوت.';});
+     const onOffline=()=>{hint.textContent='انقطع اتصال الإنترنت؛ مشغّل RedCircle يحتاج إلى الاتصال. أعد المحاولة بعد عودة الإنترنت.';};
+     const onOnline=()=>{hint.textContent='عاد الاتصال بالإنترنت؛ اضغط تشغيل داخل مشغّل RedCircle أو أعد تحميله إذا لزم.';};
+     window.addEventListener('offline',onOffline);window.addEventListener('online',onOnline);activeAudioNetworkListeners.push(['offline',onOffline],['online',onOnline]);if(typeof navigator!=='undefined'&&navigator.onLine===false)onOffline();
+     retry.addEventListener('click',()=>{player.src=embedUrl;hint.textContent='أُعيد تحميل مشغّل RedCircle. اضغط تشغيل للاستماع من المصدر الأصلي.';});
+     item.append(player,hint,retry);
+    }else if(track.mode==='external'){
      const hint=document.createElement('p');hint.className='zad-library-note';hint.textContent='التشغيل داخل زاد الخير غير متاح لهذه المادة حالياً؛ يمكنك فتح صفحة المصدر الأصلي من الرابط أدناه. لن ننزّل التسجيل أو نعيد استضافته.';
      if(track.liveRadio===true){
       hint.textContent='هذا بث إذاعي مستمر من الموقع الرسمي. صفحة المؤسسة تحتوي مشغّل الصوت الأصلي، لكن لم نثبت تشغيل البث داخل زاد الخير؛ يمكنك فتح الإذاعة الأصلية عبر الرابط أدناه.';
