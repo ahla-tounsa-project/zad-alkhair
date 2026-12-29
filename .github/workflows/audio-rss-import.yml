@@ -30,11 +30,14 @@ jobs:
         run: node scripts/test-audio-rss.js
       - name: Import official audio feed and verify enclosure URLs
         run: node scripts/import-audio-rss.js
+      - name: Compare public DNS resolvers for source domain
+        if: always()
+        run: node scripts/diagnose-audio-dns.js
       - name: Upload verified audio catalog or connectivity diagnostic
         if: always()
         uses: actions/upload-artifact@v4
         with:
           name: zad-alkhair-verified-audio-catalog
-          path: audio-rss-*.json
+          path: |\n            audio-rss-*.json\n            audio-dns-diagnostic.json
           if-no-files-found: error
           retention-days: 7
