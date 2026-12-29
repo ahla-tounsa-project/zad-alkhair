@@ -304,6 +304,7 @@ assert.equal(khalidDirectAudio[0].preload,'none','the native audio player does n
 assert.equal(typeof khalidDirectAudio[0].listeners.error,'function','direct audio playback exposes a recoverable error message');
 assert.equal(typeof khalidDirectAudio[0].listeners.playing,'function','direct audio playback reports when the stream starts');
 assert.ok(khalidNodes.some(node=>/خدمة فتاوى الفليج الرسمية/.test(node.textContent)),'the direct stream is attributed to the official Faqieh service');
+assert.ok(khalidNodes.some(node=>/لم نجد تصريحاً صريحاً بإعادة تضمينه/.test(node.textContent)),'the app clearly discloses that third-party embedding permission is not yet confirmed');
 assert.equal(window.listenerCount('offline'),5,'the four YouTube players and the new native audio player register offline handlers');
 assert.equal(window.listenerCount('online'),5,'the four YouTube players and the new native audio player register reconnection handlers');
 
