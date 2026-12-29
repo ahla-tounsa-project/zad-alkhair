@@ -30,7 +30,8 @@ jobs:
         run: node scripts/test-audio-rss.js
       - name: Import official audio feed and verify enclosure URLs
         run: node scripts/import-audio-rss.js
-      - name: Upload verified audio catalog
+      - name: Upload verified audio catalog or connectivity diagnostic
+        if: always()
         uses: actions/upload-artifact@v4
         with:
           name: zad-alkhair-verified-audio-catalog
