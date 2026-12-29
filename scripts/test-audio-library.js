@@ -231,6 +231,9 @@ assert.equal(soundCloudPlayers.length, 0, 'SoundCloud content is not embedded wh
 const samirYoutubePlayers=all.filter(node=>node.tagName==='IFRAME'&&node.src.startsWith('https://www.youtube.com/embed/'));
 assert.equal(samirYoutubePlayers.length,4,'four verified Samir Mustafa official YouTube videos render with the official in-app player');
 assert.ok(samirYoutubePlayers.every(node=>node.loading==='lazy'),'Samir YouTube players are lazy-loaded');
+const samirTelegramWidget=all.find(node=>node.tagName==='SCRIPT'&&node.src==='https://telegram.org/js/telegram-widget.js?22'&&node.attributes['data-telegram-post']==='sh_samirmostafa/17377');
+assert.ok(samirTelegramWidget,'the official Samir Mustafa Telegram audio sample is embedded through Telegram official widget');
+assert.equal(samirTelegramWidget.attributes['data-width'],'100%','Samir Telegram embed fills the mobile content width');
 assert.equal(all.filter(node => node.tagName === 'A' && node.href.includes('soundcloud.com/shsamirmostafa/')).length, 4,
   'all four SoundCloud tracks remain accessible through their original source pages');
 assert.ok(all.some(node => /شروط SoundCloud تقيّد تجميع محتواه/.test(node.textContent)),
