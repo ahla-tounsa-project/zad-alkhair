@@ -65,6 +65,10 @@ assert.equal(window.zadAudioRecordingCounts.find(x=>x.id==='abdulaziz-al-turaifi
 assert.ok(source.includes('https://islam-call.com/lesson/3886/'));
 assert.ok(source.includes('https://salafroad.com/شرح-كشف-الشبهات-للشيخ-خالد-الفليج/'));
 assert.ok(fs.readFileSync('scripts/check-audio-streams.js', 'utf8').includes('hasAttribution'), 'automated source check must validate lecturer attribution as well as audio availability');
+const sourceVerifier = fs.readFileSync('scripts/check-audio-streams.js', 'utf8');
+assert.ok(sourceVerifier.includes('response.url || recording.pageUrl'), 'source verifier must inspect the final destination after redirects');
+assert.ok(sourceVerifier.includes('finalUrl.protocol !== \'https:\''), 'source verifier must reject HTTPS-to-HTTP redirect downgrades');
+assert.ok(sourceVerifier.includes('!allowedFinalHost'), 'source verifier must reject redirects outside the reviewed source domains');
 assert.ok(fs.readFileSync('scripts/check-audio-streams.js', 'utf8').includes('SKIP 403 Islamweb restricts automated GitHub runner'), 'anti-bot 403 must be reported as a skipped automated check, not a broken recording');
 assert.ok(fs.readFileSync('scripts/check-audio-streams.js', 'utf8').includes('let skipped = 0;'), 'source verifier must report pages blocked to CI separately from verified pages');
 assert.ok(source.includes('307 مواد صوتية'));
