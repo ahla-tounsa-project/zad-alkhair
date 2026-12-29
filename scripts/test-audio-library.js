@@ -117,7 +117,7 @@ assert.equal([...source.matchAll(/audioUrl:'([^']+)'/g)].length,3,'two Abbas Bat
 assert.match(source,/audioUrl:'https:\/\/www\.islam-call\.com\/audio\/series\/3886\/alamwat-1\.mp3'/,'first Abbas stream points to the original Islam Call MP3 endpoint');
 assert.match(source,/audioUrl:'https:\/\/www\.islam-call\.com\/audio\/series\/4337\/kasswaebrlbadalmwta\.mp3'/,'second Abbas stream points to the original Islam Call MP3 endpoint');
 assert.match(source,/function safeAudioUrl\(value\)[\s\S]*files\.faqieh\.com[\s\S]*ojsa665a56gzzht65sqodnqm9uny/,'direct audio streaming is restricted to exact reviewed Islam Call and Faqieh endpoints');
-assert.equal([...source.matchAll(/externalOnly:true/g)].length,3,'three identity-matched Islamweb archives are linked externally only; no uncertain author match is included');
+assert.equal([...source.matchAll(/externalOnly:true/g)].length,5,'three identity-matched Islamweb archives are linked externally only, with their two existing source-index references retained');
 assert.doesNotMatch(source,/audio\/lectures\/1074/,'a different speaker named Samir Mustafa Faraj is not misattributed to Sheikh Samir Mustafa');
 assert.match(source,/audio\/lectures\/452/,'Abu Ishaq Al-Huwaini archive is linked as an external-only source');
 assert.match(source,/audio\/lectures\/2102/,'Abdulaziz Al-Turaifi archive is linked as an external-only source');
