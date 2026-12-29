@@ -84,7 +84,12 @@ assert.match(source, /t\.me\/s\/abdulazizatarefe/,'Abdulaziz al-Turaifi official
 assert.match(source, /t\.me\/abdulazizatarefe\/12735/,'a specific official Turaifi audio post with a 4:56 duration is indexed');
 assert.match(source, /ظهور الزنا والتعري في النساء/,'the official Turaifi audio post is indexed with its published title');
 assert.ok(source.includes('https://www.youtube.com/@Dr.Mahmoud_Shaban'),'Mahmoud Shaaban verified official YouTube channel is indexed instead of the known unofficial Telegram channel');
-assert.match(source, /أرشيف نداء الإيمان — فهرس خارجي لمحاضراته/,'Abbas Battawi third-party archive is clearly labeled as external rather than official');
+assert.match(source, /youtube\.com\/watch\?v=ByT2Xa1TgRY/,'a specific lecture from Mahmoud Shaaban verified channel is indexed');
+assert.match(source, /youtube\.com\/watch\?v=vekGK6HA048/,'a second specific lecture from Mahmoud Shaaban verified channel is indexed');
+assert.match(source, /أرشيف نداء الإسلام — صفحة المحاضر/,'Abbas Battawi source archive is clearly attributed to Islam Call rather than an official channel');
+assert.match(source, /lesson\/3886\/okft-maa-mghsl-lamot/,'Abbas Battawi first specific audio page is indexed with source provenance');
+assert.match(source, /lesson\/4337\/kss-o-aabr-lbaad-lmot/,'Abbas Battawi second specific audio page is indexed with source provenance');
+assert.match(source, /youtube\.com\/watch\?v=Bh291WAniv0/,'Khalid Al-Fulaij official-service lesson is indexed as an external source link');
 assert.equal(elements['zad-matn-list'].children.length, 11, 'all eleven matn records render');
 assert.deepEqual(elements['zad-matn-filter'].children.map(option=>option.value),
   ['الكل','التجويد','الحديث','العقيدة','الفقه','اللغة','saved'],
