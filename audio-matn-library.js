@@ -172,7 +172,7 @@
    const list=document.createElement('div');list.className='zad-library-links';
    scholar.sources.forEach(source=>{const label=document.createElement('p');label.textContent='المصدر: '+source.label+' — محفوظ للتوثيق ولا يفتح موقعاً من شاشة الاستماع.';list.append(label);});
    if(scholar.sources.some(source=>source.externalOnly)){
-    const rightsNote=document.createElement('p');rightsNote.className='zad-library-note';rightsNote.textContent='أرشيف إسلام ويب يُفتح على موقعه فقط. شروطه تقصر تنزيل المحتوى على الاستخدام الشخصي غير التجاري وتمنع إعادة عرضه أو نشره علناً دون موافقة كتابية؛ لذلك لا نضمّن ملفاته داخل التطبيق.';section.append(rightsNote);
+    const rightsNote=document.createElement('p');rightsNote.className='zad-library-note';rightsNote.textContent='إسلام ويب يذكر أن المواد الصوتية المرفوعة لديه نُشرت بإذن منتجيها، لكن شروط الموقع تمنع نسخ محتواه أو إعادة نشره أو عرضه أو نقله لأغراض عامة دون موافقة كتابية مسبقة؛ لذلك نفتح مشغّل الموقع الأصلي فقط ولا نضمّن ملفاته داخل زاد الخير.';section.append(rightsNote);
    }
    section.append(list);
   }else{
