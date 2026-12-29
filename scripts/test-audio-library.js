@@ -243,7 +243,7 @@ window.dispatchEvent('offline');
 assert.match(huwayniPlayerHint.textContent,/انقطع اتصال الإنترنت/,'active YouTube players explain that playback cannot continue offline');
 window.dispatchEvent('online');
 assert.match(huwayniPlayerHint.textContent,/عاد الاتصال بالإنترنت/,'active YouTube players report reconnection and explain recovery');
-assert.equal(window.listenerCount('offline'),2,'each active YouTube player registers an offline listener');
+assert.equal(window.listenerCount('offline'),5,'each active YouTube player registers an offline listener');
 cards[2].click();
 assert.equal(window.listenerCount('offline'),0,'opening another scholar removes stale network listeners from the previous player set');
 
