@@ -80,6 +80,9 @@ assert.match(source, /t\.me\/s\/Alheweny/,'Abu Ishaq al-Huwaini official Telegra
 assert.match(source, /t\.me\/Alheweny\/58862/,'a specific official Huwaini media post with a displayed duration is indexed');
 assert.match(source, /t\.me\/Alheweny\/58863/,'a second specific official Huwaini media post is indexed');
 assert.match(source, /t\.me\/Alheweny\/58864/,'the identified official Huwaini clip is indexed with its subject');
+assert.match(source, /youtube-nocookie\.com\/embed\//,'official YouTube lectures use the privacy-enhanced embedded player');
+assert.match(source, /youtubeId:'2OzTojifo78'/,'a full-length lecture is indexed from the official Huwaini Artist Channel');
+assert.match(source, /youtubeId:'Iz1Eh7k-q94'/,'a second full-length Huwaini lecture is indexed from the official channel');
 assert.match(source, /t\.me\/s\/abdulazizatarefe/,'Abdulaziz al-Turaifi official audio posts are indexed');
 assert.match(source, /t\.me\/abdulazizatarefe\/12735/,'a specific official Turaifi audio post with a 4:56 duration is indexed');
 assert.match(source, /ظهور الزنا والتعري في النساء/,'the official Turaifi audio post is indexed with its published title');
@@ -92,7 +95,9 @@ assert.match(source, /lesson\/4337\/kss-o-aabr-lbaad-lmot/,'Abbas Battawi second
 assert.match(source, /audio\/series\/3886\/alamwat-1\.mp3/,'the Abbas Battawi first recording has a direct HTTPS MP3 source');
 assert.match(source, /audio\/series\/4337\/kasswaebrlbadalmwta\.mp3/,'the Abbas Battawi second recording has a direct HTTPS MP3 source');
 assert.match(source, /تعذر تحميل الصوت\. تحقق من اتصال الإنترنت/,'direct audio player reports a recoverable network or media-loading error');
-assert.match(source, /youtube\.com\/watch\?v=Bh291WAniv0/,'Khalid Al-Fulaij official-service lesson is indexed as an external source link');
+assert.match(source, /youtubeId:'OPlhZ-Ql0gM'/,'Khalid Al-Fulaij latest lecture from his official YouTube channel is indexed for in-app playback');
+assert.match(source, /youtubeId:'ELJRGg7iJgg'/,'Khalid Al-Fulaij second verified lecture is indexed');
+assert.match(source, /youtubeId:'7kMwRhh9ivU'/,'Khalid Al-Fulaij third verified lecture is indexed');
 assert.equal(elements['zad-matn-list'].children.length, 11, 'all eleven matn records render');
 assert.deepEqual(elements['zad-matn-filter'].children.map(option=>option.value),
   ['الكل','التجويد','الحديث','العقيدة','الفقه','اللغة','saved'],
@@ -204,6 +209,30 @@ assert.ok(soundCloudPlayers.every(node => node.loading === 'lazy'),
   'audio players are lazy-loaded to avoid unnecessary network use');
 assert.equal(all.filter(node => node.tagName === 'AUDIO').length, 0,
   'no HTML5 audio element is shown for tracks without a verified direct audio URL');
+
+cards[1].click();
+const huwayniDetail=elements['zad-audio-detail'];
+const huwayniNodes=[];
+function walkHuwayni(node){huwayniNodes.push(node);for(const child of node.children||[])walkHuwayni(child);}
+walkHuwayni(huwayniDetail);
+const huwayniPlayers=huwayniNodes.filter(node=>node.tagName==='IFRAME'&&node.src.startsWith('https://www.youtube-nocookie.com/embed/'));
+assert.equal(huwayniPlayers.length,5,'five full lectures from the official Huwaini YouTube channel render in-app players');
+assert.ok(huwayniPlayers.every(node=>node.loading==='lazy'),'YouTube embeds are lazy-loaded to limit network use');
+assert.ok(huwayniPlayers.every(node=>node.src.includes('?playsinline=1&rel=0')),'YouTube embeds use inline playback and disable unrelated recommendations');
+
+cards[2].click();
+const mahmoudDetail=elements['zad-audio-detail'];
+const mahmoudNodes=[];
+function walkMahmoud(node){mahmoudNodes.push(node);for(const child of node.children||[])walkMahmoud(child);}
+walkMahmoud(mahmoudDetail);
+assert.equal(mahmoudNodes.filter(node=>node.tagName==='IFRAME'&&node.src.startsWith('https://www.youtube-nocookie.com/embed/')).length,2,'both verified Mahmoud Shaaban videos render in-app players');
+
+cards[4].click();
+const khalidDetail=elements['zad-audio-detail'];
+const khalidNodes=[];
+function walkKhalid(node){khalidNodes.push(node);for(const child of node.children||[])walkKhalid(child);}
+walkKhalid(khalidDetail);
+assert.equal(khalidNodes.filter(node=>node.tagName==='IFRAME'&&node.src.startsWith('https://www.youtube-nocookie.com/embed/')).length,4,'four verified Khalid Al-Fulaij lessons render in-app players');
 
 cards[5].click();
 const abbasDetail = elements['zad-audio-detail'];
