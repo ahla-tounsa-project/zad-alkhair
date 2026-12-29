@@ -312,7 +312,7 @@ assert.equal(window.listenerCount('online'),0,'external-only recordings do not r
 assert.ok(abbasNodes.some(node=>node.tagName==='P'&&/لا يتوفر لهذه المادة حالياً بث مباشر/.test(node.textContent)),'Abbas recordings without verified embed permission stay unavailable inside the app without outbound navigation');
 assert.equal(abbasNodes.filter(node=>node.tagName==='A').length,0,'Abbas audio cards expose no external links');
 assert.match(source,/mode:'external'/,'source data explicitly marks rights-unverified tracks as external-only');
-assert.ok(all.some(node=>node.tagName==='P'&&/المصدر: أرشيف إسلام ويب الخارجي/.test(node.textContent)),'Islamweb archive attribution remains visible as non-clickable source metadata');
+assert.ok(abbasNodes.some(node=>node.tagName==='P'&&/أرشيف إسلام ويب يُفتح على موقعه فقط/.test(node.textContent)),'Islamweb archive attribution and rights restriction remain visible as non-clickable source metadata');
 assert.equal(all.filter(node=>node.tagName==='A'&&(/\/lesson\/(?:3886|4337)\//.test(node.href)||/samirmoustafa\.com\/audio/.test(node.href))).length,0,
   'audio library source pages are not clickable from the listening interface');
 assert.equal(all.some(node=>/لا نفتح رابطاً أو موقعاً خارج التطبيق/.test(node.textContent)),true,
