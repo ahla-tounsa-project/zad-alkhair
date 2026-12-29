@@ -187,7 +187,7 @@ assert.ok(soundCloudPlayers.every(node => node.src.startsWith('https://w.soundcl
   'embedded players use the official SoundCloud widget host');
 assert.ok(soundCloudPlayers.every(node => node.src.includes('soundcloud.com%2Fshsamirmostafa%2F')),
   'each embedded player is restricted to the official scholar profile');
-assert.ok(soundCloudPlayers.every(node => node.attributes.loading === 'lazy'),
+assert.ok(soundCloudPlayers.every(node => node.loading === 'lazy'),
   'audio players are lazy-loaded to avoid unnecessary network use');
 assert.equal(all.filter(node => node.tagName === 'AUDIO').length, 0,
   'no HTML5 audio element is shown for tracks without a verified direct audio URL');
