@@ -1,0 +1,216 @@
+name: Zad Alkhair Android APK - Build Only
+
+on:
+  pull_request:
+    branches: ["main"]
+    paths:
+      - "icon.svg"
+      - "index.html"
+      - "manifest.webmanifest"
+      - "package.json"
+      - "package-lock.json"
+      - "scripts/install-android-adhan.py"
+      - "scripts/set-android-version.py"
+      - ".github/workflows/android-apk-build-only.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Set up Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+      - name: Install dependencies
+        run: npm install --no-audit --no-fund
+      - name: Build web app
+        run: npm run build:web
+      - name: Generate and sync Android project
+        run: |
+          npx cap add android
+          npx cap sync android
+      - name: Set Android version
+        env:
+          ZAD_VERSION_CODE: ${{ github.run_number }}
+          ZAD_VERSION_NAME: 1.0.${{ github.run_number }}
+        run: python3 scripts/set-android-version.py
+      - name: Apply black and gold launcher icon
+        run: |
+          python3 -m pip install --quiet cairosvg pillow
+          python3 - <<'PY'
+          from pathlib import Path
+          import cairosvg
+          from PIL import Image
+          source = Path("icon.svg")
+          if not source.exists():
+              raise SystemExit("icon.svg is missing")
+          rendered = Path("/tmp/zad-icon.png")
+          cairosvg.svg2png(url=str(source), write_to=str(rendered), output_width=512, output_height=512)
+          image = Image.open(rendered).convert("RGBA")
+          root = Path("android/app/src/main/res")
+          for folder, size in {
+              "mipmap-mdpi": 48, "mipmap-hdpi": 72, "mipmap-xhdpi": 96,
+              "mipmap-xxhdpi": 144, "mipmap-xxxhdpi": 192
+          }.items():
+              target = root / folder
+              target.mkdir(parents=True, exist_ok=True)
+              icon = image.resize((size, size), Image.Resampling.LANCZOS)
+              icon.save(target / "ic_launcher.png", optimize=True)
+              icon.save(target / "ic_launcher_round.png", optimize=True)
+          adaptive = root / "mipmap-anydpi-v26"
+          for name in ("ic_launcher.xml", "ic_launcher_round.xml"):
+              p = adaptive / name
+              if p.exists():
+                  p.unlink()
+          print("Black/gold launcher icons generated.")
+          PY
+      - name: Install audio tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg
+          ffmpeg -version | head -n 1
+      - name: Install native adhan service
+        run: python3 scripts/install-android-adhan.py
+      - name: Build installable debug APK
+        run: |
+          cd android
+          ./gradlew assembleDebug --no-daemon
+      - name: Upload test APK (not a public release)
+        uses: actions/upload-artifact@v4
+        with:
+          name: zad-alkhair-android-debug-test
+          path: android/app/build/outputs/apk/debug/app-debug.apk
+          if-no-files-found: error
+          retention-days: 14
+
+      - name: Check release signing secrets
+        id: signing_check
+        env:
+          ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          ANDROID_KEYSTORE_TYPE: ${{ env.ANDROID_KEYSTORE_TYPE }}
+          ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+        run: |
+          if [ -n "$ANDROID_KEYSTORE_BASE64" ] && [ -n "$ANDROID_KEYSTORE_PASSWORD" ] && [ -n "$ANDROID_KEY_ALIAS" ] && [ -n "$ANDROID_KEY_PASSWORD" ]; then
+            echo "enabled=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "enabled=false" >> "$GITHUB_OUTPUT"
+            echo "::error::One or more Android signing secrets are missing."
+            exit 1
+          fi
+      - name: Decode and validate existing release keystore
+        env:
+          ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+          ANDROID_KEYSTORE_PATH: ${{ github.workspace }}/android/app/zad-alkhair-release.keystore
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import base64, io, os, re, zipfile
+          from pathlib import Path
+          raw = os.environ["ANDROID_KEYSTORE_BASE64"].strip()
+          raw = re.sub(r"^data:[^,]*;base64,", "", raw, flags=re.I)
+          raw = re.sub(r"\\s+", "", raw).replace("-", "+").replace("_", "/")
+          raw = re.sub(r"[^A-Za-z0-9+/]", "", raw)
+          if len(raw) % 4 == 1:
+              raise SystemExit("Signing keystore data has an invalid Base64 length; check the existing GitHub secret.")
+          data = base64.b64decode(raw + "=" * ((4-len(raw)%4)%4), validate=True)
+          if data.startswith(b"PK\\x03\\x04"):
+              with zipfile.ZipFile(io.BytesIO(data)) as archive:
+                  candidates = [n for n in archive.namelist() if n.lower().endswith((".jks", ".keystore", ".p12", ".pfx"))]
+                  if not candidates:
+                      raise SystemExit("The decoded archive contains no recognized keystore file.")
+                  data = archive.read(candidates[0])
+          if len(data) < 100:
+              raise SystemExit("Decoded signing keystore is unexpectedly small.")
+          if data.startswith(bytes.fromhex("feedfeed")):
+              store_type = "JKS"
+          elif data.startswith(b"0"):
+              store_type = "PKCS12"
+          else:
+              raise SystemExit("The existing GitHub secret does not decode to a recognized JKS/PKCS12 keystore. No secret values were displayed.")
+          Path(os.environ["ANDROID_KEYSTORE_PATH"]).write_bytes(data)
+          Path("/tmp/zad-keystore-type").write_text(store_type, encoding="ascii")
+          print(f"Existing keystore decoded ({store_type}); secret contents were not printed.")
+          PY
+          export ANDROID_KEYSTORE_TYPE="$(cat /tmp/zad-keystore-type)"
+          echo "ANDROID_KEYSTORE_TYPE=$ANDROID_KEYSTORE_TYPE" >> "$GITHUB_ENV"
+          keytool -list -storetype "$ANDROID_KEYSTORE_TYPE" -keystore "$ANDROID_KEYSTORE_PATH" -storepass "$ANDROID_KEYSTORE_PASSWORD" -alias "$ANDROID_KEY_ALIAS"
+      - name: Configure release signing
+        env:
+          ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+          ANDROID_KEYSTORE_PATH: ${{ github.workspace }}/android/app/zad-alkhair-release.keystore
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          p = Path("android/app/build.gradle")
+          s = p.read_text(encoding="utf-8")
+          block = '''
+              signingConfigs {
+                  release {
+                      storeFile file(System.getenv("ANDROID_KEYSTORE_PATH"))
+                      storeType System.getenv("ANDROID_KEYSTORE_TYPE")
+                      storePassword System.getenv("ANDROID_KEYSTORE_PASSWORD")
+                      keyAlias System.getenv("ANDROID_KEY_ALIAS")
+                      keyPassword System.getenv("ANDROID_KEY_PASSWORD")
+                  }
+              }
+          '''
+          if "signingConfigs {" not in s:
+              s = s.replace("android {", "android {\n" + block, 1)
+          if "signingConfig signingConfigs.release" not in s:
+              start = s.index("buildTypes {")
+              pos = s.index("release {", start)
+              s = s[:pos] + s[pos:].replace("release {", "release {\n            signingConfig signingConfigs.release", 1)
+          p.write_text(s, encoding="utf-8")
+          PY
+      - name: Build signed release APK
+        env:
+          ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+          ANDROID_KEYSTORE_PATH: ${{ github.workspace }}/android/app/zad-alkhair-release.keystore
+        run: |
+          cd android
+          ./gradlew assembleRelease --no-daemon
+      - name: Verify APK signature
+        run: |
+          APK="android/app/build/outputs/apk/release/app-release.apk"
+          test -s "$APK"
+          SDK_ROOT="${ANDROID_SDK_ROOT:-${ANDROID_HOME:-}}"
+          if [ -z "$SDK_ROOT" ] || [ ! -d "$SDK_ROOT/build-tools" ]; then
+            echo "::error::Android SDK build-tools directory was not found."
+            exit 1
+          fi
+          APKSIGNER="$(find "$SDK_ROOT/build-tools" -type f -name apksigner | sort -V | tail -n 1)"
+          if [ -z "$APKSIGNER" ]; then
+            echo "::error::apksigner was not found in Android SDK build-tools."
+            exit 1
+          fi
+          "$APKSIGNER" verify --verbose "$APK"
+          echo "Signed APK verified; no public release was created."
+      - name: Upload signed test APK (private workflow artifact only)
+        uses: actions/upload-artifact@v4
+        with:
+          name: zad-alkhair-signed-apk-test
+          path: android/app/build/outputs/apk/release/app-release.apk
+          if-no-files-found: error
+          retention-days: 14
+      - name: Remove temporary signing key
+        if: always()
+        run: rm -f android/app/zad-alkhair-release.keystore
