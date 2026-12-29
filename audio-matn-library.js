@@ -23,7 +23,7 @@
   {name:'رسالة ابن أبي زيد القيرواني',category:'الفقه',sourceUrl:'https://ar.wikisource.org/wiki/ملف:متن_الرسالة_لابن_أبي_زيد_القيرواني.pdf',sourceLabel:'ويكي مصدر — نص تراثي؛ حقوق الطبعة تحتاج تحقق',rightsStatus:'اطلاع عبر المصدر الأصلي فقط؛ لم يثبت إذن نسخ أو إعادة استضافة هذه الطبعة'}
  ];
  const audioGrid=$('zad-audio-scholars'),audioSearch=$('zad-audio-search'),audioNotice=$('zad-audio-notice'),audioDetail=$('zad-audio-detail');
- const matnList=$('zad-matn-list'),matnSearch=$('zad-matn-search'),matnFilter=$('zad-matn-filter'),matnStorageStatus=$('zad-matn-storage-status');
+ const matnList=$('zad-matn-list'),matnSearch=$('zad-matn-search'),matnFilter=$('zad-matn-filter'),matnStorageStatus=$('zad-matn-storage-status'),matnResultStatus=$('zad-matn-result-status');
  const savedKey='zad-library-bookmarks-v1';
  let memorySaved=[],memoryFallbackActive=false,storageAvailable=true;
  const readSaved=()=>{
@@ -109,7 +109,10 @@
   const q=normalizeSearchText(matnSearch?.value),cat=matnFilter?.value||'الكل',saved=readSaved();
   if(matnStorageStatus)matnStorageStatus.textContent=storageAvailable?'':'تعذّر الحفظ الدائم على هذا الجهاز؛ ستبقى اختياراتك محفوظة مؤقتاً خلال هذه الجلسة فقط.';
   matnList.replaceChildren();
-  matnItems.filter(x=>(!q||[x.name,x.category,x.sourceLabel,x.rightsStatus].some(value=>normalizeSearchText(value).includes(q)))&&(cat==='الكل'||(cat==='saved'?saved.includes(x.name):x.category===cat))).forEach(x=>{
+  const filteredMatn=matnItems.filter(x=>(!q||[x.name,x.category,x.sourceLabel,x.sourceUrl,x.rightsStatus].some(value=>normalizeSearchText(value).includes(q)))&&(cat==='الكل'||(cat==='saved'?saved.includes(x.name):x.category===cat)));
+  if(matnResultStatus)matnResultStatus.textContent=filteredMatn.length?'عرض '+filteredMatn.length+' من أصل '+matnItems.length+' متن':'لا توجد نتائج مطابقة. جرّب اسماً أو مجالاً أو اسم المصدر.';
+  if(!filteredMatn.length){const empty=document.createElement('p');empty.className='zad-library-note zad-matn-empty';empty.textContent='لم نعثر على متن يطابق البحث والتصنيف الحاليين.';empty.setAttribute('role','status');matnList.append(empty);return;}
+  filteredMatn.forEach(x=>{
    const row=document.createElement('article');row.className='zad-matn-item';
    const info=document.createElement('div'),title=document.createElement('strong'),category=document.createElement('span'),source=document.createElement('span'),actions=document.createElement('div'),button=document.createElement('button');
    title.textContent=x.name;category.textContent=x.category;category.className='zad-matn-category';
