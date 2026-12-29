@@ -118,14 +118,12 @@
      }else if(track.telegramPost&&track.telegramPost.split('/').length===2&&/^[A-Za-z0-9_]+$/.test(track.telegramPost.split('/')[0])&&Number.isSafeInteger(Number(track.telegramPost.split('/')[1]))&&Number(track.telegramPost.split('/')[1])>0){
       hint.textContent='المصدر الرسمي على Telegram، لكن مشغّل التضمين يعرض رابط المنشور ولا يوفّر تشغيل الملف الصوتي داخل التطبيق. لن نفتح Telegram أو نخرجك من زاد الخير؛ نواصل البحث عن بث مباشر قابل للتشغيل.';
      }else if(track.soundcloudTrackId&&/^\d+$/.test(String(track.soundcloudTrackId))){
-      const embed=document.createElement('iframe');embed.className='zad-soundcloud-audio-embed';embed.src='https://w.soundcloud.com/player/?url='+encodeURIComponent('https://api.soundcloud.com/tracks/'+track.soundcloudTrackId)+'&auto_play=false&hide_related=true&show_comments=false&show_user=true&show_reposts=false&visual=false';embed.title='مشغّل SoundCloud الرسمي: '+track.title;embed.loading='lazy';embed.setAttribute('width','100%');embed.setAttribute('height','166');embed.setAttribute('frameborder','0');embed.setAttribute('allow','autoplay');embed.referrerPolicy='no-referrer';
-      embed.addEventListener('error',()=>{hint.textContent='تعذّر تحميل مشغّل الصوت داخل زاد الخير. تحقق من الاتصال ثم أعد المحاولة.';});
-      item.append(embed);hint.textContent='مشغّل SoundCloud الرسمي داخل زاد الخير؛ لا نفتح الموقع ولا ننزّل أو نعيد استضافة الملف. يتطلب اتصالاً بالإنترنت.';
+      hint.textContent='التسجيل منشور على SoundCloud، لكن شروط المنصة تمنع تجميع محتواها داخل خدمة صوتية مستقلة دون موافقة كتابية مسبقة. لذلك لا نضمّن المشغّل هنا، ونحتفظ بنسبة المصدر فقط.';
      }else{
       hint.textContent='لا يتوفر لهذه المادة حالياً بث مباشر يمكن تشغيله داخل زاد الخير مع التحقق من المصدر وحقوق التضمين. لن نفتح رابطاً أو موقعاً خارج التطبيق.';
      }
      item.append(hint);
-    }else if(track.audioUrl){
+    }else if(track.audioUrl && track.directPlaybackPermissionConfirmed === true){
      const player=document.createElement('audio');player.controls=true;player.preload='none';player.src=safeAudioUrl(track.audioUrl);player.setAttribute('aria-label','مشغّل الصوت: '+track.title);
      const hint=document.createElement('p');hint.className='zad-library-note';hint.textContent=track.audioUrl.includes('files.faqieh.com')?'تشغيل مباشر من ملف الصوت الذي يقدمه مشغّل فقيه لخدمة فتاوى الفليج. لا تنزيل أو إعادة استضافة، وحقوق التسجيل محفوظة لأصحابها؛ لم نجد تصريحاً صريحاً بإعادة تضمينه في تطبيق آخر، لذلك يبقى الربط تجريبياً على هذا الفرع ولا يُنشر قبل تأكيد الإذن. يتطلب اتصالاً بالإنترنت.':'تشغيل مباشر من خادم أرشيف نداء الإسلام الأصلي؛ لا تنزيل أو تخزين داخل التطبيق. الموقع يعرض رابط تشغيل عاماً، لكن لم نعثر على تصريح مستقل لإعادة تضمينه في تطبيق آخر؛ لذلك يبقى الربط تجريبياً على هذا الفرع ولا يُنشر قبل حسم الإذن. يتطلب اتصالاً بالإنترنت.';
      const onOffline=()=>{hint.textContent='انقطع اتصال الإنترنت؛ أوقف أو أعد تشغيل المادة بعد عودة الاتصال.';};
@@ -134,6 +132,8 @@
      player.addEventListener('error',()=>{hint.textContent='تعذر تشغيل الصوت داخل زاد الخير. تحقق من الاتصال ثم أعد المحاولة.';});
      player.addEventListener('playing',()=>{hint.textContent='يعمل التسجيل مباشرة من خادم المصدر الأصلي.';});
      item.append(player,hint);
+    }else if(track.audioUrl){
+     const hint=document.createElement('p');hint.className='zad-library-note';hint.textContent='المصدر الأصلي يوفّر رابطاً صوتياً، لكن لم يثبت إذن تضمينه في تطبيق آخر. لذلك لا نشغّل الملف مباشرة ولا نعيد استضافته قبل الحصول على موافقة واضحة.';item.append(hint);
     }else if(track.youtubeId&&/^[A-Za-z0-9_-]{11}$/.test(track.youtubeId)){
      const player=document.createElement('iframe');player.src='https://www.youtube.com/embed/'+track.youtubeId+'?playsinline=1&rel=0';player.title='مشغّل YouTube الرسمي: '+track.title;player.loading='lazy';player.setAttribute('width','100%');player.setAttribute('height','220');player.setAttribute('frameborder','0');player.setAttribute('allow','accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share');player.setAttribute('allowfullscreen','');
      const hint=document.createElement('p');hint.className='zad-library-note';hint.textContent='يتطلب اتصالاً بالإنترنت. التشغيل من مشغّل YouTube الرسمي؛ لا نقوم بتنزيل الفيديو أو إعادة استضافته. إذا تعذر التحميل، أعد المحاولة بعد التحقق من الاتصال.';
