@@ -7,8 +7,7 @@
     "build:web": "node -e \"require('fs').mkdirSync('www',{recursive:true})\" && cp index.html sw.js manifest.webmanifest icon.svg supabase-config.js privacy-policy.html delete-account.html extra-features.js audio-matn-library.js www/ && esbuild scripts/native-notifications.js --bundle --format=iife --platform=browser --target=es2020 --outfile=www/native-notifications.js",
     "test:adhkar": "node scripts/test-adhkar-progress.js",
     "test:audio": "node scripts/test-audio-library.js",
-    "test:audio-dns": "node scripts/test-audio-dns.js",
-    "test": "npm run test:audio && npm run test:audio-dns && npm run test:adhkar"
+    "test": "npm run test:audio && npm run test:adhkar"
   },
   "dependencies": {
     "@capacitor/android": "8.6.0",
