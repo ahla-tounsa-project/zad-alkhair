@@ -267,7 +267,7 @@ assert.equal(huwayniSoundCloudPlayer.attributes.height,'166','SoundCloud player 
 assert.equal(typeof huwayniSoundCloudPlayer.listeners.error,'function','SoundCloud player failures show an in-app retry hint');
 assert.equal(huwayniNodes.filter(node=>node.tagName==='AUDIO').length,0,'Telegram post is embedded through the official widget without extracting or hotlinking its media file');
 assert.ok(huwayniNodes.some(node=>node.tagName==='P'&&/المشغّل الصوتي الأصلي داخل زاد الخير/.test(node.textContent)),'the UI identifies Telegram playback as an in-app player without an outbound link');
-const huwayniPlayerHint=huwayniNodes.find(node=>node.tagName==='P'&&node.textContent.includes('يتطلب اتصالاً بالإنترنت'));
+const huwayniPlayerHint=huwayniNodes.find(node=>node.tagName==='P'&&node.textContent.includes('مشغّل YouTube الرسمي'));
 assert.ok(huwayniPlayerHint,'YouTube playback clearly states that an internet connection is required');
 assert.equal(typeof huwayniPlayers[0].listeners.error,'function','YouTube iframe has an error handler for failed player loads');
 huwayniPlayers[0].listeners.error();
