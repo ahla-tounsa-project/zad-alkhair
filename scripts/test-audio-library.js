@@ -47,6 +47,8 @@ assert.ok(matnSourceUrls.every(url => url.startsWith('https://')),
 const html = fs.readFileSync('index.html', 'utf8');
 assert.match(html, /<option value="saved">المحفوظة<\/option>/,
   'saved-only filter is present in the actual library controls');
+assert.match(html, /\.zad-matn-item\{display:flex;flex-wrap:wrap;/,
+  'matn row wraps the embedded reader below its metadata and actions');
 assert.match(source, /if\(track\.audioUrl\)/, 'player is conditional on a direct audio URL');
 assert.match(source, /player\.preload='none'/, 'player does not preload large recordings');
 
