@@ -85,6 +85,10 @@ assert.match(source, /t\.me\/s\/abdulazizatarefe/,'Abdulaziz al-Turaifi official
 assert.match(source, /t\.me\/abdulazizatarefe\/12735/,'a specific official Turaifi audio post with a 4:56 duration is indexed');
 assert.match(source, /ظهور الزنا والتعري في النساء/,'the official Turaifi audio post is indexed with its published title');
 assert.ok(source.includes('https://www.youtube.com/@Dr.Mahmoud_Shaban'),'Mahmoud Shaaban verified official YouTube channel is indexed instead of the known unofficial Telegram channel');
+assert.match(source, /youtubeId:'NynTjmmYIlg'/,'a specific Samir Mustafa recording is indexed from the official YouTube channel');
+assert.match(source, /youtubeId:'C5x-iy8BcR0'/,'a full-length Samir Mustafa Seerah lecture is indexed from the official channel');
+assert.match(source, /youtubeId:'k7qnc5U8Jos'/,'a Samir Mustafa tafsir lecture is indexed from the official channel');
+assert.match(source, /youtubeId:'pr-keWOH3yE'/,'a second long Samir Mustafa lecture is indexed from the official channel');
 assert.match(source, /youtube\.com\/watch\?v=ByT2Xa1TgRY/,'a specific lecture from Mahmoud Shaaban verified channel is indexed');
 assert.match(source, /youtube\.com\/watch\?v=vekGK6HA048/,'a second specific lecture from Mahmoud Shaaban verified channel is indexed');
 assert.match(source, /أرشيف نداء الإسلام — صفحة المحاضر/,'Abbas Battawi source archive is clearly attributed to Islam Call rather than an official channel');
@@ -194,8 +198,11 @@ function walk(node) {
   for (const child of node.children || []) walk(child);
 }
 walk(detail);
-const soundCloudPlayers=all.filter(node => node.tagName === 'IFRAME');
+const soundCloudPlayers=all.filter(node => node.tagName === 'IFRAME'&&node.src.startsWith('https://w.soundcloud.com/player/'));
 assert.equal(soundCloudPlayers.length, 0, 'SoundCloud content is not embedded while app-level reuse permission remains unverified');
+const samirYoutubePlayers=all.filter(node=>node.tagName==='IFRAME'&&node.src.startsWith('https://www.youtube.com/embed/'));
+assert.equal(samirYoutubePlayers.length,4,'four verified Samir Mustafa official YouTube videos render with the official in-app player');
+assert.ok(samirYoutubePlayers.every(node=>node.loading==='lazy'),'Samir YouTube players are lazy-loaded');
 assert.equal(all.filter(node => node.tagName === 'A' && node.href.includes('soundcloud.com/shsamirmostafa/')).length, 4,
   'all four SoundCloud tracks remain accessible through their original source pages');
 assert.ok(all.some(node => /شروط SoundCloud تقيّد تجميع محتواه/.test(node.textContent)),
