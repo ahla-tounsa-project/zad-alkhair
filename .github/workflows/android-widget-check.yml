@@ -1,5 +1,7 @@
 name: Zad Android widget build check
 on:
+  push:
+    branches: ["audio-library-source-status-review"]
   pull_request:
     branches: ["main"]
     paths:
