@@ -4,6 +4,7 @@ on:
     branches: ["main"]
     paths:
       - "index.html"
+      - "audio-matn-library.js"
       - "extra-features.js"
       - "scripts/native-notifications.js"
       - "scripts/install-android-adhan.py"
