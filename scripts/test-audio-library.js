@@ -405,7 +405,7 @@ assert.equal(JSON.parse(storage.get('zad-library-bookmarks-v1')).length, 2,
 
 const indexedYouTubeIds = [...source.matchAll(/youtubeId:'([A-Za-z0-9_-]{11})'/g)].map(match => match[1]);
 assert.equal(indexedYouTubeIds.length, 16, 'the current in-app catalogue contains exactly sixteen YouTube-backed recordings');
-assert.equal(new Set(indexedYouTubeIds).size, 15, 'every embedded recording has a unique YouTube ID');
+assert.equal(new Set(indexedYouTubeIds).size, 16, 'every embedded recording has a unique YouTube ID');
 for (const id of indexedYouTubeIds) {
   assert.ok(source.includes('https://www.youtube.com/watch?v=' + id),
     'each embedded YouTube ID has a matching original watch-page URL: ' + id);
