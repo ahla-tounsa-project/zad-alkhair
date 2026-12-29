@@ -103,7 +103,7 @@ assert.match(source, /youtubeId:'Iz1Eh7k-q94'/,'a second full-length Huwaini lec
 assert.match(source, /t\.me\/s\/abdulazizatarefe/,'Abdulaziz al-Turaifi official audio posts are indexed');
 assert.match(source, /t\.me\/abdulazizatarefe\/12735/,'a specific official Turaifi audio post with a 4:56 duration is indexed');
 assert.match(source,/Apple Podcasts يعرض 571 حلقة/,'the Turaifi podcast is attributed to the Al-Manar Al-Hadi project rather than claimed as a verified official Sheikh channel');
-assert.match(source,/way2allah\\.com\\/khotab-audio-17\\.htm/,'the separate Way2Allah Huwaini archive is indexed as an external-only collection');
+assert.ok(source.includes('https://way2allah.com/khotab-audio-17.htm'),'the separate Way2Allah Huwaini archive is indexed as an external-only collection');
 assert.match(source, /ظهور الزنا والتعري في النساء/,'the official Turaifi audio post is indexed with its published title');
 assert.ok(source.includes('https://www.youtube.com/@Dr.Mahmoud_Shaban'),'Mahmoud Shaaban verified official YouTube channel is indexed instead of the known unofficial Telegram channel');
 assert.match(source, /youtubeId:'NynTjmmYIlg'/,'a specific Samir Mustafa recording is indexed from the official YouTube channel');
