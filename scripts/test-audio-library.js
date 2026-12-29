@@ -219,6 +219,11 @@ const huwayniPlayers=huwayniNodes.filter(node=>node.tagName==='IFRAME'&&node.src
 assert.equal(huwayniPlayers.length,5,'five full lectures from the official Huwaini YouTube channel render in-app players');
 assert.ok(huwayniPlayers.every(node=>node.loading==='lazy'),'YouTube embeds are lazy-loaded to limit network use');
 assert.ok(huwayniPlayers.every(node=>node.src.includes('?playsinline=1&rel=0')),'YouTube embeds use inline playback and disable unrelated recommendations');
+const huwayniPlayerHint=huwayniNodes.find(node=>node.tagName==='P'&&node.textContent.includes('يتطلب اتصالاً بالإنترنت'));
+assert.ok(huwayniPlayerHint,'YouTube playback clearly states that an internet connection is required');
+assert.equal(typeof huwayniPlayers[0].listeners.error,'function','YouTube iframe has an error handler for failed player loads');
+huwayniPlayers[0].listeners.error();
+assert.match(huwayniPlayerHint.textContent,/تعذر تحميل مشغّل YouTube/,'YouTube player load errors display a recoverable source-page fallback');
 
 cards[2].click();
 const mahmoudDetail=elements['zad-audio-detail'];
