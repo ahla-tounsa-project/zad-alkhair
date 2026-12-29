@@ -305,4 +305,17 @@ assert.equal(elements['zad-matn-storage-status'].textContent, '',
 assert.equal(JSON.parse(storage.get('zad-library-bookmarks-v1')).length, 2,
   'recovered storage preserves the remaining bookmarks');
 
+
+const indexedYouTubeIds = [...source.matchAll(/youtubeId:'([A-Za-z0-9_-]{11})'/g)].map(match => match[1]);
+assert.equal(indexedYouTubeIds.length, 15, 'the current in-app catalogue contains exactly fifteen YouTube-backed recordings');
+assert.equal(new Set(indexedYouTubeIds).size, 15, 'every embedded recording has a unique YouTube ID');
+for (const id of indexedYouTubeIds) {
+  assert.ok(source.includes('https://www.youtube.com/watch?v=' + id),
+    'each embedded YouTube ID has a matching original watch-page URL: ' + id);
+}
+assert.match(source, /فتح التسجيل في المصدر الأصلي/,
+  'every embedded recording retains an explicit original-source fallback link');
+assert.match(source, /player\.addEventListener\('error'/,
+  'the embedded player exposes a recoverable iframe-load failure message');
+
 console.log('PASS: scholar index, matn index, source reader, persistent bookmarks, and storage-failure recovery');
