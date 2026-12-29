@@ -112,16 +112,14 @@
     if(track.mode==='external'){
      const hint=document.createElement('p');hint.className='zad-library-note';hint.textContent='التشغيل من المصدر الأصلي فقط؛ لا ننزّل الملف ولا نعيد استضافته.';
      if(track.pageEmbedUrl){
-      const embed=document.createElement('iframe');embed.className='zad-source-page-embed';embed.src=safeFaqiehPageUrl(track.pageEmbedUrl);embed.title='مشغّل فقيه الأصلي: '+track.title;embed.loading='lazy';embed.setAttribute('width','100%');embed.setAttribute('height','640');embed.setAttribute('frameborder','0');embed.setAttribute('allow','autoplay; encrypted-media; picture-in-picture');embed.referrerPolicy='no-referrer';
-      embed.addEventListener('error',()=>{hint.textContent='تعذّر تحميل صفحة فقيه داخل التطبيق. افتح صفحة المصدر الأصلية للاستماع.';});
-      item.append(embed);hint.textContent='المشغّل الأصلي من منصة فقيه داخل التطبيق. من تبويبات الصفحة اختر «صوتيات» ثم اضغط تشغيل؛ يبقى الملف على خادم المنصة ولا ننزّله أو نعيد استضافته.';
+      hint.textContent='هذه المادة لا توفّر حالياً رابط بث صوتي مباشر يمكن تشغيله بمشغّل زاد الخير. لن نفتح صفحة الموقع أو نخرجك من التطبيق؛ ستبقى المادة معلّمة حتى يتوفر بث مباشر مسموح.';
      }else if(track.telegramPost&&track.telegramPost.split('/').length===2&&/^[A-Za-z0-9_]+$/.test(track.telegramPost.split('/')[0])&&Number.isSafeInteger(Number(track.telegramPost.split('/')[1]))&&Number(track.telegramPost.split('/')[1])>0){
       const embed=document.createElement('div');embed.className='zad-telegram-audio-embed';embed.setAttribute('data-source','telegram-official-widget');
       const widget=document.createElement('script');widget.async=true;widget.src='https://telegram.org/js/telegram-widget.js?22';
       widget.setAttribute('data-telegram-post',track.telegramPost);widget.setAttribute('data-width','100%');widget.setAttribute('data-userpic','false');
-      widget.addEventListener('error',()=>{hint.textContent='تعذّر تحميل مشغّل Telegram الرسمي. افتح المنشور الأصلي للاستماع.';});
+      widget.addEventListener('error',()=>{hint.textContent='تعذّر تحميل مشغّل Telegram داخل التطبيق. أعد المحاولة عند توفر الاتصال.';});
       embed.append(widget);item.append(embed);
-      hint.textContent='يجري تحميل المنشور الصوتي من مشغّل Telegram الرسمي. إذا لم يظهر المشغّل، افتح المنشور الأصلي. يتطلب اتصالاً بالإنترنت.';
+      hint.textContent='يجري تحميل المشغّل الصوتي الأصلي داخل زاد الخير. يتطلب اتصالاً بالإنترنت.';
      }else{
       hint.textContent='التشغيل عبر صفحة المصدر الأصلية فقط. لا نضمّن ملف الصوت داخل التطبيق قبل التحقق من إذن التضمين؛ افتح صفحة التسجيل الأصلية للاستماع من المنصة الناشرة.';
      }
@@ -132,20 +130,20 @@
      const onOffline=()=>{hint.textContent='انقطع اتصال الإنترنت؛ أوقف أو أعد تشغيل المادة بعد عودة الاتصال.';};
      const onOnline=()=>{hint.textContent='عاد الاتصال بالإنترنت؛ اضغط تشغيل لمتابعة الاستماع من المصدر الأصلي.';};
      window.addEventListener('offline',onOffline);window.addEventListener('online',onOnline);activeAudioNetworkListeners.push(['offline',onOffline],['online',onOnline]);if(typeof navigator!=='undefined'&&navigator.onLine===false)onOffline();
-     player.addEventListener('error',()=>{hint.textContent='تعذر تشغيل ملف الصوت من المصدر. افتح صفحة التسجيل الأصلية للتحقق من توفره.';});
+     player.addEventListener('error',()=>{hint.textContent='تعذر تشغيل الصوت داخل زاد الخير. تحقق من الاتصال ثم أعد المحاولة.';});
      player.addEventListener('playing',()=>{hint.textContent='يعمل التسجيل مباشرة من خادم المصدر الأصلي.';});
      item.append(player,hint);
     }else if(track.youtubeId&&/^[A-Za-z0-9_-]{11}$/.test(track.youtubeId)){
      const player=document.createElement('iframe');player.src='https://www.youtube.com/embed/'+track.youtubeId+'?playsinline=1&rel=0';player.title='مشغّل YouTube الرسمي: '+track.title;player.loading='lazy';player.setAttribute('width','100%');player.setAttribute('height','220');player.setAttribute('frameborder','0');player.setAttribute('allow','accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share');player.setAttribute('allowfullscreen','');
-     const hint=document.createElement('p');hint.className='zad-library-note';hint.textContent='يتطلب اتصالاً بالإنترنت. التشغيل من مشغّل YouTube الرسمي؛ لا نقوم بتنزيل الفيديو أو إعادة استضافته. إذا تعذر التحميل، افتح صفحة التسجيل الأصلية.';
+     const hint=document.createElement('p');hint.className='zad-library-note';hint.textContent='يتطلب اتصالاً بالإنترنت. التشغيل من مشغّل YouTube الرسمي؛ لا نقوم بتنزيل الفيديو أو إعادة استضافته. إذا تعذر التحميل، أعد المحاولة بعد التحقق من الاتصال.';
      const onOffline=()=>{hint.textContent='انقطع اتصال الإنترنت. لن يعمل مشغّل YouTube دون اتصال؛ أعد الاتصال ثم أعد تحميل المشغّل أو افتح صفحة التسجيل الأصلية.';};
-     const onOnline=()=>{hint.textContent='عاد الاتصال بالإنترنت. إذا لم يستأنف المشغّل، أعد فتح صفحة التسجيل الأصلية.';};
+     const onOnline=()=>{hint.textContent='عاد الاتصال بالإنترنت. اضغط تشغيل لإعادة المحاولة.';};
      window.addEventListener('offline',onOffline);window.addEventListener('online',onOnline);activeAudioNetworkListeners.push(['offline',onOffline],['online',onOnline]);if(typeof navigator!=='undefined'&&navigator.onLine===false)onOffline();
-     player.addEventListener('error',()=>{hint.textContent='تعذر تحميل مشغّل YouTube. تحقق من الاتصال أو افتح صفحة التسجيل الأصلية.';});item.append(player,hint);
+     player.addEventListener('error',()=>{hint.textContent='تعذر تحميل مشغّل التسجيل داخل التطبيق. تحقق من الاتصال ثم أعد المحاولة.';});item.append(player,hint);
     }else{
      const hint=document.createElement('p');hint.className='zad-library-note';hint.textContent='التشغيل داخل التطبيق غير متاح لهذه المادة حالياً؛ المصدر لا يوفّر لنا رابط ملف صوتي مباشر تم التحقق منه.';item.append(hint);
     }
-    item.append(makeLink('فتح التسجيل في المصدر الأصلي',track.url));tracks.append(item);
+    tracks.append(item);
    });
    section.append(tracks);
   }
