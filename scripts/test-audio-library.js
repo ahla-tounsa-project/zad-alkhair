@@ -49,6 +49,10 @@ assert.equal(cards.length, 6, 'all six indexed scholar cards render');
 assert.equal(elements['zad-matn-list'].children.length, 11, 'all eleven matn records render');
 
 const matnSearch = elements['zad-matn-search'];
+matnSearch.value = '  الأُصُول   ';
+matnSearch.listeners.input();
+assert.equal(elements['zad-matn-list'].children.length, 1,
+  'Arabic diacritics and repeated whitespace do not block search');
 matnSearch.value = 'الاجرومية';
 matnSearch.listeners.input();
 assert.equal(elements['zad-matn-list'].children.length, 1,
