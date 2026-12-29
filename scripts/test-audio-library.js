@@ -1,0 +1,11 @@
+'use strict';
+const fs = require('node:fs');
+const assert = require('node:assert/strict');
+const source = fs.readFileSync('audio-matn-library.js', 'utf8');
+assert.match(source, /playableVideos:\[\{title:/, 'official playable sample exists');
+assert.match(source, /videoId:'bkrn5JjMCxY'/, 'expected official sample ID is present');
+assert.match(source, /\^\[A-Za-z0-9_-\]\{11\}\$/, 'video IDs are validated before embedding');
+assert.match(source, /https:\/\/www\.youtube-nocookie\.com\/embed\//, 'privacy-enhanced official embed host is used');
+assert.match(source, /player\.allowFullscreen=true/, 'player supports fullscreen');
+assert.match(source, /ليس ملف MP3 مستقلاً/, 'the UI distinguishes embedded video from standalone MP3');
+console.log('Audio library checks passed: official sample metadata, safe ID validation, privacy-enhanced embed, fullscreen, and honest media labeling.');
