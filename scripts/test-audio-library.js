@@ -243,8 +243,12 @@ assert.equal(samirSoundCloudLink.target,'_blank','the original SoundCloud source
 assert.equal(samirSoundCloudLink.rel,'noopener noreferrer','external source link is isolated from the app window');
 assert.ok(all.some(node => /التشغيل داخل زاد الخير غير متاح لهذه المادة حالياً/.test(node.textContent)),
   'SoundCloud items clearly state that in-app playback is not yet available');
-assert.ok(all.some(node => /شروط SoundCloud تقيّد تجميع محتواه/.test(node.textContent)),
+assert.ok(all.some(node => /شروط المنصة تمنع تجميع محتواها داخل خدمة صوتية مستقلة دون موافقة كتابية مسبقة/.test(node.textContent)),
   'the app explains why SoundCloud tracks remain external-only pending permission');
+assert.ok(all.some(node => /يبقى الرابط الخارجي الأصلي متاحاً أدناه/.test(node.textContent)),
+  'SoundCloud restriction notice preserves the user-initiated original source link');
+assert.ok(all.every(node => !/لن نفتح موقعاً خارجياً|لن نفتح Telegram|لن نفتح رابطاً أو موقعاً خارج التطبيق/.test(node.textContent)),
+  'external-only notices do not contradict the source links rendered below them');
 assert.equal(all.filter(node => node.tagName === 'AUDIO').length, 0,
   'no HTML5 audio element is shown for tracks without a verified direct audio URL');
 
