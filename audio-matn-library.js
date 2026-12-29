@@ -89,9 +89,43 @@
    info.append(title,category,source);button.type='button';button.textContent=saved.includes(x.name)?'★ محفوظ':'☆ احفظ';
    button.setAttribute('aria-pressed',saved.includes(x.name)?'true':'false');
    button.addEventListener('click',()=>{const next=readSaved();const i=next.indexOf(x.name);if(i>=0)next.splice(i,1);else next.push(x.name);writeSaved(next);renderMatn()});
-   actions.className='zad-matn-actions';actions.append(button);
-   if(x.sourceUrl)actions.append(makeLink('قراءة النص في المصدر',x.sourceUrl));
-   row.append(info,actions);matnList.append(row);
+   actions.className='zad-matn-actions';
+   if(x.sourceUrl){
+    const readerToggle=document.createElement('button');
+    readerToggle.type='button';
+    readerToggle.textContent='جرّب القراءة داخل التطبيق';
+    readerToggle.setAttribute('aria-expanded','false');
+    const readerPanel=document.createElement('section');
+    readerPanel.className='zad-matn-reader';
+    readerPanel.hidden=true;
+    readerToggle.addEventListener('click',()=>{
+     if(!readerPanel.hidden){
+      readerPanel.hidden=true;
+      readerToggle.textContent='جرّب القراءة داخل التطبيق';
+      readerToggle.setAttribute('aria-expanded','false');
+      return;
+     }
+     const frame=document.createElement('iframe');
+     frame.loading='lazy';
+     frame.title='مصدر قراءة '+x.name;
+     frame.referrerPolicy='no-referrer';
+     frame.setAttribute('sandbox','allow-scripts allow-forms');
+     frame.src=x.sourceUrl;
+     const note=document.createElement('p');
+     note.className='zad-library-note';
+     note.textContent='هذه نافذة للمصدر الأصلي وليست نسخة مستضافة من المتن. قد يمنع المصدر العرض المضمّن؛ عندها استعمل رابط فتح المصدر أسفل النافذة.';
+     readerPanel.replaceChildren(note,frame,makeLink('إذا لم تظهر القراءة، افتح المصدر الأصلي',x.sourceUrl));
+     readerPanel.hidden=false;
+     readerToggle.textContent='إغلاق نافذة القراءة';
+     readerToggle.setAttribute('aria-expanded','true');
+    });
+    actions.append(readerToggle,makeLink('قراءة النص في المصدر',x.sourceUrl));
+    row.append(info,actions,readerPanel);
+   }else{
+    actions.append(button);
+    row.append(info,actions);
+   }
+   matnList.append(row);
   });
  }
  audioSearch?.addEventListener('input',renderScholars);
