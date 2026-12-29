@@ -25,6 +25,8 @@
  const audioGrid=$('zad-audio-scholars'),audioSearch=$('zad-audio-search'),audioNotice=$('zad-audio-notice'),audioDetail=$('zad-audio-detail');
  const matnList=$('zad-matn-list'),matnSearch=$('zad-matn-search'),matnFilter=$('zad-matn-filter'),matnStorageStatus=$('zad-matn-storage-status'),matnResultStatus=$('zad-matn-result-status');
  const savedKey='zad-library-bookmarks-v1';
+ let activeAudioNetworkListeners=[];
+ const clearAudioNetworkListeners=()=>{activeAudioNetworkListeners.forEach(([type,handler])=>window.removeEventListener(type,handler));activeAudioNetworkListeners=[];};
  let memorySaved=[],memoryFallbackActive=false,storageAvailable=true;
  const readSaved=()=>{
   if(memoryFallbackActive)return [...memorySaved];
@@ -76,9 +78,10 @@
  }
  function openScholar(scholar){
   if(!audioDetail)return;
+  clearAudioNetworkListeners();
   audioGrid.hidden=true;if(audioSearch)audioSearch.hidden=true;if(audioNotice)audioNotice.hidden=true;
   audioDetail.replaceChildren();audioDetail.hidden=false;
-  const back=document.createElement('button');back.type='button';back.textContent='← رجوع إلى فهرس الشيوخ';back.addEventListener('click',()=>{audioDetail.hidden=true;audioGrid.hidden=false;if(audioSearch)audioSearch.hidden=false;if(audioNotice)audioNotice.hidden=false});
+  const back=document.createElement('button');back.type='button';back.textContent='← رجوع إلى فهرس الشيوخ';back.addEventListener('click',()=>{clearAudioNetworkListeners();audioDetail.hidden=true;audioGrid.hidden=false;if(audioSearch)audioSearch.hidden=false;if(audioNotice)audioNotice.hidden=false});
   const title=document.createElement('h3');title.textContent=scholar.name;
   const note=document.createElement('p');note.textContent=scholar.note;
   const section=document.createElement('div');section.className='zad-library-card';section.append(title,note);
@@ -92,7 +95,7 @@
   if(scholar.tracks&&scholar.tracks.length){
    const heading=document.createElement('h4');heading.textContent='مواد صوتية مفهرسة';section.append(heading);
    const tracks=document.createElement('div');tracks.className='zad-library-links';
-   scholar.tracks.forEach(track=>{const item=document.createElement('article');item.className='zad-library-card';const name=document.createElement('strong');name.textContent=track.title;const meta=document.createElement('p');meta.textContent=track.series+' • '+track.duration;item.append(name,meta);if(track.youtubeId&&/^[A-Za-z0-9_-]{11}$/.test(track.youtubeId)){const player=document.createElement('iframe');player.src='https://www.youtube.com/embed/'+track.youtubeId+'?playsinline=1&rel=0';player.title='مشغّل YouTube الرسمي: '+track.title;player.loading='lazy';player.setAttribute('width','100%');player.setAttribute('height','220');player.setAttribute('frameborder','0');player.setAttribute('allow','accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share');player.setAttribute('allowfullscreen','');const hint=document.createElement('p');hint.className='zad-library-note';hint.textContent='يتطلب اتصالاً بالإنترنت. التشغيل من مشغّل YouTube الرسمي؛ لا نقوم بتنزيل الفيديو أو إعادة استضافته. إذا تعذر التحميل، افتح صفحة التسجيل الأصلية.';player.addEventListener('error',()=>{hint.textContent='تعذر تحميل مشغّل YouTube. تحقق من الاتصال أو افتح صفحة التسجيل الأصلية.';});item.append(player,hint);}else{const hint=document.createElement('p');hint.className='zad-library-note';hint.textContent='التشغيل داخل التطبيق غير متاح لهذه المادة حالياً؛ المصدر لا يوفّر لنا رابط ملف صوتي مباشر تم التحقق منه.';item.append(hint);}item.append(makeLink('فتح التسجيل في المصدر الأصلي',track.url));tracks.append(item);});
+   scholar.tracks.forEach(track=>{const item=document.createElement('article');item.className='zad-library-card';const name=document.createElement('strong');name.textContent=track.title;const meta=document.createElement('p');meta.textContent=track.series+' • '+track.duration;item.append(name,meta);if(track.youtubeId&&/^[A-Za-z0-9_-]{11}$/.test(track.youtubeId)){const player=document.createElement('iframe');player.src='https://www.youtube.com/embed/'+track.youtubeId+'?playsinline=1&rel=0';player.title='مشغّل YouTube الرسمي: '+track.title;player.loading='lazy';player.setAttribute('width','100%');player.setAttribute('height','220');player.setAttribute('frameborder','0');player.setAttribute('allow','accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share');player.setAttribute('allowfullscreen','');const hint=document.createElement('p');hint.className='zad-library-note';const normalHint='يتطلب اتصالاً بالإنترنت. التشغيل من مشغّل YouTube الرسمي؛ لا نقوم بتنزيل الفيديو أو إعادة استضافته. إذا تعذر التحميل، افتح صفحة التسجيل الأصلية.';hint.textContent=normalHint;const onOffline=()=>{hint.textContent='انقطع اتصال الإنترنت. لن يعمل مشغّل YouTube دون اتصال؛ أعد الاتصال ثم أعد تحميل المشغّل أو افتح صفحة التسجيل الأصلية.';};const onOnline=()=>{hint.textContent='عاد الاتصال بالإنترنت. إذا لم يستأنف المشغّل، أعد فتح صفحة التسجيل الأصلية.';};window.addEventListener('offline',onOffline);window.addEventListener('online',onOnline);activeAudioNetworkListeners.push(['offline',onOffline],['online',onOnline]);if(typeof navigator!=='undefined'&&navigator.onLine===false)onOffline();player.addEventListener('error',()=>{hint.textContent='تعذر تحميل مشغّل YouTube. تحقق من الاتصال أو افتح صفحة التسجيل الأصلية.';});item.append(player,hint);}else{const hint=document.createElement('p');hint.className='zad-library-note';hint.textContent='التشغيل داخل التطبيق غير متاح لهذه المادة حالياً؛ المصدر لا يوفّر لنا رابط ملف صوتي مباشر تم التحقق منه.';item.append(hint);}item.append(makeLink('فتح التسجيل في المصدر الأصلي',track.url));tracks.append(item);});
    section.append(tracks);
   }
   if(scholar.soundcloudTracks&&scholar.soundcloudTracks.length){
