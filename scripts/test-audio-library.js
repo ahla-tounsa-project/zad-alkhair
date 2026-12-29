@@ -23,7 +23,7 @@ class Element {
 
 const ids = [
   'zad-audio-scholars', 'zad-audio-search', 'zad-audio-notice',
-  'zad-audio-detail', 'zad-matn-list', 'zad-matn-search', 'zad-matn-filter', 'zad-matn-storage-status'
+  'zad-audio-detail', 'zad-matn-list', 'zad-matn-search', 'zad-matn-filter', 'zad-matn-storage-status', 'zad-matn-result-status'
 ];
 const elements = Object.fromEntries(ids.map(id => [id, new Element('div')]));
 elements['zad-matn-filter'].value = 'الكل';
@@ -104,8 +104,24 @@ matnSearch.value = 'ويكي مصدر';
 matnSearch.listeners.input();
 assert.equal(elements['zad-matn-list'].children.length, 3,
   'source labels are searchable across the matn index');
+matnSearch.value = 'quranpedia.net';
+matnSearch.listeners.input();
+assert.equal(elements['zad-matn-list'].children.length, 1,
+  'source URLs and domains are searchable, not only their display labels');
+assert.equal(elements['zad-matn-list'].children[0].children[0].children[0].textContent, 'المقدمة الجزرية',
+  'domain search resolves to the correct source entry');
+matnSearch.value = 'لا يوجد متن بهذا الاسم';
+matnSearch.listeners.input();
+assert.equal(elements['zad-matn-list'].children.length, 1,
+  'empty searches render an explanatory state instead of a blank panel');
+assert.match(elements['zad-matn-result-status'].textContent, /لا توجد نتائج مطابقة/,
+  'the live result status explains that no records match');
+assert.match(elements['zad-matn-list'].children[0].textContent, /لم نعثر على متن/,
+  'the empty state gives a useful next step');
 matnSearch.value = '';
 matnSearch.listeners.input();
+assert.match(elements['zad-matn-result-status'].textContent, /عرض 11 من أصل 11 متن/,
+  'the catalogue reports the visible result count after clearing search');
 assert.match(elements['zad-matn-list'].children[0].children[0].children[2].textContent, /^المصدر:/,
   'matn cards show source provenance');
 assert.equal(elements['zad-matn-list'].children[0].children[1].children[2].textContent, 'قراءة النص في المصدر',
