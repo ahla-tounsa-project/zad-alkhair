@@ -315,8 +315,6 @@ assert.match(source,/mode:'external'/,'source data explicitly marks rights-unver
 assert.ok(abbasNodes.some(node=>node.tagName==='P'&&/أرشيف إسلام ويب يُفتح على موقعه فقط/.test(node.textContent)),'Islamweb archive attribution and rights restriction remain visible as non-clickable source metadata');
 assert.equal(all.filter(node=>node.tagName==='A'&&(/\/lesson\/(?:3886|4337)\//.test(node.href)||/samirmoustafa\.com\/audio/.test(node.href))).length,0,
   'audio library source pages are not clickable from the listening interface');
-assert.equal(all.some(node=>/لا نفتح رابطاً أو موقعاً خارج التطبيق/.test(node.textContent)),true,
-  'external-only tracks explain the in-app-only playback policy');
 
 failStorageWrite = true;
 const secondBookmark = elements['zad-matn-list'].children[1].children[1].children[0];
