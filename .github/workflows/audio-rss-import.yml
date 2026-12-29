@@ -11,6 +11,8 @@ on:
     paths:
       - 'scripts/import-audio-rss.js'
       - 'scripts/test-audio-rss.js'
+      - 'scripts/diagnose-audio-dns.js'
+      - 'scripts/test-audio-dns.js'
       - '.github/workflows/audio-rss-import.yml'
 
 permissions:
@@ -40,6 +42,8 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: zad-alkhair-verified-audio-catalog
-          path: |\n            audio-rss-*.json\n            audio-dns-diagnostic.json
+          path: |
+            audio-rss-*.json
+            audio-dns-diagnostic.json
           if-no-files-found: error
           retention-days: 7
