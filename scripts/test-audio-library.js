@@ -77,6 +77,9 @@ assert.equal(elements['zad-matn-list'].children.length, 11, 'all eleven matn rec
 assert.deepEqual(elements['zad-matn-filter'].children.map(option=>option.value),
   ['الكل','التجويد','الحديث','العقيدة','الفقه','اللغة','saved'],
   'category options are generated from the catalogue and cannot drift from its taxonomy');
+assert.deepEqual(elements['zad-matn-filter'].children.map(option=>option.textContent),
+  ['الكل (11)','التجويد (2)','الحديث (2)','العقيدة (3)','الفقه (2)','اللغة (2)','المحفوظة (0)'],
+  'category filters display accurate record counts and a saved count');
 
 const audioSearch = elements['zad-audio-search'];
 audioSearch.value = 'السيرة النبوية';
