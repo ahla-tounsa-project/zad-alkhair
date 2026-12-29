@@ -105,7 +105,7 @@ assert.match(source, /t\.me\/abdulazizatarefe\/12735/,'a specific official Turai
 assert.match(source,/Apple Podcasts يعرض 571 حلقة/,'the Turaifi podcast is attributed to the Al-Manar Al-Hadi project rather than claimed as a verified official Sheikh channel');
 assert.ok(source.includes('https://redcircle.com/shows/altarefe11'),'the Turaifi RedCircle publisher page is indexed as an external-only original player');
 assert.ok(source.includes('https://redcircle.com/embedded-player/sh/2d1b47c8-4caa-443b-8e55-373c550df947/ep/03c1634e-b077-4fce-8193-3c2c58f2a14d'),'the exact RedCircle publisher-issued embed endpoint is indexed for the Turaifi episode');
-assert.match(source,/function safeRedCircleEmbedUrl\(value\)[\s\S]*parsed\.hostname!=='redcircle\.com'[\s\S]*embedded-player\/sh/,'RedCircle iframe URLs are restricted to the publisher embed path and UUID format');
+assert.match(source,/function safeRedCircleEmbedUrl\(value\)[\s\S]*parsed\.hostname!=='redcircle\.com'[\s\S]*parts\[1\]!=='embedded-player'[\s\S]*parts\[5\]/,'RedCircle iframe URLs are restricted to the publisher embed path and UUID format');
 assert.ok(source.includes('https://way2allah.com/khotab-audio-17.htm'),'the separate Way2Allah Huwaini archive is indexed as an external-only collection');
 assert.match(source, /ظهور الزنا والتعري في النساء/,'the official Turaifi audio post is indexed with its published title');
 assert.ok(source.includes('https://www.youtube.com/@Dr.Mahmoud_Shaban'),'Mahmoud Shaaban verified official YouTube channel is indexed instead of the known unofficial Telegram channel');
