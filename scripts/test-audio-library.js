@@ -292,6 +292,12 @@ const khalidNodes=[];
 function walkKhalid(node){khalidNodes.push(node);for(const child of node.children||[])walkKhalid(child);}
 walkKhalid(khalidDetail);
 assert.equal(khalidNodes.filter(node=>node.tagName==='IFRAME'&&node.src.startsWith('https://www.youtube.com/embed/')).length,4,'four verified Khalid Al-Fulaij lessons render in-app players');
+const faqiehPlayer=khalidNodes.find(node=>node.tagName==='IFRAME'&&node.src==='https://faqieh.com/ar/media/409021');
+assert.ok(faqiehPlayer,'the verified Faqieh audio page is embedded as its original hosted player');
+assert.equal(faqiehPlayer.loading,'lazy','the Faqieh source page is lazy-loaded');
+assert.equal(faqiehPlayer.attributes.height,'640','the original source player has a mobile-usable viewport');
+assert.equal(faqiehPlayer.attributes.allow,'autoplay; encrypted-media; picture-in-picture','the embedded source page can use its own media controls');
+assert.equal(typeof faqiehPlayer.listeners.error,'function','a failed Faqieh page embed displays an external-source fallback');
 
 cards[5].click();
 const abbasDetail = elements['zad-audio-detail'];
