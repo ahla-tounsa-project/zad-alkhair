@@ -28,6 +28,8 @@ jobs:
           node-version: 22
       - name: Test RSS parser and URL checks
         run: node scripts/test-audio-rss.js
+      - name: Test DNS diagnostic classification
+        run: node scripts/test-audio-dns.js
       - name: Import official audio feed and verify enclosure URLs
         run: node scripts/import-audio-rss.js
       - name: Compare public DNS resolvers for source domain
