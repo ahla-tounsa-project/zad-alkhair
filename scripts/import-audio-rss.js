@@ -71,11 +71,46 @@ async function verifyAudioUrl(track, fetchImpl = fetch) {
     return { ...track, verified: false, verification: error.name === 'AbortError' ? 'timeout' : 'request-failed' };
   } finally { clearTimeout(timer); }
 }
+async function fetchFeedWithRetry() {
+  let lastError;
+  for (let attempt = 1; attempt <= 3; attempt += 1) {
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 20000);
+    try {
+      const response = await fetch(FEED_URL, {
+        headers: { Accept: 'application/rss+xml, application/xml, text/xml' },
+        signal: controller.signal
+      });
+      if (!response.ok) throw new Error('RSS request failed with HTTP ' + response.status);
+      return await response.text();
+    } catch (error) {
+      lastError = error;
+      if (attempt < 3) await new Promise(resolve => setTimeout(resolve, attempt * 2000));
+    } finally {
+      clearTimeout(timer);
+    }
+  }
+  throw lastError || new Error('RSS fetch failed after three attempts.');
+}
 async function main() {
-  const response = await fetch(FEED_URL, { headers: { Accept: 'application/rss+xml, application/xml, text/xml' } });
-  if (!response.ok) throw new Error('RSS request failed with HTTP ' + response.status);
-  const xml = await response.text();
-  if (Buffer.byteLength(xml, 'utf8') > MAX_FEED_BYTES) throw new Error('RSS feed exceeds the 10 MiB safety limit.');
+  let xml;
+  try {
+    xml = await fetchFeedWithRetry();
+  } catch (error) {
+    const diagnostic = {
+      source: FEED_URL,
+      checkedAt: new Date().toISOString(),
+      status: 'source_unreachable',
+      attempts: 3,
+      error: error.name === 'AbortError' ? 'connection_timeout' : 'network_fetch_failed',
+      message: String(error.message || error).slice(0, 240),
+      note: 'No claim is made about feed contents; no audio items were imported.'
+    };
+    fs.writeFileSync(path.resolve(process.cwd(), 'audio-rss-fetch-status.json'), JSON.stringify(diagnostic, null, 2) + '\\n');
+    console.error('SOURCE_UNREACHABLE: retried 3 times; diagnostic report written.');
+    return;
+  }
+    if (Buffer.byteLength(xml, 'utf8') > MAX_FEED_BYTES) throw new Error('RSS feed exceeds the 10 MiB safety limit.');
   const parsed = parseRss(xml);
   if (!parsed.length) throw new Error('No HTTPS audio enclosure entries were found in the RSS feed.');
   const checked = [];
