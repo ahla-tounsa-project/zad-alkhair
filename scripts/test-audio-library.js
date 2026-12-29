@@ -75,6 +75,7 @@ assert.match(source, /function safeSourceUrl\(value\)[\s\S]*parsed\.protocol!=='
 assert.match(source, /link\.rel='noopener noreferrer'/,
   'external tabs are isolated from the app window');
 const html = fs.readFileSync('index.html', 'utf8');
+assert.match(html, /<meta name="referrer" content="strict-origin-when-cross-origin">/, 'the app sends the minimum origin referrer required by embedded YouTube playback');
 assert.match(html, /<option value="saved">المحفوظة<\/option>/,
   'saved-only filter is present in the actual library controls');
 assert.match(html, /\.zad-matn-item\{display:flex;flex-wrap:wrap;/,
@@ -232,6 +233,7 @@ assert.ok(all.some(node => /شروط المنصة تمنع تجميع محتوا
 const samirYoutubePlayers=all.filter(node=>node.tagName==='IFRAME'&&node.src.startsWith('https://www.youtube.com/embed/'));
 assert.equal(samirYoutubePlayers.length,4,'four verified Samir Mustafa official YouTube videos render with the official in-app player');
 assert.ok(samirYoutubePlayers.every(node=>node.loading==='lazy'),'Samir YouTube players are lazy-loaded');
+assert.ok(samirYoutubePlayers.every(node=>node.referrerPolicy==='strict-origin-when-cross-origin'),'YouTube embeds send a restricted origin-only referrer to satisfy player identity without exposing page paths');
 assert.equal(all.filter(node=>node.tagName==='SCRIPT'&&node.src==='https://telegram.org/js/telegram-widget.js?22').length,0,'Telegram posts that only link to audio files are not embedded as if they were in-app players');
 assert.doesNotMatch(source,/telegram-widget\\.js/,'the audio library does not load a Telegram widget that redirects audio clicks outside the app');
 assert.match(source,/المصدر الرسمي على Telegram، لكن مشغّل التضمين يعرض رابط المنشور ولا يوفّر تشغيل الملف الصوتي داخل التطبيق/,'Telegram posts are explicitly kept unavailable when the official embed only links out');
