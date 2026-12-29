@@ -247,7 +247,9 @@ assert.ok(all.some(node => /شروط المنصة تمنع تجميع محتوا
   'the app explains why SoundCloud tracks remain external-only pending permission');
 assert.ok(all.some(node => /يبقى الرابط الخارجي الأصلي متاحاً أدناه/.test(node.textContent)),
   'SoundCloud restriction notice preserves the user-initiated original source link');
-assert.equal(all.filter(node=>node.tagName==='A'&&node.href.startsWith('https://soundcloud.com/shsamirmostafa/')).length,4,'all four indexed Samir SoundCloud recordings have individual external source links');
+const samirSoundCloudLinks=all.filter(node=>node.tagName==='A'&&node.href.startsWith('https://soundcloud.com/shsamirmostafa/'));
+assert.equal(samirSoundCloudLinks.length,5,'the featured SoundCloud track and four collection entries have external links');
+assert.equal(new Set(samirSoundCloudLinks.map(node=>node.href)).size,4,'the four distinct SoundCloud recordings are all reachable despite one featured track appearing in both sections');
 assert.ok(all.some(node=>node.tagName==='A'&&node.href==='https://podcasts.apple.com/ie/podcast/%D9%82%D9%86%D8%A7%D8%A9-%D8%A7%D9%84%D8%B4%D9%8A%D8%AE-%D8%B3%D9%85%D9%8A%D8%B1-%D9%85%D8%B5%D8%B7%D9%81%D9%8A/id1792869752'),'the newly discovered 257-episode Apple Podcasts listing opens externally with creator attribution qualified');
 assert.match(source,/Apple Podcasts يعرض 257 حلقة/,'the Apple Podcasts catalogue count is presented as platform metadata, not verified in-app playable recordings');
 assert.ok(all.every(node => !/لن نفتح موقعاً خارجياً|لن نفتح Telegram|لن نفتح رابطاً أو موقعاً خارج التطبيق/.test(node.textContent)),
