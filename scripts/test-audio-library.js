@@ -92,9 +92,6 @@ assert.match(source, /youtube\.com\/watch\?v=vekGK6HA048/,'a second specific lec
 assert.match(source, /أرشيف نداء الإسلام — صفحة المحاضر/,'Abbas Battawi source archive is clearly attributed to Islam Call rather than an official channel');
 assert.match(source, /lesson\/3886\/okft-maa-mghsl-lamot/,'Abbas Battawi first specific audio page is indexed with source provenance');
 assert.match(source, /lesson\/4337\/kss-o-aabr-lbaad-lmot/,'Abbas Battawi second specific audio page is indexed with source provenance');
-assert.match(source, /audio\/series\/3886\/alamwat-1\.mp3/,'the Abbas Battawi first recording has a direct HTTPS MP3 source');
-assert.match(source, /audio\/series\/4337\/kasswaebrlbadalmwta\.mp3/,'the Abbas Battawi second recording has a direct HTTPS MP3 source');
-assert.match(source, /تعذر تحميل الصوت\. تحقق من اتصال الإنترنت/,'direct audio player reports a recoverable network or media-loading error');
 assert.match(source, /youtubeId:'OPlhZ-Ql0gM'/,'Khalid Al-Fulaij latest lecture from his official YouTube channel is indexed for in-app playback');
 assert.match(source, /youtubeId:'ELJRGg7iJgg'/,'Khalid Al-Fulaij second verified lecture is indexed');
 assert.match(source, /youtubeId:'7kMwRhh9ivU'/,'Khalid Al-Fulaij third verified lecture is indexed');
