@@ -8,8 +8,6 @@ on:
     paths:
       - 'audio-matn-library.js'
       - 'index.html'
-      - 'scripts/diagnose-audio-dns.js'
-      - 'scripts/test-audio-dns.js'
       - 'scripts/test-adhkar-progress.js'
       - 'scripts/test-audio-library.js'
       - 'package.json'
