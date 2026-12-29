@@ -20,7 +20,7 @@ function tagValue(xml, tag) {
   const escaped = tag.replace(/[.*+?^$()|[\]\\]/g, '\\$&');
   const pattern = '<(?:[\\w.-]+:)?' + escaped + '\\b[^>]*>([\\s\\S]*?)<\\/(?:[\\w.-]+:)?' + escaped + '\\s*>';
   const match = xml.match(new RegExp(pattern, 'i'));
-  return match ? decodeXml(match[1].replace(/<[^>]+>/g, '')) : '';
+  return match ? decodeXml(decodeXml(match[1]).replace(/<[^>]+>/g, '')) : '';
 }
 function parseAttributes(source) {
   const attrs = {};
