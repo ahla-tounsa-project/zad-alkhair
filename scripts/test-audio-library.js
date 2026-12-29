@@ -34,6 +34,19 @@ const document = {
   getElementById(id) { return elements[id] || null; },
   createElement(tag) { return new Element(tag); }
 };
+
+const windowListeners = new Map();
+const window = {
+  addEventListener(type, callback) {
+    if (!windowListeners.has(type)) windowListeners.set(type, new Set());
+    windowListeners.get(type).add(callback);
+  },
+  removeEventListener(type, callback) { windowListeners.get(type)?.delete(callback); },
+  dispatchEvent(type) { for (const callback of [...(windowListeners.get(type) || [])]) callback({ type }); },
+  listenerCount(type) { return windowListeners.get(type)?.size || 0; }
+};
+const navigator = { onLine: true };
+
 const localStorage = {
   getItem(key) { if (failStorageRead) throw new Error('storage read blocked'); return storage.has(key) ? storage.get(key) : null; },
   setItem(key, value) { if (failStorageWrite) throw new Error('storage quota exceeded'); storage.set(key, String(value)); }
@@ -67,7 +80,7 @@ assert.match(html, /<option value="saved">المحفوظة<\/option>/,
 assert.match(html, /\.zad-matn-item\{display:flex;flex-wrap:wrap;/,
   'matn row wraps the embedded reader below its metadata and actions');
 
-vm.runInNewContext(source, { document, localStorage, console, URL });
+vm.runInNewContext(source, { document, localStorage, console, URL, window, navigator });
 
 const cards = elements['zad-audio-scholars'].children;
 assert.equal(cards.length, 6, 'all six indexed scholar cards render');
@@ -226,6 +239,13 @@ assert.ok(huwayniPlayerHint,'YouTube playback clearly states that an internet co
 assert.equal(typeof huwayniPlayers[0].listeners.error,'function','YouTube iframe has an error handler for failed player loads');
 huwayniPlayers[0].listeners.error();
 assert.match(huwayniPlayerHint.textContent,/تعذر تحميل مشغّل YouTube/,'YouTube player load errors display a recoverable source-page fallback');
+window.dispatchEvent('offline');
+assert.match(huwayniPlayerHint.textContent,/انقطع اتصال الإنترنت/,'active YouTube players explain that playback cannot continue offline');
+window.dispatchEvent('online');
+assert.match(huwayniPlayerHint.textContent,/عاد الاتصال بالإنترنت/,'active YouTube players report reconnection and explain recovery');
+assert.equal(window.listenerCount('offline'),2,'each active YouTube player registers an offline listener');
+cards[2].click();
+assert.equal(window.listenerCount('offline'),0,'opening another scholar removes stale network listeners from the previous player set');
 
 cards[2].click();
 const mahmoudDetail=elements['zad-audio-detail'];
