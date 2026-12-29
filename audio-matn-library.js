@@ -112,17 +112,17 @@
     const name=document.createElement('strong');name.textContent=track.title;
     const meta=document.createElement('p');meta.textContent=track.series+' • '+track.duration;item.append(name,meta);
     if(track.mode==='external'){
-     const hint=document.createElement('p');hint.className='zad-library-note';hint.textContent='هذه المادة غير جاهزة للتشغيل المباشر داخل زاد الخير حالياً. لن نفتح موقعاً خارجياً؛ نواصل البحث عن بث مباشر موثوق ومسموح.';
+     const hint=document.createElement('p');hint.className='zad-library-note';hint.textContent='التشغيل داخل زاد الخير غير متاح لهذه المادة حالياً؛ يمكنك فتح صفحة المصدر الأصلي من الرابط أدناه. لن ننزّل التسجيل أو نعيد استضافته.';
      if(track.liveRadio===true){
-      hint.textContent='هذا بث إذاعي مستمر من الموقع الرسمي. تحققنا من أن صفحة المؤسسة تحتوي مشغّل صوت وأن بيانات المحطة تعلن بثاً متاحاً؛ لم نثبت بعد تشغيل البث داخل زاد الخير، لذلك يفتح المشغّل الأصلي على موقع المؤسسة.';
+      hint.textContent='هذا بث إذاعي مستمر من الموقع الرسمي. صفحة المؤسسة تحتوي مشغّل الصوت الأصلي، لكن لم نثبت تشغيل البث داخل زاد الخير؛ يمكنك فتح الإذاعة الأصلية عبر الرابط أدناه.';
      }else if(track.pageEmbedUrl){
-      hint.textContent='هذه المادة لا توفّر حالياً رابط بث صوتي مباشر يمكن تشغيله بمشغّل زاد الخير. لن نفتح صفحة الموقع أو نخرجك من التطبيق؛ ستبقى المادة معلّمة حتى يتوفر بث مباشر مسموح.';
+      hint.textContent='لم نتحقق من رابط صوت مباشر مسموح بتضمينه داخل زاد الخير؛ يمكنك فتح صفحة المادة الأصلية عبر الرابط أدناه.';
      }else if(track.telegramPost&&track.telegramPost.split('/').length===2&&/^[A-Za-z0-9_]+$/.test(track.telegramPost.split('/')[0])&&Number.isSafeInteger(Number(track.telegramPost.split('/')[1]))&&Number(track.telegramPost.split('/')[1])>0){
-      hint.textContent='المصدر الرسمي على Telegram، لكن مشغّل التضمين يعرض رابط المنشور ولا يوفّر تشغيل الملف الصوتي داخل التطبيق. لن نفتح Telegram أو نخرجك من زاد الخير؛ نواصل البحث عن بث مباشر قابل للتشغيل.';
+      hint.textContent='المصدر الرسمي منشور على Telegram، لكن معاينة المنشور لا توفّر مشغّلاً صوتياً داخل زاد الخير؛ يمكنك فتح المنشور الأصلي عبر الرابط أدناه.';
      }else if(track.soundcloudTrackId&&/^\d+$/.test(String(track.soundcloudTrackId))){
-      hint.textContent='التسجيل منشور على SoundCloud، لكن شروط المنصة تمنع تجميع محتواها داخل خدمة صوتية مستقلة دون موافقة كتابية مسبقة. لذلك لا نضمّن المشغّل هنا، ونحتفظ بنسبة المصدر فقط.';
+      hint.textContent='التسجيل منشور على SoundCloud. شروط المنصة تمنع تجميع محتواها داخل خدمة صوتية مستقلة دون موافقة كتابية مسبقة؛ لذلك لا نضمّن المشغّل، ويبقى الرابط الخارجي الأصلي متاحاً أدناه.';
      }else{
-      hint.textContent='لا يتوفر لهذه المادة حالياً بث مباشر يمكن تشغيله داخل زاد الخير مع التحقق من المصدر وحقوق التضمين. لن نفتح رابطاً أو موقعاً خارج التطبيق.';
+      hint.textContent='لم نتحقق من بث مباشر يمكن تضمينه داخل زاد الخير مع حفظ حقوق المصدر؛ يمكنك فتح صفحة المصدر الأصلي عبر الرابط أدناه.';
      }
      item.append(hint);
      if(typeof track.url==='string'&&track.url.startsWith('https://')){
