@@ -33,9 +33,12 @@
  }
  function renderScholars(){
   if(!audioGrid)return;
-  const q=(audioSearch?.value||'').trim().toLowerCase();
+  const q=normalizeSearchText(audioSearch?.value);
   audioGrid.replaceChildren();
-  audioScholars.filter(x=>x.name.toLowerCase().includes(q)).forEach(x=>{
+  audioScholars.filter(x=>{
+   const searchable=[x.name,x.note,x.audioQuality,...(x.collections||[]).map(item=>item.label+' '+item.url),...(x.tracks||[]).map(item=>item.title+' '+item.series),...(x.sources||[]).map(item=>item.label+' '+item.url)];
+   return !q||searchable.some(value=>normalizeSearchText(value).includes(q));
+  }).forEach(x=>{
    const card=document.createElement('article');card.className='zad-library-card';
    const title=document.createElement('h3');title.textContent=x.name;
    const note=document.createElement('p');note.textContent=x.note;
