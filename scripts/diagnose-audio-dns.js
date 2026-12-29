@@ -2,7 +2,7 @@
 'use strict';
 const fs = require('node:fs');
 const path = require('node:path');
-const DOMAIN = 'samirmoustafa.com';
+const DOMAINS = ['samirmoustafa.com', 'www.samirmoustafa.com'];
 const OUTPUT = path.resolve(process.cwd(), 'audio-dns-diagnostic.json');
 const RESOLVERS = [
   { name: 'Google Public DNS', url: 'https://dns.google/resolve' },
@@ -18,9 +18,9 @@ function summarizeDnsResponse(payload, type) {
     ttl: answers.filter(x => Number(x.type) === wanted).map(x => Number(x.TTL)).filter(Number.isFinite)
   };
 }
-async function query(resolver, type, fetchImpl = fetch) {
+async function query(resolver, domain, type, fetchImpl = fetch) {
   const url = new URL(resolver.url);
-  url.searchParams.set('name', DOMAIN);
+  url.searchParams.set('name', domain);
   url.searchParams.set('type', type);
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), 10000);
@@ -38,13 +38,15 @@ async function query(resolver, type, fetchImpl = fetch) {
 }
 async function main() {
   const results = [];
-  for (const resolver of RESOLVERS) {
-    results.push({ resolver: resolver.name, records: [
-      await query(resolver, 'A'), await query(resolver, 'AAAA')
-    ] });
+  for (const domain of DOMAINS) {
+    for (const resolver of RESOLVERS) {
+      results.push({ domain, resolver: resolver.name, records: [
+        await query(resolver, domain, 'A'), await query(resolver, domain, 'AAAA')
+      ] });
+    }
   }
   const report = {
-    domain: DOMAIN,
+    domains: DOMAINS,
     checkedAt: new Date().toISOString(),
     method: 'DNS-over-HTTPS comparison; diagnostic only, no media imported',
     results
