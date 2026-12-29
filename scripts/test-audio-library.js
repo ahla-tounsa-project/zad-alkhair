@@ -158,4 +158,18 @@ assert.equal(elements['zad-matn-storage-status'].textContent, '',
 assert.equal(JSON.parse(storage.get('zad-library-bookmarks-v1')).length, 3,
   'the in-memory fallback is written back when storage becomes available');
 
+failStorageRead = true;
+elements['zad-matn-filter'].value = 'saved';
+elements['zad-matn-filter'].listeners.change();
+assert.equal(elements['zad-matn-list'].children.length, 3,
+  'bookmarks remain visible from memory when storage reads fail');
+assert.equal(elements['zad-matn-storage-status'].textContent.includes('مؤقتاً'), true,
+  'storage read failures are disclosed to the user');
+failStorageRead = false;
+elements['zad-matn-list'].children[0].children[1].children[0].click();
+assert.equal(elements['zad-matn-storage-status'].textContent, '',
+  'a successful write restores persistent bookmark storage after a read failure');
+assert.equal(JSON.parse(storage.get('zad-library-bookmarks-v1')).length, 2,
+  'recovered storage preserves the remaining bookmarks');
+
 console.log('PASS: scholar index, matn index, source reader, persistent bookmarks, and storage-failure recovery');
