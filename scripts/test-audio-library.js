@@ -78,6 +78,8 @@ assert.match(source, /t\.me\/sotyaat_samir\/44/,'the official source-linked Aqaa
 assert.match(source, /t\.me\/sotyaat_samir\/49/,'the official source-linked Aqeedah lecture index is present');
 assert.match(source, /t\.me\/s\/Alheweny/,'Abu Ishaq al-Huwaini official Telegram audio archive is indexed');
 assert.match(source, /t\.me\/s\/abdulazizatarefe/,'Abdulaziz al-Turaifi official audio posts are indexed');
+assert.match(source, /youtube\\.com\\/@Dr\\.Mahmoud_Shaban/,'Mahmoud Shaaban verified official YouTube channel is indexed instead of the known unofficial Telegram channel');
+assert.match(source, /أرشيف نداء الإيمان — فهرس خارجي لمحاضراته/,'Abbas Battawi third-party archive is clearly labeled as external rather than official');
 assert.equal(elements['zad-matn-list'].children.length, 11, 'all eleven matn records render');
 assert.deepEqual(elements['zad-matn-filter'].children.map(option=>option.value),
   ['الكل','التجويد','الحديث','العقيدة','الفقه','اللغة','saved'],
