@@ -234,7 +234,8 @@ const samirYoutubePlayers=all.filter(node=>node.tagName==='IFRAME'&&node.src.sta
 assert.equal(samirYoutubePlayers.length,4,'four verified Samir Mustafa official YouTube videos render with the official in-app player');
 assert.ok(samirYoutubePlayers.every(node=>node.loading==='lazy'),'Samir YouTube players are lazy-loaded');
 assert.equal(all.filter(node=>node.tagName==='SCRIPT'&&node.src==='https://telegram.org/js/telegram-widget.js?22').length,0,'Telegram posts that only link to audio files are not embedded as if they were in-app players');
-assert.ok(all.some(node=>node.tagName==='P'&&/مشغّل التضمين يعرض رابط المنشور ولا يوفّر تشغيل الملف الصوتي/.test(node.textContent)),'Samir Telegram audio remains unavailable until a real in-app stream exists');
+assert.doesNotMatch(source,/telegram-widget\\.js/,'the audio library does not load a Telegram widget that redirects audio clicks outside the app');
+assert.match(source,/المصدر الرسمي على Telegram، لكن مشغّل التضمين يعرض رابط المنشور ولا يوفّر تشغيل الملف الصوتي داخل التطبيق/,'Telegram posts are explicitly kept unavailable when the official embed only links out');
 assert.equal(all.filter(node => node.tagName === 'A' && node.href.includes('soundcloud.com/shsamirmostafa/')).length, 0,
   'SoundCloud audio entries do not expose outbound links from the listening screen');
 assert.ok(all.some(node => /التشغيل داخل زاد الخير غير متاح لهذه المادة حالياً/.test(node.textContent)),
@@ -254,7 +255,7 @@ assert.equal(huwayniPlayers.length,5,'five full lectures from the official Huwai
 assert.ok(huwayniPlayers.every(node=>node.loading==='lazy'),'YouTube embeds are lazy-loaded to limit network use');
 assert.ok(huwayniPlayers.every(node=>node.src.includes('?playsinline=1&rel=0')),'YouTube embeds use inline playback and disable unrelated recommendations');
 assert.equal(huwayniNodes.filter(node=>node.tagName==='SCRIPT'&&node.src==='https://telegram.org/js/telegram-widget.js?22').length,0,'Telegram audio documents are not treated as playable inline audio');
-assert.ok(huwayniNodes.some(node=>node.tagName==='P'&&/مشغّل التضمين يعرض رابط المنشور ولا يوفّر تشغيل الملف الصوتي/.test(node.textContent)),'Huwaini Telegram audio is not presented as an in-app player when the widget only links out');
+assert.equal(huwayniNodes.filter(node=>node.tagName==='SCRIPT'&&node.src==='https://telegram.org/js/telegram-widget.js?22').length,0,'Huwaini Telegram audio does not trigger external navigation');
 const huwayniSoundCloudPlayer=huwayniNodes.find(node=>node.tagName==='IFRAME'&&node.src.startsWith('https://w.soundcloud.com/player/'));
 assert.ok(huwayniSoundCloudPlayer,'the official SoundCloud lecture uses SoundCloud embedded player inside Zad Al-Khair');
 assert.ok(huwayniSoundCloudPlayer.src.includes('tracks%2F2233596467'),'SoundCloud player points to the exact track whose public API marks it embeddable');
@@ -287,7 +288,7 @@ const turaifiNodes=[];
 function walkTuraifi(node){turaifiNodes.push(node);for(const child of node.children||[])walkTuraifi(child);}
 walkTuraifi(elements['zad-audio-detail']);
 assert.equal(turaifiNodes.filter(node=>node.tagName==='SCRIPT'&&node.src==='https://telegram.org/js/telegram-widget.js?22').length,0,'Turaifi Telegram media that is marked unsupported is not embedded as a playable track');
-assert.ok(turaifiNodes.some(node=>node.tagName==='P'&&/مشغّل التضمين يعرض رابط المنشور ولا يوفّر تشغيل الملف الصوتي/.test(node.textContent)),'Turaifi Telegram media stays unavailable in-app instead of sending the user to Telegram');
+assert.equal(turaifiNodes.filter(node=>node.tagName==='A').length,0,'Turaifi Telegram media cards do not expose an external link');
 
 cards[4].click();
 const khalidDetail=elements['zad-audio-detail'];
