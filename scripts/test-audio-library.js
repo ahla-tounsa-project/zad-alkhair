@@ -39,6 +39,11 @@ const localStorage = {
 };
 
 const source = fs.readFileSync('audio-matn-library.js', 'utf8');
+const matnSourceUrls = [...source.matchAll(/sourceUrl:'([^']+)'/g)].map(match => match[1]);
+assert.equal(matnSourceUrls.length, 11, 'all eleven matn entries declare a source URL');
+assert.equal(new Set(matnSourceUrls).size, 11, 'matn source URLs are unique');
+assert.ok(matnSourceUrls.every(url => url.startsWith('https://')),
+  'all indexed matn sources use HTTPS');
 const html = fs.readFileSync('index.html', 'utf8');
 assert.match(html, /<option value="saved">المحفوظة<\/option>/,
   'saved-only filter is present in the actual library controls');
@@ -84,7 +89,7 @@ matnSearch.value = '';
 matnSearch.listeners.input();
 assert.match(elements['zad-matn-list'].children[0].children[0].children[2].textContent, /^المصدر:/,
   'matn cards show source provenance');
-assert.equal(elements['zad-matn-list'].children[0].children[1].children[1].textContent, 'قراءة النص في المصدر',
+assert.equal(elements['zad-matn-list'].children[0].children[1].children[2].textContent, 'قراءة النص في المصدر',
   'matn source action is clearly labelled as reading');
 const firstMatnRow = elements['zad-matn-list'].children[0];
 const readerToggle = firstMatnRow.children[1].children[1];
