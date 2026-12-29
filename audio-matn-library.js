@@ -109,7 +109,8 @@
   const current=matnFilter.value||'الكل';
   const categories=[...new Set(matnItems.map(item=>item.category).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'ar'));
   const values=['الكل',...categories,'saved'];
-  const options=values.map(value=>{const option=document.createElement('option');option.value=value;option.textContent=value==='saved'?'المحفوظة':value;return option;});
+  const savedCount=readSaved().filter(name=>matnItems.some(item=>item.name===name)).length;
+  const options=values.map(value=>{const option=document.createElement('option');option.value=value;option.textContent=value==='saved'?'المحفوظة ('+savedCount+')':value==='الكل'?'الكل ('+matnItems.length+')':value+' ('+matnItems.filter(item=>item.category===value).length+')';return option;});
   matnFilter.replaceChildren(...options);
   matnFilter.value=values.includes(current)?current:'الكل';
  }
