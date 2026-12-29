@@ -233,9 +233,8 @@ assert.equal(soundCloudPlayers[0].loading,'lazy','Samir SoundCloud player is laz
 const samirYoutubePlayers=all.filter(node=>node.tagName==='IFRAME'&&node.src.startsWith('https://www.youtube.com/embed/'));
 assert.equal(samirYoutubePlayers.length,4,'four verified Samir Mustafa official YouTube videos render with the official in-app player');
 assert.ok(samirYoutubePlayers.every(node=>node.loading==='lazy'),'Samir YouTube players are lazy-loaded');
-const samirTelegramWidget=all.find(node=>node.tagName==='SCRIPT'&&node.src==='https://telegram.org/js/telegram-widget.js?22'&&node.attributes['data-telegram-post']==='sh_samirmostafa/17377');
-assert.ok(samirTelegramWidget,'the official Samir Mustafa Telegram audio sample is embedded through Telegram official widget');
-assert.equal(samirTelegramWidget.attributes['data-width'],'100%','Samir Telegram embed fills the mobile content width');
+assert.equal(all.filter(node=>node.tagName==='SCRIPT'&&node.src==='https://telegram.org/js/telegram-widget.js?22').length,0,'Telegram posts that only link to audio files are not embedded as if they were in-app players');
+assert.ok(all.some(node=>node.tagName==='P'&&/مشغّل التضمين يعرض رابط المنشور ولا يوفّر تشغيل الملف الصوتي/.test(node.textContent)),'Samir Telegram audio remains unavailable until a real in-app stream exists');
 assert.equal(all.filter(node => node.tagName === 'A' && node.href.includes('soundcloud.com/shsamirmostafa/')).length, 0,
   'SoundCloud audio entries do not expose outbound links from the listening screen');
 assert.ok(all.some(node => /التشغيل داخل زاد الخير غير متاح لهذه المادة حالياً/.test(node.textContent)),
@@ -254,19 +253,15 @@ const huwayniPlayers=huwayniNodes.filter(node=>node.tagName==='IFRAME'&&node.src
 assert.equal(huwayniPlayers.length,5,'five full lectures from the official Huwaini YouTube channel render in-app players');
 assert.ok(huwayniPlayers.every(node=>node.loading==='lazy'),'YouTube embeds are lazy-loaded to limit network use');
 assert.ok(huwayniPlayers.every(node=>node.src.includes('?playsinline=1&rel=0')),'YouTube embeds use inline playback and disable unrelated recommendations');
-const huwayniTelegramWidget=huwayniNodes.find(node=>node.tagName==='SCRIPT'&&node.src==='https://telegram.org/js/telegram-widget.js?22');
-assert.ok(huwayniTelegramWidget,'the verified Huwaini Telegram audio post loads Telegram official post widget script');
-assert.equal(huwayniTelegramWidget.attributes['data-telegram-post'],'Alheweny/58872','Huwaini widget is pinned to the exact official audio post');
-assert.equal(huwayniTelegramWidget.attributes['data-width'],'100%','Telegram player fills the mobile app content width');
-assert.equal(huwayniTelegramWidget.attributes['data-userpic'],'false','Telegram embed avoids unnecessary profile imagery');
+assert.equal(huwayniNodes.filter(node=>node.tagName==='SCRIPT'&&node.src==='https://telegram.org/js/telegram-widget.js?22').length,0,'Telegram audio documents are not treated as playable inline audio');
+assert.ok(huwayniNodes.some(node=>node.tagName==='P'&&/مشغّل التضمين يعرض رابط المنشور ولا يوفّر تشغيل الملف الصوتي/.test(node.textContent)),'Huwaini Telegram audio is not presented as an in-app player when the widget only links out');
 const huwayniSoundCloudPlayer=huwayniNodes.find(node=>node.tagName==='IFRAME'&&node.src.startsWith('https://w.soundcloud.com/player/'));
 assert.ok(huwayniSoundCloudPlayer,'the official SoundCloud lecture uses SoundCloud embedded player inside Zad Al-Khair');
 assert.ok(huwayniSoundCloudPlayer.src.includes('tracks%2F2233596467'),'SoundCloud player points to the exact track whose public API marks it embeddable');
 assert.equal(huwayniSoundCloudPlayer.loading,'lazy','SoundCloud player is lazy-loaded');
 assert.equal(huwayniSoundCloudPlayer.attributes.height,'166','SoundCloud player uses the compact audio layout');
 assert.equal(typeof huwayniSoundCloudPlayer.listeners.error,'function','SoundCloud player failures show an in-app retry hint');
-assert.equal(huwayniNodes.filter(node=>node.tagName==='AUDIO').length,0,'Telegram post is embedded through the official widget without extracting or hotlinking its media file');
-assert.ok(huwayniNodes.some(node=>node.tagName==='P'&&/المشغّل الصوتي الأصلي داخل زاد الخير/.test(node.textContent)),'the UI identifies Telegram playback as an in-app player without an outbound link');
+assert.equal(huwayniNodes.filter(node=>node.tagName==='AUDIO').length,0,'no Telegram media is hotlinked as a direct audio file');
 const huwayniPlayerHint=huwayniNodes.find(node=>node.tagName==='P'&&node.textContent.includes('مشغّل YouTube الرسمي'));
 assert.ok(huwayniPlayerHint,'YouTube playback clearly states that an internet connection is required');
 assert.equal(typeof huwayniPlayers[0].listeners.error,'function','YouTube iframe has an error handler for failed player loads');
@@ -291,10 +286,8 @@ cards[3].click();
 const turaifiNodes=[];
 function walkTuraifi(node){turaifiNodes.push(node);for(const child of node.children||[])walkTuraifi(child);}
 walkTuraifi(elements['zad-audio-detail']);
-const turaifiWidget=turaifiNodes.find(node=>node.tagName==='SCRIPT'&&node.src==='https://telegram.org/js/telegram-widget.js?22');
-assert.ok(turaifiWidget,'the verified Turaifi Telegram media post uses the official Telegram widget');
-assert.equal(turaifiWidget.attributes['data-telegram-post'],'abdulazizatarefe/12735','Turaifi widget uses the exact original channel post');
-assert.equal(turaifiNodes.filter(node=>node.tagName==='AUDIO').length,0,'Turaifi audio remains served by Telegram, not copied into Zad Al-Khair');
+assert.equal(turaifiNodes.filter(node=>node.tagName==='SCRIPT'&&node.src==='https://telegram.org/js/telegram-widget.js?22').length,0,'Turaifi Telegram media that is marked unsupported is not embedded as a playable track');
+assert.ok(turaifiNodes.some(node=>node.tagName==='P'&&/مشغّل التضمين يعرض رابط المنشور ولا يوفّر تشغيل الملف الصوتي/.test(node.textContent)),'Turaifi Telegram media stays unavailable in-app instead of sending the user to Telegram');
 
 cards[4].click();
 const khalidDetail=elements['zad-audio-detail'];
