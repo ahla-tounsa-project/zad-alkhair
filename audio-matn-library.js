@@ -55,7 +55,7 @@
   if(scholar.tracks&&scholar.tracks.length){
    const heading=document.createElement('h4');heading.textContent='مواد صوتية مفهرسة';section.append(heading);
    const tracks=document.createElement('div');tracks.className='zad-library-links';
-   scholar.tracks.forEach(track=>{const item=document.createElement('article');item.className='zad-library-card';const name=document.createElement('strong');name.textContent=track.title;const meta=document.createElement('p');meta.textContent=track.series+' • '+track.duration+' • الاستماع عبر صفحة المصدر الرسمية';item.append(name,meta,makeLink('فتح التسجيل في المصدر الأصلي',track.url));tracks.append(item);});
+   scholar.tracks.forEach(track=>{const item=document.createElement('article');item.className='zad-library-card';const name=document.createElement('strong');name.textContent=track.title;const meta=document.createElement('p');meta.textContent=track.series+' • '+track.duration;item.append(name,meta);if(track.audioUrl){const player=document.createElement('audio');player.controls=true;player.preload='none';player.src=track.audioUrl;player.setAttribute('aria-label','تشغيل '+track.title);item.append(player);const hint=document.createElement('p');hint.className='zad-library-note';hint.textContent='تشغيل مباشر من رابط الملف الصوتي المعتمد.';item.append(hint);}else{const hint=document.createElement('p');hint.className='zad-library-note';hint.textContent='التشغيل داخل التطبيق غير متاح لهذه المادة حالياً؛ المصدر لا يوفّر لنا رابط ملف صوتي مباشر تم التحقق منه.';item.append(hint);}item.append(makeLink('فتح التسجيل في المصدر الأصلي',track.url));tracks.append(item);});
    section.append(tracks);
   }
   if(scholar.sources&&scholar.sources.length){
