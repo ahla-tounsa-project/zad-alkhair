@@ -84,7 +84,7 @@ assert.match(html, /\.zad-matn-item\{display:flex;flex-wrap:wrap;/,
 vm.runInNewContext(source, { document, localStorage, console, URL, window, navigator });
 
 const cards = elements['zad-audio-scholars'].children;
-assert.equal(cards.length, 6, 'all six indexed scholar cards render');
+assert.equal(cards.length, 7, 'all seven indexed scholar cards render');
 assert.match(source, /قناة الصوتيات الرسمية على تيليغرام/,'Samir Mustafa official audio channel is indexed as a separate route from the unavailable RSS feed');
 assert.match(source,/أرشيف صوتي مستقل غير رسمي/,'the 560-item Samir audio archive is correctly identified as independent and unofficial, not attributed to the Sheikh');
 assert.match(source,/لا يُنسب إلى الشيخ ولا يُضمّن مشغّله قبل التحقق من الإذن/,'the app explains that the unofficial archive is external-only pending permission');
@@ -360,6 +360,19 @@ assert.match(source,/mode:'external'/,'source data explicitly marks rights-unver
 assert.ok(abbasNodes.some(node=>node.tagName==='A'&&node.href==='https://audio.islamweb.net/audio/lectures/2321'&&node.target==='_blank'&&node.rel==='noopener noreferrer'),'Abbas Islamweb archive opens its own original player page through a safe external link');
 // External source navigation is covered by the exact per-scholar assertions above; matn reader links are tested separately.
 
+cards[6].click();
+const yassinNodes=[];
+function walkYassin(node){yassinNodes.push(node);for(const child of node.children||[])walkYassin(child);}
+walkYassin(elements['zad-audio-detail']);
+const yassinPlayer=yassinNodes.find(node=>node.tagName==='IFRAME'&&node.src==='https://www.youtube.com/embed/OKuzkP_43fA?playsinline=1&rel=0');
+assert.ok(yassinPlayer,'the official-site-referenced Yassine El Amri lecture renders through the original YouTube player');
+assert.ok(yassinNodes.some(node=>node.tagName==='P'&&/لا نقوم بتنزيل الفيديو أو إعادة استضافته/.test(node.textContent)),'Yassine El Amri source clearly states original-player-only use without rehosting');
+assert.equal(yassinPlayer.loading,'lazy','Yassine El Amri YouTube player loads only after opening the scholar detail');
+assert.equal(yassinPlayer.referrerPolicy,'strict-origin-when-cross-origin','Yassine El Amri embed sends only the origin referrer');
+assert.equal(typeof yassinPlayer.listeners.error,'function','Yassine El Amri YouTube player has a recoverable load-error handler');
+assert.equal(window.listenerCount('offline'),1,'the active Yassine El Amri player registers one offline handler');
+assert.equal(window.listenerCount('online'),1,'the active Yassine El Amri player registers one reconnection handler');
+
 failStorageWrite = true;
 const secondBookmark = elements['zad-matn-list'].children[1].children[1].children[0];
 secondBookmark.click();
@@ -391,7 +404,7 @@ assert.equal(JSON.parse(storage.get('zad-library-bookmarks-v1')).length, 2,
 
 
 const indexedYouTubeIds = [...source.matchAll(/youtubeId:'([A-Za-z0-9_-]{11})'/g)].map(match => match[1]);
-assert.equal(indexedYouTubeIds.length, 15, 'the current in-app catalogue contains exactly fifteen YouTube-backed recordings');
+assert.equal(indexedYouTubeIds.length, 16, 'the current in-app catalogue contains exactly sixteen YouTube-backed recordings');
 assert.equal(new Set(indexedYouTubeIds).size, 15, 'every embedded recording has a unique YouTube ID');
 for (const id of indexedYouTubeIds) {
   assert.ok(source.includes('https://www.youtube.com/watch?v=' + id),
