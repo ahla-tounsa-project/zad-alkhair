@@ -1,0 +1,36 @@
+name: Audio RSS import and validation
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '17 4 * * 1'
+  pull_request:
+    paths:
+      - 'scripts/import-audio-rss.js'
+      - 'scripts/test-audio-rss.js'
+      - '.github/workflows/audio-rss-import.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  import-and-validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Test RSS parser and URL checks
+        run: node scripts/test-audio-rss.js
+      - name: Import official audio feed and verify enclosure URLs
+        run: node scripts/import-audio-rss.js
+      - name: Upload verified audio catalog
+        uses: actions/upload-artifact@v4
+        with:
+          name: zad-alkhair-verified-audio-catalog
+          path: audio-rss-catalog.json
+          if-no-files-found: error
+          retention-days: 7
