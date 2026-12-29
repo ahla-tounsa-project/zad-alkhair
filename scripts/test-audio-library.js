@@ -74,6 +74,9 @@ vm.runInNewContext(source, { document, localStorage, console, URL });
 const cards = elements['zad-audio-scholars'].children;
 assert.equal(cards.length, 6, 'all six indexed scholar cards render');
 assert.equal(elements['zad-matn-list'].children.length, 11, 'all eleven matn records render');
+assert.deepEqual(elements['zad-matn-filter'].children.map(option=>option.value),
+  ['الكل','العقيدة','الحديث','التجويد','الفقه','اللغة','saved'],
+  'category options are generated from the catalogue and cannot drift from its taxonomy');
 
 const audioSearch = elements['zad-audio-search'];
 audioSearch.value = 'السيرة النبوية';
