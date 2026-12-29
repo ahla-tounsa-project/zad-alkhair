@@ -104,6 +104,15 @@
   }
   audioDetail.append(back,section);
  }
+ function populateMatnCategories(){
+  if(!matnFilter)return;
+  const current=matnFilter.value||'الكل';
+  const categories=[...new Set(matnItems.map(item=>item.category).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'ar'));
+  const values=['الكل',...categories,'saved'];
+  const options=values.map(value=>{const option=document.createElement('option');option.value=value;option.textContent=value==='saved'?'المحفوظة':value;return option;});
+  matnFilter.replaceChildren(...options);
+  matnFilter.value=values.includes(current)?current:'الكل';
+ }
  function renderMatn(){
   if(!matnList)return;
   const q=normalizeSearchText(matnSearch?.value),cat=matnFilter?.value||'الكل',saved=readSaved();
@@ -162,5 +171,6 @@
  audioSearch?.addEventListener('input',renderScholars);
  matnSearch?.addEventListener('input',renderMatn);
  matnFilter?.addEventListener('change',renderMatn);
+ populateMatnCategories();
  renderScholars();renderMatn();
 })();
