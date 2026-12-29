@@ -51,7 +51,7 @@ assert.match(source, /اطلاع عبر المصدر الأصلي فقط؛ لم 
 assert.equal(new Set(matnSourceUrls).size, 11, 'matn source URLs are unique');
 assert.ok(matnSourceUrls.every(url => url.startsWith('https://')),
   'all indexed matn sources use HTTPS');
-const allSourceUrls = [...source.matchAll(/(?:sourceUrl|url):'([^']+)'/g)].map(match => match[1]);
+const allSourceUrls = [...source.matchAll(/(?:sourceUrl|audioUrl|url):'([^']+)'/g)].map(match => match[1]);
 assert.ok(allSourceUrls.length >= matnSourceUrls.length, 'all external catalogue links are included in source validation');
 assert.ok(allSourceUrls.every(value => {
   try { const parsed = new URL(value); return parsed.protocol === 'https:' && !parsed.username && !parsed.password; }
@@ -66,7 +66,7 @@ assert.match(html, /<option value="saved">المحفوظة<\/option>/,
   'saved-only filter is present in the actual library controls');
 assert.match(html, /\.zad-matn-item\{display:flex;flex-wrap:wrap;/,
   'matn row wraps the embedded reader below its metadata and actions');
-assert.match(source, /if\(track\.audioUrl\)/, 'player is conditional on a direct audio URL');
+assert.match(source, /if\(track\.audioUrl&&safeSourceUrl\(track\.audioUrl\)\)/, 'native player only accepts a validated HTTPS audio URL');
 assert.match(source, /player\.preload='none'/, 'player does not preload large recordings');
 
 vm.runInNewContext(source, { document, localStorage, console, URL });
