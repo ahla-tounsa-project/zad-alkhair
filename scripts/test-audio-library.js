@@ -112,10 +112,10 @@ assert.match(source, /youtube\.com\/watch\?v=vekGK6HA048/,'a second specific lec
 assert.match(source, /أرشيف نداء الإسلام — صفحة المحاضر/,'Abbas Battawi source archive is clearly attributed to Islam Call rather than an official channel');
 assert.match(source, /lesson\/3886\/okft-maa-mghsl-lamot/,'Abbas Battawi first specific audio page is indexed with source provenance');
 assert.match(source, /lesson\/4337\/kss-o-aabr-lbaad-lmot/,'Abbas Battawi second specific audio page is indexed with source provenance');
-assert.equal([...source.matchAll(/audioUrl:'([^']+)'/g)].length,2,'exactly two Abbas Battawi recordings use verified original MP3 stream URLs');
+assert.equal([...source.matchAll(/audioUrl:'([^']+)'/g)].length,3,'two Abbas Battawi source URLs and one official Khalid Al-Fulaij stream are indexed');
 assert.match(source,/audioUrl:'https:\/\/www\.islam-call\.com\/audio\/series\/3886\/alamwat-1\.mp3'/,'first Abbas stream points to the original Islam Call MP3 endpoint');
 assert.match(source,/audioUrl:'https:\/\/www\.islam-call\.com\/audio\/series\/4337\/kasswaebrlbadalmwta\.mp3'/,'second Abbas stream points to the original Islam Call MP3 endpoint');
-assert.match(source,/function safeAudioUrl\(value\)[\s\S]*parsed\.hostname!=='www\.islam-call\.com'/,'direct audio streaming is restricted to the explicitly reviewed source host');
+assert.match(source,/function safeAudioUrl\(value\)[\s\S]*files\.faqieh\.com[\s\S]*ojsa665a56gzzht65sqodnqm9uny/,'direct audio streaming is restricted to exact reviewed Islam Call and Faqieh endpoints');
 assert.equal([...source.matchAll(/externalOnly:true/g)].length,4,'four Islamweb archives are linked externally only because their terms restrict public redistribution');
 assert.match(source,/audio\/lectures\/1074/,'Samir Mustafa Faraj archive is linked as an external-only source after name identity confirmation');
 assert.match(source,/audio\/lectures\/452/,'Abu Ishaq Al-Huwaini archive is linked as an external-only source');
@@ -295,11 +295,17 @@ const khalidDetail=elements['zad-audio-detail'];
 const khalidNodes=[];
 function walkKhalid(node){khalidNodes.push(node);for(const child of node.children||[])walkKhalid(child);}
 walkKhalid(khalidDetail);
-assert.equal(khalidNodes.filter(node=>node.tagName==='IFRAME'&&node.src.startsWith('https://www.youtube.com/embed/')).length,4,'four verified Khalid Al-Fulaij lessons render in-app players');
-assert.equal(khalidNodes.filter(node=>node.tagName==='IFRAME'&&node.src.startsWith('https://faqieh.com/')).length,0,
-  'the full Faqieh webpage is not embedded as a substitute for an in-app audio player');
-assert.ok(khalidNodes.some(node=>/لن نفتح صفحة الموقع أو نخرجك من التطبيق/.test(node.textContent)),
-  'Faqieh recordings without a direct stream remain unavailable without sending the user to a website');
+assert.equal(khalidNodes.filter(node=>node.tagName==='IFRAME'&&node.src.startsWith('https://www.youtube.com/embed/')).length,4,'four verified Khalid Al-Fulaij YouTube lessons render in-app players');
+assert.equal(khalidNodes.filter(node=>node.tagName==='IFRAME'&&node.src.startsWith('https://faqieh.com/')).length,0,'the full Faqieh webpage is not embedded as a substitute for a native audio player');
+const khalidDirectAudio=khalidNodes.filter(node=>node.tagName==='AUDIO');
+assert.equal(khalidDirectAudio.length,1,'the official Faqieh recording renders in a native HTML5 audio player');
+assert.equal(khalidDirectAudio[0].src,'https://files.faqieh.com/ojsa665a56gzzht65sqodnqm9uny','the native player uses the exact reviewed audio/webm endpoint');
+assert.equal(khalidDirectAudio[0].preload,'none','the native audio player does not preload the full recording');
+assert.equal(typeof khalidDirectAudio[0].listeners.error,'function','direct audio playback exposes a recoverable error message');
+assert.equal(typeof khalidDirectAudio[0].listeners.playing,'function','direct audio playback reports when the stream starts');
+assert.ok(khalidNodes.some(node=>/خدمة فتاوى الفليج الرسمية/.test(node.textContent)),'the direct stream is attributed to the official Faqieh service');
+assert.equal(window.listenerCount('offline'),5,'the four YouTube players and the new native audio player register offline handlers');
+assert.equal(window.listenerCount('online'),5,'the four YouTube players and the new native audio player register reconnection handlers');
 
 cards[5].click();
 const abbasDetail = elements['zad-audio-detail'];
