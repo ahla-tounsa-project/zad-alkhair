@@ -108,6 +108,7 @@ async function main() {
     };
     fs.writeFileSync(path.resolve(process.cwd(), 'audio-rss-fetch-status.json'), JSON.stringify(diagnostic, null, 2) + '\\n');
     console.error('SOURCE_UNREACHABLE: retried 3 times; diagnostic report written.');
+    process.exitCode = 2;
     return;
   }
     if (Buffer.byteLength(xml, 'utf8') > MAX_FEED_BYTES) throw new Error('RSS feed exceeds the 10 MiB safety limit.');
