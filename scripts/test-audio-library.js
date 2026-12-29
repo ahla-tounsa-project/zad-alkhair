@@ -244,6 +244,13 @@ const huwayniPlayers=huwayniNodes.filter(node=>node.tagName==='IFRAME'&&node.src
 assert.equal(huwayniPlayers.length,5,'five full lectures from the official Huwaini YouTube channel render in-app players');
 assert.ok(huwayniPlayers.every(node=>node.loading==='lazy'),'YouTube embeds are lazy-loaded to limit network use');
 assert.ok(huwayniPlayers.every(node=>node.src.includes('?playsinline=1&rel=0')),'YouTube embeds use inline playback and disable unrelated recommendations');
+const huwayniTelegramWidget=huwayniNodes.find(node=>node.tagName==='SCRIPT'&&node.src==='https://telegram.org/js/telegram-widget.js?22');
+assert.ok(huwayniTelegramWidget,'the verified Huwaini Telegram audio post loads Telegram official post widget script');
+assert.equal(huwayniTelegramWidget.attributes['data-telegram-post'],'Alheweny/58872','Huwaini widget is pinned to the exact official audio post');
+assert.equal(huwayniTelegramWidget.attributes['data-width'],'100%','Telegram player fills the mobile app content width');
+assert.equal(huwayniTelegramWidget.attributes['data-userpic'],'false','Telegram embed avoids unnecessary profile imagery');
+assert.equal(huwayniNodes.filter(node=>node.tagName==='AUDIO').length,0,'Telegram post is embedded through the official widget without extracting or hotlinking its media file');
+assert.ok(huwayniNodes.some(node=>node.tagName==='P'&&/مشغّل Telegram الرسمي/.test(node.textContent)),'the UI identifies the official Telegram playback route');
 const huwayniPlayerHint=huwayniNodes.find(node=>node.tagName==='P'&&node.textContent.includes('يتطلب اتصالاً بالإنترنت'));
 assert.ok(huwayniPlayerHint,'YouTube playback clearly states that an internet connection is required');
 assert.equal(typeof huwayniPlayers[0].listeners.error,'function','YouTube iframe has an error handler for failed player loads');
@@ -263,6 +270,15 @@ const mahmoudNodes=[];
 function walkMahmoud(node){mahmoudNodes.push(node);for(const child of node.children||[])walkMahmoud(child);}
 walkMahmoud(mahmoudDetail);
 assert.equal(mahmoudNodes.filter(node=>node.tagName==='IFRAME'&&node.src.startsWith('https://www.youtube.com/embed/')).length,2,'both verified Mahmoud Shaaban videos render in-app players');
+
+cards[3].click();
+const turaifiNodes=[];
+function walkTuraifi(node){turaifiNodes.push(node);for(const child of node.children||[])walkTuraifi(child);}
+walkTuraifi(elements['zad-audio-detail']);
+const turaifiWidget=turaifiNodes.find(node=>node.tagName==='SCRIPT'&&node.src==='https://telegram.org/js/telegram-widget.js?22');
+assert.ok(turaifiWidget,'the verified Turaifi Telegram media post uses the official Telegram widget');
+assert.equal(turaifiWidget.attributes['data-telegram-post'],'abdulazizatarefe/12735','Turaifi widget uses the exact original channel post');
+assert.equal(turaifiNodes.filter(node=>node.tagName==='AUDIO').length,0,'Turaifi audio remains served by Telegram, not copied into Zad Al-Khair');
 
 cards[4].click();
 const khalidDetail=elements['zad-audio-detail'];
