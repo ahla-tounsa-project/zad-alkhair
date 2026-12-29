@@ -237,8 +237,10 @@ assert.ok(samirYoutubePlayers.every(node=>node.referrerPolicy==='strict-origin-w
 assert.equal(all.filter(node=>node.tagName==='SCRIPT'&&node.src==='https://telegram.org/js/telegram-widget.js?22').length,0,'Telegram posts that only link to audio files are not embedded as if they were in-app players');
 assert.doesNotMatch(source,/telegram-widget\\.js/,'the audio library does not load a Telegram widget that redirects audio clicks outside the app');
 assert.match(source,/المصدر الرسمي على Telegram، لكن مشغّل التضمين يعرض رابط المنشور ولا يوفّر تشغيل الملف الصوتي داخل التطبيق/,'Telegram posts are explicitly kept unavailable when the official embed only links out');
-assert.equal(all.filter(node => node.tagName === 'A' && node.href.includes('soundcloud.com/shsamirmostafa/')).length, 0,
-  'SoundCloud audio entries do not expose outbound links from the listening screen');
+const samirSoundCloudLink=all.find(node=>node.tagName==='A'&&node.href==='https://soundcloud.com/shsamirmostafa/bpsiflycy4jn');
+assert.ok(samirSoundCloudLink,'the official Samir SoundCloud recording has a user-initiated external source link');
+assert.equal(samirSoundCloudLink.target,'_blank','the original SoundCloud source opens outside the app only after user action');
+assert.equal(samirSoundCloudLink.rel,'noopener noreferrer','external source link is isolated from the app window');
 assert.ok(all.some(node => /التشغيل داخل زاد الخير غير متاح لهذه المادة حالياً/.test(node.textContent)),
   'SoundCloud items clearly state that in-app playback is not yet available');
 assert.ok(all.some(node => /شروط SoundCloud تقيّد تجميع محتواه/.test(node.textContent)),
@@ -259,6 +261,7 @@ assert.equal(huwayniNodes.filter(node=>node.tagName==='SCRIPT'&&node.src==='http
 assert.equal(huwayniNodes.filter(node=>node.tagName==='SCRIPT'&&node.src==='https://telegram.org/js/telegram-widget.js?22').length,0,'Huwaini Telegram audio does not trigger external navigation');
 const huwayniSoundCloudPlayer=huwayniNodes.find(node=>node.tagName==='IFRAME'&&node.src.startsWith('https://w.soundcloud.com/player/'));
 assert.equal(huwayniSoundCloudPlayer, undefined, 'the official Huwaini SoundCloud track remains unembedded pending written consent for this separate service');
+assert.ok(huwayniNodes.some(node=>node.tagName==='A'&&node.href==='https://soundcloud.com/alhuwayni/sjmxlkjumuw6'),'Huwaini original SoundCloud page is reachable as an external link');
 assert.ok(huwayniNodes.some(node => /شروط المنصة تمنع تجميع محتواها داخل خدمة صوتية مستقلة/.test(node.textContent)), 'Huwaini SoundCloud rights restriction is visible in-app');
 assert.equal(huwayniNodes.filter(node=>node.tagName==='AUDIO').length,0,'no Telegram media is hotlinked as a direct audio file');
 const huwayniPlayerHint=huwayniNodes.find(node=>node.tagName==='P'&&node.textContent.includes('مشغّل YouTube الرسمي'));
@@ -286,7 +289,7 @@ const turaifiNodes=[];
 function walkTuraifi(node){turaifiNodes.push(node);for(const child of node.children||[])walkTuraifi(child);}
 walkTuraifi(elements['zad-audio-detail']);
 assert.equal(turaifiNodes.filter(node=>node.tagName==='SCRIPT'&&node.src==='https://telegram.org/js/telegram-widget.js?22').length,0,'Turaifi Telegram media that is marked unsupported is not embedded as a playable track');
-assert.equal(turaifiNodes.filter(node=>node.tagName==='A').length,0,'Turaifi Telegram media cards do not expose an external link');
+assert.ok(turaifiNodes.some(node=>node.tagName==='A'&&node.href==='https://t.me/abdulazizatarefe/12735'&&node.rel==='noopener noreferrer'),'Turaifi official Telegram audio is available through a safe external source link');
 
 cards[4].click();
 const khalidDetail=elements['zad-audio-detail'];
@@ -313,7 +316,9 @@ assert.equal(abbasNodes.filter(node=>node.tagName==='AUDIO').length,0,'no direct
 assert.equal(window.listenerCount('offline'),0,'external-only recordings do not register in-app player network listeners');
 assert.equal(window.listenerCount('online'),0,'external-only recordings do not register reconnection listeners');
 assert.ok(abbasNodes.some(node=>node.tagName==='P'&&/لا يتوفر لهذه المادة حالياً بث مباشر/.test(node.textContent)),'Abbas recordings without verified embed permission stay unavailable inside the app without outbound navigation');
-assert.equal(abbasNodes.filter(node=>node.tagName==='A').length,0,'Abbas audio cards expose no external links');
+assert.equal(abbasNodes.filter(node=>node.tagName==='AUDIO').length,0,'Abbas original MP3 URLs are not hotlinked into the app');
+assert.equal(abbasNodes.filter(node=>node.tagName==='A').length,2,'Abbas source pages are available as user-initiated external links without direct audio hotlinking');
+assert.ok(abbasNodes.filter(node=>node.tagName==='A').every(node=>node.target==='_blank'&&node.rel==='noopener noreferrer'),'Abbas external links are opened safely in a separate browser context');
 assert.match(source,/mode:'external'/,'source data explicitly marks rights-unverified tracks as external-only');
 assert.ok(abbasNodes.some(node=>node.tagName==='P'&&/أرشيف إسلام ويب يُفتح على موقعه فقط/.test(node.textContent)),'Islamweb archive attribution and rights restriction remain visible as non-clickable source metadata');
 assert.equal(all.filter(node=>node.tagName==='A'&&(/\/lesson\/(?:3886|4337)\//.test(node.href)||/samirmoustafa\.com\/audio/.test(node.href))).length,0,
