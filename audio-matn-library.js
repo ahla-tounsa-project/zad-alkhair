@@ -2,7 +2,7 @@
  'use strict';
  const $=id=>document.getElementById(id);
  const audioScholars=[
-  {id:'samir-mustafa',name:'الشيخ سمير مصطفى',note:'مصادر رسمية مرتبطة بحسابات الشيخ. توجد منشورات صوتية فعلية بالقناة الرسمية؛ جودة كل تسجيل تحتاج فحصاً مستقلاً قبل وصفه بالنقي أو العالي.',audioQuality:'لم تُقَس الجودة تقنياً بعد — لا نعتمد وصف «صوت واضح» قبل اختبار العينة.',sources:[{label:'يوتيوب الرسمي',url:'https://www.youtube.com/@samirmoustafa'},{label:'المكتبة الصوتية الرسمية — 560 محاضرة MP3',url:'https://samirmoustafa.com/audio'},{label:'تيليغرام الرسمي',url:'https://t.me/sh_samirmostafa'},{label:'عينة صوتية منشورة بالقناة الرسمية',url:'https://t.me/s/sh_samirmostafa/17377'},{label:'ساوند كلاود الرسمي',url:'https://soundcloud.com/shsamirmostafa'},{label:'قناة الصوتيات على تيليغرام',url:'https://t.me/sotyaat_samir'}]},
+  {id:'samir-mustafa',name:'الشيخ سمير مصطفى',note:'مصادر رسمية مرتبطة بحسابات الشيخ. توجد منشورات صوتية فعلية بالقناة الرسمية؛ جودة كل تسجيل تحتاج فحصاً مستقلاً قبل وصفه بالنقي أو العالي.',audioQuality:'لم تُقَس جودة ملف MP3 تقنياً بعد. توجد عينة تشغيل عبر فيديو منشور بالقناة الرسمية.',playableVideos:[{title:'كل مكتوب = عُمق الإيمان بالقــدر',videoId:'bkrn5JjMCxY',url:'https://www.youtube.com/watch?v=bkrn5JjMCxY',sourceLabel:'قناة الشيخ سمير مصطفى الرسمية — YouTube'}],sources:[{label:'يوتيوب الرسمي',url:'https://www.youtube.com/@samirmoustafa'},{label:'المكتبة الصوتية الرسمية — 560 محاضرة MP3',url:'https://samirmoustafa.com/audio'},{label:'تيليغرام الرسمي',url:'https://t.me/sh_samirmostafa'},{label:'عينة صوتية منشورة بالقناة الرسمية',url:'https://t.me/s/sh_samirmostafa/17377'},{label:'ساوند كلاود الرسمي',url:'https://soundcloud.com/shsamirmostafa'},{label:'قناة الصوتيات على تيليغرام',url:'https://t.me/sotyaat_samir'}]},
   {id:'abu-ishaq-al-huwaini',name:'الشيخ أبو إسحاق الحويني',note:'الموقع والقنوات الرسمية للشيخ رحمه الله. لم نثبت بعد جودة عينات صوتية بعينها.',audioQuality:'لم تُقَس الجودة تقنياً بعد — يلزم فحص عينة قبل اعتمادها كتسجيل واضح.',sources:[{label:'يوتيوب الرسمي',url:'https://www.youtube.com/@AlHuwayni'},{label:'تيليغرام الرسمي',url:'https://t.me/Alheweny'},{label:'ساوند كلاود الرسمي',url:'https://soundcloud.com/alhuwayni'},{label:'الموقع الرسمي',url:'https://alhuwayni.com'}]},
   {id:'mahmoud-shaaban',name:'الشيخ محمود شعبان',note:'وجدنا قناة تيليغرام تنشر مقاطع باسمه، لكنها تصرّح بأنها غير رسمية؛ لذلك لم نعتمدها ولم ننسب محتواها إليه.'},
   {id:'abdulaziz-al-turaifi',name:'الشيخ عبد العزيز الطريفي',note:'قناة تيليغرام تصرّح بأنها القناة الرسمية للشيخ، وتحتوي منشورات صوتية. جودة التسجيلات لم تُختبر بعد.',audioQuality:'لم تُقَس الجودة تقنياً بعد — يلزم فحص عينة قبل اعتمادها كتسجيل واضح.',sources:[{label:'تيليغرام الرسمي',url:'https://t.me/abdulazizatarefe'},{label:'منشورات صوتية بالقناة الرسمية',url:'https://t.me/s/abdulazizatarefe'}]},
@@ -38,7 +38,7 @@
    const card=document.createElement('article');card.className='zad-library-card';
    const title=document.createElement('h3');title.textContent=x.name;
    const note=document.createElement('p');note.textContent=x.note;
-   const status=document.createElement('span');status.className='zad-library-status';status.textContent=x.sources?'مصادر منشورة موثقة':'قيد التثبت';
+   const status=document.createElement('span');status.className='zad-library-status';status.textContent=x.playableVideos?.length?'توجد عينة تشغيل رسمية':'مصادر رسمية قيد فحص التشغيل';
    card.append(title,note,status);card.tabIndex=0;card.setAttribute('role','button');card.addEventListener('click',()=>openScholar(x));card.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openScholar(x)}});audioGrid.append(card);
   });
   if(audioNotice)audioNotice.textContent='نربط بالمصادر الأصلية للاستماع الخارجي. لا نستضيف التسجيلات ولا نعيد نشرها دون إذن واضح.';
@@ -52,6 +52,24 @@
   const note=document.createElement('p');note.textContent=scholar.note;
   const section=document.createElement('div');section.className='zad-library-card';section.append(title,note);
   if(scholar.audioQuality){const quality=document.createElement('p');quality.className='zad-library-note';quality.textContent='حالة جودة الصوت: '+scholar.audioQuality;section.append(quality);}
+  if(Array.isArray(scholar.playableVideos)&&scholar.playableVideos.length){
+   const playerTitle=document.createElement('h4');playerTitle.textContent='عينة قابلة للتشغيل عبر المصدر الرسمي';
+   section.append(playerTitle);
+   scholar.playableVideos.forEach(video=>{
+    if(!/^[A-Za-z0-9_-]{11}$/.test(video.videoId||''))return;
+    const player=document.createElement('iframe');
+    player.className='zad-audio-embed';
+    player.title=video.title+' — مشغل يوتيوب الرسمي';
+    player.src='https://www.youtube-nocookie.com/embed/'+video.videoId;
+    player.loading='lazy';
+    player.referrerPolicy='strict-origin-when-cross-origin';
+    player.allow='accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
+    player.allowFullscreen=true;
+    player.style.width='100%';player.style.aspectRatio='16 / 9';player.style.border='0';player.style.borderRadius='12px';
+    const caption=document.createElement('p');caption.className='zad-library-note';caption.textContent=video.title+' — تشغيل مضمّن من '+video.sourceLabel+' (ليس ملف MP3 مستقلاً).';
+    section.append(player,caption,makeLink('فتح التسجيل على YouTube',video.url));
+   });
+  }
   if(scholar.sources&&scholar.sources.length){
    const list=document.createElement('div');list.className='zad-library-links';
    scholar.sources.forEach(source=>list.append(makeLink('فتح '+source.label,source.url)));
