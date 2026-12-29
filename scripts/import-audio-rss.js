@@ -104,9 +104,16 @@ async function main() {
       attempts: 3,
       error: error.name === 'AbortError' ? 'connection_timeout' : 'network_fetch_failed',
       message: String(error.message || error).slice(0, 240),
+      cause: error.cause ? {
+        name: String(error.cause.name || '').slice(0, 80),
+        code: String(error.cause.code || '').slice(0, 80),
+        syscall: String(error.cause.syscall || '').slice(0, 80),
+        hostname: String(error.cause.hostname || '').slice(0, 160),
+        message: String(error.cause.message || '').slice(0, 240)
+      } : null,
       note: 'No claim is made about feed contents; no audio items were imported.'
     };
-    fs.writeFileSync(path.resolve(process.cwd(), 'audio-rss-fetch-status.json'), JSON.stringify(diagnostic, null, 2) + '\\n');
+    fs.writeFileSync(path.resolve(process.cwd(), 'audio-rss-fetch-status.json'), JSON.stringify(diagnostic, null, 2) + '\n');
     console.error('SOURCE_UNREACHABLE: retried 3 times; diagnostic report written.');
     process.exitCode = 2;
     return;
