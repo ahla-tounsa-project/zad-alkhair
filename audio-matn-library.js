@@ -98,9 +98,9 @@
   if(scholar.audioQuality){const quality=document.createElement('p');quality.className='zad-library-note';quality.textContent='حالة جودة الصوت: '+scholar.audioQuality;section.append(quality);}
   if(scholar.collections&&scholar.collections.length){
    const collectionHeading=document.createElement('h4');collectionHeading.textContent='السلاسل والفهارس الصوتية الرسمية';section.append(collectionHeading);
-   const collectionLinks=document.createElement('div');collectionLinks.className='zad-library-links';
-   scholar.collections.forEach(collection=>collectionLinks.append(makeLink(collection.label,collection.url)));
-   section.append(collectionLinks);
+   const collectionLabels=document.createElement('div');collectionLabels.className='zad-library-links';
+   scholar.collections.forEach(collection=>{const label=document.createElement('p');label.textContent=collection.label+' — المصدر محفوظ للتوثيق فقط؛ لا يفتح رابطاً خارجياً من شاشة الاستماع.';collectionLabels.append(label);});
+   section.append(collectionLabels);
   }
   if(scholar.tracks&&scholar.tracks.length){
    const heading=document.createElement('h4');heading.textContent='مواد صوتية مفهرسة';section.append(heading);
@@ -157,13 +157,13 @@
     if(parsed.protocol!=='https:'||parsed.hostname!=='soundcloud.com'||! /^[a-z0-9_-]+$/i.test(trackSlug))throw new Error('رابط ساوند كلاود غير معتمد');
     const item=document.createElement('article');item.className='zad-library-card';
     const name=document.createElement('strong');name.textContent=track.title;
-    item.append(name,makeLink('فتح التسجيل على SoundCloud',track.url));tracks.append(item);
+    const note=document.createElement('p');note.className='zad-library-note';note.textContent='التشغيل داخل زاد الخير غير متاح لهذه المادة حالياً؛ لا نعرض رابطاً خارجياً ولا نخرجك من التطبيق.';item.append(name,note);tracks.append(item);
    });
    section.append(tracks);
   }
   if(scholar.sources&&scholar.sources.length){
    const list=document.createElement('div');list.className='zad-library-links';
-   scholar.sources.forEach(source=>list.append(makeLink('فتح '+source.label,source.url)));
+   scholar.sources.forEach(source=>{const label=document.createElement('p');label.textContent='المصدر: '+source.label+' — محفوظ للتوثيق ولا يفتح موقعاً من شاشة الاستماع.';list.append(label);});
    if(scholar.sources.some(source=>source.externalOnly)){
     const rightsNote=document.createElement('p');rightsNote.className='zad-library-note';rightsNote.textContent='أرشيف إسلام ويب يُفتح على موقعه فقط. شروطه تقصر تنزيل المحتوى على الاستخدام الشخصي غير التجاري وتمنع إعادة عرضه أو نشره علناً دون موافقة كتابية؛ لذلك لا نضمّن ملفاته داخل التطبيق.';section.append(rightsNote);
    }
