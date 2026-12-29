@@ -48,6 +48,20 @@ const cards = elements['zad-audio-scholars'].children;
 assert.equal(cards.length, 6, 'all six indexed scholar cards render');
 assert.equal(elements['zad-matn-list'].children.length, 11, 'all eleven matn records render');
 
+const audioSearch = elements['zad-audio-search'];
+audioSearch.value = 'السيرة النبوية';
+audioSearch.listeners.input();
+assert.equal(elements['zad-audio-scholars'].children.length, 1,
+  'audio search indexes official collection names');
+assert.equal(elements['zad-audio-scholars'].children[0].children[0].textContent, 'الشيخ سمير مصطفى',
+  'collection search returns the scholar who owns the collection');
+audioSearch.value = 'soundcloud';
+audioSearch.listeners.input();
+assert.equal(elements['zad-audio-scholars'].children.length, 2,
+  'audio search also indexes source URLs');
+audioSearch.value = '';
+audioSearch.listeners.input();
+
 const matnSearch = elements['zad-matn-search'];
 matnSearch.value = '  الأُصُول   ';
 matnSearch.listeners.input();
