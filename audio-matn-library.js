@@ -104,7 +104,10 @@
     const item=document.createElement('article');item.className='zad-library-card';
     const name=document.createElement('strong');name.textContent=track.title;
     const meta=document.createElement('p');meta.textContent=track.series+' • '+track.duration;item.append(name,meta);
-    if(track.audioUrl){
+    if(track.mode==='external'){
+     const hint=document.createElement('p');hint.className='zad-library-note';hint.textContent='التشغيل عبر صفحة المصدر الأصلية فقط. لا نضمّن ملف الصوت داخل التطبيق قبل التحقق من إذن التضمين؛ افتح صفحة التسجيل الأصلية للاستماع من المنصة الناشرة.';
+     item.append(hint);
+    }else if(track.audioUrl){
      const player=document.createElement('audio');player.controls=true;player.preload='none';player.src=safeAudioUrl(track.audioUrl);player.setAttribute('aria-label','مشغّل الصوت: '+track.title);
      const hint=document.createElement('p');hint.className='zad-library-note';hint.textContent='تشغيل مباشر من خادم أرشيف نداء الإسلام الأصلي؛ لا تنزيل أو تخزين داخل التطبيق. الموقع يعرض رابط تشغيل عاماً، لكن لم نعثر على تصريح مستقل لإعادة تضمينه في تطبيق آخر؛ لذلك يبقى الربط تجريبياً على هذا الفرع ولا يُنشر قبل حسم الإذن. يتطلب اتصالاً بالإنترنت.';
      const onOffline=()=>{hint.textContent='انقطع اتصال الإنترنت؛ أوقف أو أعد تشغيل المادة بعد عودة الاتصال.';};
