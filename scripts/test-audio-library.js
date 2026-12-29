@@ -323,7 +323,7 @@ assert.match(source,/mode:'external'/,'source data explicitly marks rights-unver
 assert.ok(abbasNodes.some(node=>node.tagName==='P'&&/أرشيف إسلام ويب يُفتح على موقعه فقط/.test(node.textContent)),'Islamweb archive attribution and rights restriction remain visible as non-clickable source metadata');
 const audioSourceLinks=all.filter(node=>node.tagName==='A'&&(/\/lesson\/(?:3886|4337)\//.test(node.href)||/samirmoustafa\.com\/audio/.test(node.href)));
 assert.equal(audioSourceLinks.length,7,'verified original audio source pages remain available as external-only links');
-assert.ok(audioSourceLinks.every(node=>node.target==='_blank'&&node.rel==='noopener noreferrer'&&node.protocol==='https:'),'all original audio source links use HTTPS and safe external navigation');
+assert.ok(audioSourceLinks.every(node=>node.target==='_blank'&&node.rel==='noopener noreferrer'&&typeof node.href==='string'&&node.href.startsWith('https://')),'all original audio source links use HTTPS and safe external navigation');
 
 failStorageWrite = true;
 const secondBookmark = elements['zad-matn-list'].children[1].children[1].children[0];
