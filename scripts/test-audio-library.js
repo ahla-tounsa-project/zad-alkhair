@@ -325,7 +325,7 @@ assert.equal(window.listenerCount('offline'),0,'external-only recordings do not 
 assert.equal(window.listenerCount('online'),0,'external-only recordings do not register reconnection listeners');
 assert.ok(abbasNodes.some(node=>node.tagName==='P'&&/لم نتحقق من بث مباشر يمكن تضمينه داخل زاد الخير مع حفظ حقوق المصدر/.test(node.textContent)),'Abbas recordings without verified embed permission stay unavailable inside the app while preserving original source links');
 assert.equal(abbasNodes.filter(node=>node.tagName==='AUDIO').length,0,'Abbas original MP3 URLs are not hotlinked into the app');
-assert.equal(abbasNodes.filter(node=>node.tagName==='A').length,2,'Abbas source pages are available as user-initiated external links without direct audio hotlinking');
+assert.equal(abbasNodes.filter(node=>node.tagName==='A').length,4,'Abbas original lesson pages, author archive and Islamweb archive are available as user-initiated external links without direct audio hotlinking');
 assert.ok(abbasNodes.filter(node=>node.tagName==='A').every(node=>node.target==='_blank'&&node.rel==='noopener noreferrer'),'Abbas external links are opened safely in a separate browser context');
 assert.match(source,/mode:'external'/,'source data explicitly marks rights-unverified tracks as external-only');
 assert.ok(abbasNodes.some(node=>node.tagName==='A'&&node.href==='https://audio.islamweb.net/audio/lectures/2321'&&node.target==='_blank'&&node.rel==='noopener noreferrer'),'Abbas Islamweb archive opens its own original player page through a safe external link');
