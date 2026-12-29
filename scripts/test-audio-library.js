@@ -234,8 +234,10 @@ assert.ok(samirYoutubePlayers.every(node=>node.loading==='lazy'),'Samir YouTube 
 const samirTelegramWidget=all.find(node=>node.tagName==='SCRIPT'&&node.src==='https://telegram.org/js/telegram-widget.js?22'&&node.attributes['data-telegram-post']==='sh_samirmostafa/17377');
 assert.ok(samirTelegramWidget,'the official Samir Mustafa Telegram audio sample is embedded through Telegram official widget');
 assert.equal(samirTelegramWidget.attributes['data-width'],'100%','Samir Telegram embed fills the mobile content width');
-assert.equal(all.filter(node => node.tagName === 'A' && node.href.includes('soundcloud.com/shsamirmostafa/')).length, 4,
-  'all four SoundCloud tracks remain accessible through their original source pages');
+assert.equal(all.filter(node => node.tagName === 'A' && node.href.includes('soundcloud.com/shsamirmostafa/')).length, 0,
+  'SoundCloud audio entries do not expose outbound links from the listening screen');
+assert.ok(all.some(node => /التشغيل داخل زاد الخير غير متاح لهذه المادة حالياً/.test(node.textContent)),
+  'SoundCloud items clearly state that in-app playback is not yet available');
 assert.ok(all.some(node => /شروط SoundCloud تقيّد تجميع محتواه/.test(node.textContent)),
   'the app explains why SoundCloud tracks remain external-only pending permission');
 assert.equal(all.filter(node => node.tagName === 'AUDIO').length, 0,
@@ -292,12 +294,10 @@ const khalidNodes=[];
 function walkKhalid(node){khalidNodes.push(node);for(const child of node.children||[])walkKhalid(child);}
 walkKhalid(khalidDetail);
 assert.equal(khalidNodes.filter(node=>node.tagName==='IFRAME'&&node.src.startsWith('https://www.youtube.com/embed/')).length,4,'four verified Khalid Al-Fulaij lessons render in-app players');
-const faqiehPlayer=khalidNodes.find(node=>node.tagName==='IFRAME'&&node.src==='https://faqieh.com/ar/media/409021');
-assert.ok(faqiehPlayer,'the verified Faqieh audio page is embedded as its original hosted player');
-assert.equal(faqiehPlayer.loading,'lazy','the Faqieh source page is lazy-loaded');
-assert.equal(faqiehPlayer.attributes.height,'640','the original source player has a mobile-usable viewport');
-assert.equal(faqiehPlayer.attributes.allow,'autoplay; encrypted-media; picture-in-picture','the embedded source page can use its own media controls');
-assert.equal(typeof faqiehPlayer.listeners.error,'function','a failed Faqieh page embed displays an external-source fallback');
+assert.equal(khalidNodes.filter(node=>node.tagName==='IFRAME'&&node.src.startsWith('https://faqieh.com/')).length,0,
+  'the full Faqieh webpage is not embedded as a substitute for an in-app audio player');
+assert.ok(khalidNodes.some(node=>/لا يفتح صفحة الموقع أو نخرجك من التطبيق/.test(node.textContent)),
+  'Faqieh recordings without a direct stream remain unavailable without sending the user to a website');
 
 cards[5].click();
 const abbasDetail = elements['zad-audio-detail'];
@@ -356,8 +356,8 @@ for (const id of indexedYouTubeIds) {
   assert.ok(source.includes('https://www.youtube.com/watch?v=' + id),
     'each embedded YouTube ID has a matching original watch-page URL: ' + id);
 }
-assert.match(source, /فتح التسجيل في المصدر الأصلي/,
-  'every embedded recording retains an explicit original-source fallback link');
+assert.doesNotMatch(source, /item\.append\(makeLink\('فتح التسجيل في المصدر الأصلي'/,
+  'audio track cards do not create outbound links that leave the app');
 assert.match(source, /player\.addEventListener\('error'/,
   'the embedded player exposes a recoverable iframe-load failure message');
 
