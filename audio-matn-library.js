@@ -100,7 +100,8 @@
    const tracks=document.createElement('div');tracks.className='zad-library-links';
    scholar.soundcloudTracks.forEach(track=>{
     const parsed=new URL(track.url);
-    if(parsed.protocol!=='https:'||parsed.hostname!=='soundcloud.com'||!/^\\/shsamirmostafa\\/[a-z0-9_-]+\\/?$/i.test(parsed.pathname))throw new Error('رابط ساوند كلاود غير معتمد');
+    const pathPrefix='/shsamirmostafa/';const trackSlug=parsed.pathname.startsWith(pathPrefix)?parsed.pathname.slice(pathPrefix.length):'';
+    if(parsed.protocol!=='https:'||parsed.hostname!=='soundcloud.com'||! /^[a-z0-9_-]+$/i.test(trackSlug))throw new Error('رابط ساوند كلاود غير معتمد');
     const embed=new URL('https://w.soundcloud.com/player/');
     embed.searchParams.set('url',parsed.href);
     embed.searchParams.set('auto_play','false');
