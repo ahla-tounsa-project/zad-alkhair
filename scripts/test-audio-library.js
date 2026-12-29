@@ -23,19 +23,20 @@ class Element {
 
 const ids = [
   'zad-audio-scholars', 'zad-audio-search', 'zad-audio-notice',
-  'zad-audio-detail', 'zad-matn-list', 'zad-matn-search', 'zad-matn-filter'
+  'zad-audio-detail', 'zad-matn-list', 'zad-matn-search', 'zad-matn-filter', 'zad-matn-storage-status'
 ];
 const elements = Object.fromEntries(ids.map(id => [id, new Element('div')]));
 elements['zad-matn-filter'].value = 'الكل';
 
 const storage = new Map();
+let failStorageWrite = false, failStorageRead = false;
 const document = {
   getElementById(id) { return elements[id] || null; },
   createElement(tag) { return new Element(tag); }
 };
 const localStorage = {
-  getItem(key) { return storage.has(key) ? storage.get(key) : null; },
-  setItem(key, value) { storage.set(key, String(value)); }
+  getItem(key) { if (failStorageRead) throw new Error('storage read blocked'); return storage.has(key) ? storage.get(key) : null; },
+  setItem(key, value) { if (failStorageWrite) throw new Error('storage quota exceeded'); storage.set(key, String(value)); }
 };
 
 const source = fs.readFileSync('audio-matn-library.js', 'utf8');
@@ -142,4 +143,19 @@ assert.equal(all.filter(node => node.tagName === 'A').length >= 14, true,
 assert.equal(all.some(node => /التشغيل داخل التطبيق غير متاح/.test(node.textContent)),
   true, 'the user is told why in-app playback is unavailable');
 
-console.log('PASS: scholar index, matn index, official links, conditional player, and honest playback state');
+failStorageWrite = true;
+const secondBookmark = elements['zad-matn-list'].children[1].children[1].children[0];
+secondBookmark.click();
+assert.equal(elements['zad-matn-storage-status'].textContent.includes('مؤقتاً'), true,
+  'storage write failures are disclosed instead of silently claiming persistent saving');
+assert.equal(elements['zad-matn-list'].children.filter(row => row.children[1].children[0].textContent === '★ محفوظ').length, 2,
+  'bookmarks remain available in memory for the current session after a storage failure');
+failStorageWrite = false;
+const thirdBookmark = elements['zad-matn-list'].children[2].children[1].children[0];
+thirdBookmark.click();
+assert.equal(elements['zad-matn-storage-status'].textContent, '',
+  'successful persistence clears the storage warning');
+assert.equal(JSON.parse(storage.get('zad-library-bookmarks-v1')).length, 3,
+  'the in-memory fallback is written back when storage becomes available');
+
+console.log('PASS: scholar index, matn index, source reader, persistent bookmarks, and storage-failure recovery');
