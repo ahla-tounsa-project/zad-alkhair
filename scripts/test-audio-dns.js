@@ -15,3 +15,5 @@ const nx = summarizeDnsResponse({ Status: 3 }, 'A');
 assert.equal(nx.status, 'NXDOMAIN');
 assert.deepEqual(nx.addresses, []);
 console.log('PASS: DNS-over-HTTPS response classification for A, AAAA, and NXDOMAIN');
+
+const dnsScript = require('./diagnose-audio-dns');
