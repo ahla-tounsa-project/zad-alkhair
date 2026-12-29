@@ -72,6 +72,7 @@ vm.runInNewContext(source, { document, localStorage, console, URL });
 const cards = elements['zad-audio-scholars'].children;
 assert.equal(cards.length, 6, 'all six indexed scholar cards render');
 assert.match(source, /قناة الصوتيات الرسمية على تيليغرام/,'Samir Mustafa official audio channel is indexed as a separate route from the unavailable RSS feed');
+assert.ok(!source.includes('podcast.xml'),'the known unavailable RSS endpoint is not exposed as a playable or browsable app source');
 assert.match(source, /t\.me\/sotyaat_samir\/44/,'the official source-linked Aqaaid al-Balaa audio series index is present');
 assert.match(source, /t\.me\/sotyaat_samir\/49/,'the official source-linked Aqeedah lecture index is present');
 assert.match(source, /t\.me\/s\/Alheweny/,'Abu Ishaq al-Huwaini official Telegram audio archive is indexed');
