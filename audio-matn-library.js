@@ -23,10 +23,32 @@
   {name:'رسالة ابن أبي زيد القيرواني',category:'الفقه',sourceUrl:'https://ar.wikisource.org/wiki/ملف:متن_الرسالة_لابن_أبي_زيد_القيرواني.pdf',sourceLabel:'ويكي مصدر — نسخة ملكية عامة'}
  ];
  const audioGrid=$('zad-audio-scholars'),audioSearch=$('zad-audio-search'),audioNotice=$('zad-audio-notice'),audioDetail=$('zad-audio-detail');
- const matnList=$('zad-matn-list'),matnSearch=$('zad-matn-search'),matnFilter=$('zad-matn-filter');
+ const matnList=$('zad-matn-list'),matnSearch=$('zad-matn-search'),matnFilter=$('zad-matn-filter'),matnStorageStatus=$('zad-matn-storage-status');
  const savedKey='zad-library-bookmarks-v1';
- const readSaved=()=>{try{const value=JSON.parse(localStorage.getItem(savedKey)||'[]');return Array.isArray(value)?value.filter(x=>typeof x==='string'):[]}catch(_){return []}};
- const writeSaved=x=>{try{localStorage.setItem(savedKey,JSON.stringify(x))}catch(_){}};
+ let memorySaved=[],memoryFallbackActive=false,storageAvailable=true;
+ const readSaved=()=>{
+  if(memoryFallbackActive)return [...memorySaved];
+  try{
+   const value=JSON.parse(localStorage.getItem(savedKey)||'[]');
+   memorySaved=Array.isArray(value)?value.filter(x=>typeof x==='string'):[];
+   storageAvailable=true;
+   return [...memorySaved];
+  }catch(_){
+   storageAvailable=false;memoryFallbackActive=true;
+   return [...memorySaved];
+  }
+ };
+ const writeSaved=x=>{
+  memorySaved=[...new Set(x.filter(value=>typeof value==='string'))];
+  try{
+   localStorage.setItem(savedKey,JSON.stringify(memorySaved));
+   storageAvailable=true;memoryFallbackActive=false;
+   return true;
+  }catch(_){
+   storageAvailable=false;memoryFallbackActive=true;
+   return false;
+  }
+ };
  const normalizeSearchText=value=>String(value||'').normalize('NFKD').replace(/[\u064B-\u065F\u0670\u06D6-\u06ED]/g,'').replace(/ـ/g,'').replace(/[أإآٱ]/g,'ا').replace(/ى/g,'ي').replace(/ؤ/g,'و').replace(/ئ/g,'ي').toLowerCase().replace(/\s+/g,' ').trim();
  function makeLink(label,url){
   const link=document.createElement('a');link.href=url;link.target='_blank';link.rel='noopener noreferrer';link.textContent=label;link.className='zad-library-source';return link;
@@ -80,6 +102,7 @@
  function renderMatn(){
   if(!matnList)return;
   const q=normalizeSearchText(matnSearch?.value),cat=matnFilter?.value||'الكل',saved=readSaved();
+  if(matnStorageStatus)matnStorageStatus.textContent=storageAvailable?'':'تعذّر الحفظ الدائم على هذا الجهاز؛ ستبقى اختياراتك محفوظة مؤقتاً خلال هذه الجلسة فقط.';
   matnList.replaceChildren();
   matnItems.filter(x=>(!q||[x.name,x.category,x.sourceLabel].some(value=>normalizeSearchText(value).includes(q)))&&(cat==='الكل'||(cat==='saved'?saved.includes(x.name):x.category===cat))).forEach(x=>{
    const row=document.createElement('article');row.className='zad-matn-item';
@@ -88,7 +111,7 @@
    source.textContent=x.sourceLabel?'المصدر: '+x.sourceLabel:'المصدر قيد التوثيق';source.className='zad-matn-source';
    info.append(title,category,source);button.type='button';button.textContent=saved.includes(x.name)?'★ محفوظ':'☆ احفظ';
    button.setAttribute('aria-pressed',saved.includes(x.name)?'true':'false');
-   button.addEventListener('click',()=>{const next=readSaved();const i=next.indexOf(x.name);if(i>=0)next.splice(i,1);else next.push(x.name);writeSaved(next);renderMatn()});
+   button.addEventListener('click',()=>{const next=readSaved();const i=next.indexOf(x.name);if(i>=0)next.splice(i,1);else next.push(x.name);const persisted=writeSaved(next);renderMatn();if(!persisted&&matnStorageStatus)matnStorageStatus.textContent='تعذّر الحفظ الدائم على هذا الجهاز؛ ستبقى اختياراتك محفوظة مؤقتاً خلال هذه الجلسة فقط.'});
    actions.className='zad-matn-actions';
    if(x.sourceUrl){
     const readerToggle=document.createElement('button');
