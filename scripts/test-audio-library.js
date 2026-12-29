@@ -227,9 +227,8 @@ function walk(node) {
 }
 walk(detail);
 const soundCloudPlayers=all.filter(node => node.tagName === 'IFRAME'&&node.src.startsWith('https://w.soundcloud.com/player/'));
-assert.equal(soundCloudPlayers.length, 1, 'the embeddable official Samir Mustafa SoundCloud track renders inside the app');
-assert.ok(soundCloudPlayers[0].src.includes('tracks%2F1074636370'),'Samir SoundCloud player points to the exact official track marked embeddable_by all');
-assert.equal(soundCloudPlayers[0].loading,'lazy','Samir SoundCloud player is lazy-loaded');
+assert.equal(soundCloudPlayers.length, 0, 'Samir SoundCloud tracks are not embedded in Zad pending written consent for a separate audio service');
+assert.ok(all.some(node => /شروط المنصة تمنع تجميع محتواها داخل خدمة صوتية مستقلة دون موافقة كتابية مسبقة/.test(node.textContent)), 'the app explains the written-consent restriction for SoundCloud aggregation');
 const samirYoutubePlayers=all.filter(node=>node.tagName==='IFRAME'&&node.src.startsWith('https://www.youtube.com/embed/'));
 assert.equal(samirYoutubePlayers.length,4,'four verified Samir Mustafa official YouTube videos render with the official in-app player');
 assert.ok(samirYoutubePlayers.every(node=>node.loading==='lazy'),'Samir YouTube players are lazy-loaded');
@@ -257,11 +256,8 @@ assert.ok(huwayniPlayers.every(node=>node.src.includes('?playsinline=1&rel=0')),
 assert.equal(huwayniNodes.filter(node=>node.tagName==='SCRIPT'&&node.src==='https://telegram.org/js/telegram-widget.js?22').length,0,'Telegram audio documents are not treated as playable inline audio');
 assert.equal(huwayniNodes.filter(node=>node.tagName==='SCRIPT'&&node.src==='https://telegram.org/js/telegram-widget.js?22').length,0,'Huwaini Telegram audio does not trigger external navigation');
 const huwayniSoundCloudPlayer=huwayniNodes.find(node=>node.tagName==='IFRAME'&&node.src.startsWith('https://w.soundcloud.com/player/'));
-assert.ok(huwayniSoundCloudPlayer,'the official SoundCloud lecture uses SoundCloud embedded player inside Zad Al-Khair');
-assert.ok(huwayniSoundCloudPlayer.src.includes('tracks%2F2233596467'),'SoundCloud player points to the exact track whose public API marks it embeddable');
-assert.equal(huwayniSoundCloudPlayer.loading,'lazy','SoundCloud player is lazy-loaded');
-assert.equal(huwayniSoundCloudPlayer.attributes.height,'166','SoundCloud player uses the compact audio layout');
-assert.equal(typeof huwayniSoundCloudPlayer.listeners.error,'function','SoundCloud player failures show an in-app retry hint');
+assert.equal(huwayniSoundCloudPlayer, undefined, 'the official Huwaini SoundCloud track remains unembedded pending written consent for this separate service');
+assert.ok(huwayniNodes.some(node => /شروط المنصة تمنع تجميع محتواها داخل خدمة صوتية مستقلة/.test(node.textContent)), 'Huwaini SoundCloud rights restriction is visible in-app');
 assert.equal(huwayniNodes.filter(node=>node.tagName==='AUDIO').length,0,'no Telegram media is hotlinked as a direct audio file');
 const huwayniPlayerHint=huwayniNodes.find(node=>node.tagName==='P'&&node.textContent.includes('مشغّل YouTube الرسمي'));
 assert.ok(huwayniPlayerHint,'YouTube playback clearly states that an internet connection is required');
@@ -298,15 +294,11 @@ walkKhalid(khalidDetail);
 assert.equal(khalidNodes.filter(node=>node.tagName==='IFRAME'&&node.src.startsWith('https://www.youtube.com/embed/')).length,4,'four verified Khalid Al-Fulaij YouTube lessons render in-app players');
 assert.equal(khalidNodes.filter(node=>node.tagName==='IFRAME'&&node.src.startsWith('https://faqieh.com/')).length,0,'the full Faqieh webpage is not embedded as a substitute for a native audio player');
 const khalidDirectAudio=khalidNodes.filter(node=>node.tagName==='AUDIO');
-assert.equal(khalidDirectAudio.length,1,'the official Faqieh recording renders in a native HTML5 audio player');
-assert.equal(khalidDirectAudio[0].src,'https://files.faqieh.com/ojsa665a56gzzht65sqodnqm9uny','the native player uses the exact reviewed audio/webm endpoint');
-assert.equal(khalidDirectAudio[0].preload,'none','the native audio player does not preload the full recording');
-assert.equal(typeof khalidDirectAudio[0].listeners.error,'function','direct audio playback exposes a recoverable error message');
-assert.equal(typeof khalidDirectAudio[0].listeners.playing,'function','direct audio playback reports when the stream starts');
-assert.ok(khalidNodes.some(node=>/خدمة فتاوى الفليج الرسمية/.test(node.textContent)),'the direct stream is attributed to the official Faqieh service');
-assert.ok(khalidNodes.some(node=>/لم نجد تصريحاً صريحاً بإعادة تضمينه/.test(node.textContent)),'the app clearly discloses that third-party embedding permission is not yet confirmed');
-assert.equal(window.listenerCount('offline'),5,'the four YouTube players and the new native audio player register offline handlers');
-assert.equal(window.listenerCount('online'),5,'the four YouTube players and the new native audio player register reconnection handlers');
+assert.equal(khalidDirectAudio.length,0,'the Faqieh stream is not rendered as HTML5 audio before explicit embedding permission');
+assert.ok(khalidNodes.some(node=>/المصدر الأصلي يوفّر رابطاً صوتياً، لكن لم يثبت إذن تضمينه/.test(node.textContent)),'the app keeps the verified Faqieh source indexed but disables direct playback pending permission');
+assert.ok(khalidNodes.some(node=>/خدمة فتاوى الفليج الرسمية/.test(node.textContent)),'the original Faqieh source remains attributed');
+assert.equal(window.listenerCount('offline'),4,'only the four permitted YouTube players register offline handlers');
+assert.equal(window.listenerCount('online'),4,'only the four permitted YouTube players register reconnection handlers');
 
 cards[5].click();
 const abbasDetail = elements['zad-audio-detail'];
