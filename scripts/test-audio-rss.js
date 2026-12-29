@@ -1,5 +1,5 @@
 const assert = require('node:assert/strict');
-const { parseRss, verifyAudioUrl } = require('./import-audio-rss');
+const { parseRss, verifyAudioUrl, fetchFeedWithRetry } = require('./import-audio-rss');
 const xml = [
 '<?xml version="1.0"?>',
 '<rss version="2.0" xmlns:itunes="http://www.itunes.com/dtds/podcast-1.0.dtd"><channel>',
@@ -16,6 +16,29 @@ assert.equal(tracks[0].audioUrl, 'https://cdn.example.org/audio.mp3?x=1&y=2');
 assert.equal(tracks[0].duration, '00:12:30');
 assert.equal(tracks[0].guid, 'episode-1');
 (async () => {
+  let dnsAttempts = 0, dnsWaits = 0;
+  let dnsError;
+  try {
+    await fetchFeedWithRetry(async () => {
+      dnsAttempts += 1;
+      const cause = Object.assign(new Error('getaddrinfo ENOTFOUND samirmoustafa.com'), { code: 'ENOTFOUND' });
+      throw Object.assign(new TypeError('fetch failed'), { cause });
+    }, async () => { dnsWaits += 1; });
+  } catch (error) { dnsError = error; }
+  assert.equal(dnsAttempts, 1, 'permanent DNS NXDOMAIN/ENOTFOUND failures stop immediately instead of repeating three futile fetches');
+  assert.equal(dnsWaits, 0, 'permanent DNS failures do not consume retry delays');
+  assert.equal(dnsError.attempts, 1, 'the diagnostic retains the actual number of attempts');
+
+  let transientAttempts = 0, transientWaits = 0;
+  const recoveredFeed = await fetchFeedWithRetry(async () => {
+    transientAttempts += 1;
+    if (transientAttempts < 3) throw Object.assign(new Error('temporary connection reset'), { code: 'ECONNRESET' });
+    return { ok: true, text: async () => '<rss></rss>' };
+  }, async () => { transientWaits += 1; });
+  assert.equal(recoveredFeed, '<rss></rss>', 'transient network errors retain the retry-and-recover path');
+  assert.equal(transientAttempts, 3);
+  assert.equal(transientWaits, 2);
+
   const verified = await verifyAudioUrl(tracks[0], async (_url, options) => {
     assert.equal(options.headers.Range, 'bytes=0-0');
     return { status: 206, headers: { get: name => name.toLowerCase() === 'content-type' ? 'audio/mpeg' : null },
