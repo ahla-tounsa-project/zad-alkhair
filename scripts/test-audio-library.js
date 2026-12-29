@@ -262,6 +262,8 @@ assert.equal(huwayniNodes.filter(node=>node.tagName==='SCRIPT'&&node.src==='http
 const huwayniSoundCloudPlayer=huwayniNodes.find(node=>node.tagName==='IFRAME'&&node.src.startsWith('https://w.soundcloud.com/player/'));
 assert.equal(huwayniSoundCloudPlayer, undefined, 'the official Huwaini SoundCloud track remains unembedded pending written consent for this separate service');
 assert.ok(huwayniNodes.some(node=>node.tagName==='A'&&node.href==='https://soundcloud.com/alhuwayni/sjmxlkjumuw6'),'Huwaini original SoundCloud page is reachable as an external link');
+assert.ok(huwayniNodes.some(node=>node.tagName==='A'&&node.href==='https://www.alhuwayni.com/'&&node.textContent==='فتح إذاعة الشيخ الحويني الرسمية خارج زاد الخير'&&node.target==='_blank'&&node.rel==='noopener noreferrer'),'the official Al-Huwaini live radio opens through a safe external link to its own site player');
+assert.ok(huwayniNodes.some(node=>node.tagName==='P'&&/تحققنا من أن صفحة المؤسسة تحتوي مشغّل صوت/.test(node.textContent)),'the radio entry distinguishes the verified official site player from unverified in-app playback');
 assert.ok(huwayniNodes.some(node => /شروط المنصة تمنع تجميع محتواها داخل خدمة صوتية مستقلة/.test(node.textContent)), 'Huwaini SoundCloud rights restriction is visible in-app');
 assert.equal(huwayniNodes.filter(node=>node.tagName==='AUDIO').length,0,'no Telegram media is hotlinked as a direct audio file');
 const huwayniPlayerHint=huwayniNodes.find(node=>node.tagName==='P'&&node.textContent.includes('مشغّل YouTube الرسمي'));
