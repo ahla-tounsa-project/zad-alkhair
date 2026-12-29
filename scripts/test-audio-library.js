@@ -78,7 +78,7 @@ assert.match(source, /t\.me\/sotyaat_samir\/44/,'the official source-linked Aqaa
 assert.match(source, /t\.me\/sotyaat_samir\/49/,'the official source-linked Aqeedah lecture index is present');
 assert.match(source, /t\.me\/s\/Alheweny/,'Abu Ishaq al-Huwaini official Telegram audio archive is indexed');
 assert.match(source, /t\.me\/s\/abdulazizatarefe/,'Abdulaziz al-Turaifi official audio posts are indexed');
-assert.match(source, /youtube\\.com\\/@Dr\\.Mahmoud_Shaban/,'Mahmoud Shaaban verified official YouTube channel is indexed instead of the known unofficial Telegram channel');
+assert.match(source, /youtube\.com\/@Dr\.Mahmoud_Shaban/,'Mahmoud Shaaban verified official YouTube channel is indexed instead of the known unofficial Telegram channel');
 assert.match(source, /أرشيف نداء الإيمان — فهرس خارجي لمحاضراته/,'Abbas Battawi third-party archive is clearly labeled as external rather than official');
 assert.equal(elements['zad-matn-list'].children.length, 11, 'all eleven matn records render');
 assert.deepEqual(elements['zad-matn-filter'].children.map(option=>option.value),
@@ -181,8 +181,16 @@ function walk(node) {
   for (const child of node.children || []) walk(child);
 }
 walk(detail);
+const soundCloudPlayers=all.filter(node => node.tagName === 'IFRAME');
+assert.equal(soundCloudPlayers.length, 4, 'four verified tracks from the official SoundCloud profile render embedded players');
+assert.ok(soundCloudPlayers.every(node => node.src.startsWith('https://w.soundcloud.com/player/?')),
+  'embedded players use the official SoundCloud widget host');
+assert.ok(soundCloudPlayers.every(node => node.src.includes('soundcloud.com%2Fshsamirmostafa%2F')),
+  'each embedded player is restricted to the official scholar profile');
+assert.ok(soundCloudPlayers.every(node => node.attributes.loading === 'lazy'),
+  'audio players are lazy-loaded to avoid unnecessary network use');
 assert.equal(all.filter(node => node.tagName === 'AUDIO').length, 0,
-  'no player is shown for tracks without a verified direct audio URL');
+  'no HTML5 audio element is shown for tracks without a verified direct audio URL');
 assert.equal(all.filter(node => node.tagName === 'A').length >= 14, true,
   'official collections, indexed track pages, and source links are available');
 assert.equal(all.some(node => /التشغيل داخل التطبيق غير متاح/.test(node.textContent)),
