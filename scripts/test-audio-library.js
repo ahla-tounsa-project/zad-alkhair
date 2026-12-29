@@ -89,6 +89,12 @@ const bookmarkButton = elements['zad-matn-list'].children[0].children[1].childre
 bookmarkButton.click();
 assert.equal(elements['zad-matn-list'].children[0].children[1].children[0].textContent, '★ محفوظ',
   'matn bookmark state updates and persists through rerender');
+elements['zad-matn-filter'].value = 'saved';
+elements['zad-matn-filter'].listeners.change();
+assert.equal(elements['zad-matn-list'].children.length, 1,
+  'saved-only filter shows bookmarked matn');
+elements['zad-matn-filter'].value = 'الكل';
+elements['zad-matn-filter'].listeners.change();
 assert.match(elements['zad-audio-notice'].textContent, /لا نستضيف التسجيلات/, 'source and hosting limitation is visible');
 
 cards[0].click();
