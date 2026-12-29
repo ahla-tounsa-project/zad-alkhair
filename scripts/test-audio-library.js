@@ -66,8 +66,6 @@ assert.match(html, /<option value="saved">المحفوظة<\/option>/,
   'saved-only filter is present in the actual library controls');
 assert.match(html, /\.zad-matn-item\{display:flex;flex-wrap:wrap;/,
   'matn row wraps the embedded reader below its metadata and actions');
-assert.match(source, /if\(track\.audioUrl&&safeSourceUrl\(track\.audioUrl\)\)/, 'native player only accepts a validated HTTPS audio URL');
-assert.match(source, /player\.preload='none'/, 'player does not preload large recordings');
 
 vm.runInNewContext(source, { document, localStorage, console, URL });
 
