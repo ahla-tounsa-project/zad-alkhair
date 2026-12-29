@@ -285,8 +285,8 @@ assert.ok(abbasPlayers.every(node=>node.controls===true&&node.preload==='none'),
 assert.ok(abbasPlayers.every(node=>node.attributes['aria-label'].startsWith('مشغّل الصوت:')),'audio players have accessible labels');
 assert.equal(typeof abbasPlayers[0].listeners.error,'function','direct audio playback exposes an error fallback');
 assert.equal(typeof abbasPlayers[0].listeners.playing,'function','direct audio playback reports when the original source starts playing');
-assert.equal(window.listenerCount('offline'),4,'the two audio players register online/offline listeners');
-assert.equal(window.listenerCount('online'),4,'the two audio players register reconnection listeners');
+assert.equal(window.listenerCount('offline'),2,'each of the two audio players registers one offline listener');
+assert.equal(window.listenerCount('online'),2,'each of the two audio players registers one reconnection listener');
 const abbasHints=abbasNodes.filter(node=>node.tagName==='P'&&node.textContent.includes('تشغيل مباشر من خادم أرشيف نداء الإسلام'));
 assert.equal(abbasHints.length,2,'both MP3 players explain their original-source streaming provenance');
 window.dispatchEvent('offline');
