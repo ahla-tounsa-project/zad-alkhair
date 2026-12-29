@@ -42,6 +42,12 @@ const localStorage = {
 const source = fs.readFileSync('audio-matn-library.js', 'utf8');
 const matnSourceUrls = [...source.matchAll(/sourceUrl:'([^']+)'/g)].map(match => match[1]);
 assert.equal(matnSourceUrls.length, 11, 'all eleven matn entries declare a source URL');
+assert.equal([...source.matchAll(/rightsStatus:'([^']+)'/g)].length, 11,
+  'every matn entry explicitly states its reuse-rights status');
+assert.ok(!source.includes('نسخة ملكية عامة'),
+  'the catalogue does not overstate public-domain status for a specific edition');
+assert.match(source, /اطلاع عبر المصدر الأصلي فقط؛ لم يثبت إذن نسخ أو إعادة استضافة/,
+  'the interface distinguishes source access from permission to reproduce content');
 assert.equal(new Set(matnSourceUrls).size, 11, 'matn source URLs are unique');
 assert.ok(matnSourceUrls.every(url => url.startsWith('https://')),
   'all indexed matn sources use HTTPS');
