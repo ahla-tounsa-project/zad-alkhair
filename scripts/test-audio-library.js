@@ -257,6 +257,12 @@ assert.ok(huwayniTelegramWidget,'the verified Huwaini Telegram audio post loads 
 assert.equal(huwayniTelegramWidget.attributes['data-telegram-post'],'Alheweny/58872','Huwaini widget is pinned to the exact official audio post');
 assert.equal(huwayniTelegramWidget.attributes['data-width'],'100%','Telegram player fills the mobile app content width');
 assert.equal(huwayniTelegramWidget.attributes['data-userpic'],'false','Telegram embed avoids unnecessary profile imagery');
+const huwayniSoundCloudPlayer=huwayniNodes.find(node=>node.tagName==='IFRAME'&&node.src.startsWith('https://w.soundcloud.com/player/'));
+assert.ok(huwayniSoundCloudPlayer,'the official SoundCloud lecture uses SoundCloud embedded player inside Zad Al-Khair');
+assert.ok(huwayniSoundCloudPlayer.src.includes('tracks%2F2233596467'),'SoundCloud player points to the exact track whose public API marks it embeddable');
+assert.equal(huwayniSoundCloudPlayer.loading,'lazy','SoundCloud player is lazy-loaded');
+assert.equal(huwayniSoundCloudPlayer.attributes.height,'166','SoundCloud player uses the compact audio layout');
+assert.equal(typeof huwayniSoundCloudPlayer.listeners.error,'function','SoundCloud player failures show an in-app retry hint');
 assert.equal(huwayniNodes.filter(node=>node.tagName==='AUDIO').length,0,'Telegram post is embedded through the official widget without extracting or hotlinking its media file');
 assert.ok(huwayniNodes.some(node=>node.tagName==='P'&&/المشغّل الصوتي الأصلي داخل زاد الخير/.test(node.textContent)),'the UI identifies Telegram playback as an in-app player without an outbound link');
 const huwayniPlayerHint=huwayniNodes.find(node=>node.tagName==='P'&&node.textContent.includes('يتطلب اتصالاً بالإنترنت'));
