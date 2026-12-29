@@ -24,6 +24,17 @@ if (uniqueUrls.size !== recordings.length) {
         signal: controller.signal,
         redirect: 'follow'
       });
+      const finalUrl = new URL(response.url || recording.pageUrl);
+      const finalHost = finalUrl.hostname.toLowerCase();
+      const allowedFinalHost = finalHost === 'youtube.com' || finalHost.endsWith('.youtube.com') ||
+        finalHost === 'islamweb.net' || finalHost.endsWith('.islamweb.net') ||
+        finalHost === 'way2allah.com' || finalHost.endsWith('.way2allah.com') ||
+        finalHost === 'islam-call.com' || finalHost.endsWith('.islam-call.com');
+      if (finalUrl.protocol !== 'https:' || finalUrl.username || finalUrl.password || !allowedFinalHost) {
+        console.log('FAIL redirected to an unapproved or insecure destination (' + finalUrl.origin + '): ' + recording.title);
+        failures++;
+        continue;
+      }
       const type = response.headers.get('content-type') || '';
       const html = type.includes('text/html') ? await response.text() : '';
       const isIslamweb = recording.pageUrl.includes('audio.islamweb.net');
