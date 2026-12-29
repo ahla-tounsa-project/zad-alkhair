@@ -47,6 +47,30 @@ vm.runInNewContext(source, { document, localStorage, console });
 const cards = elements['zad-audio-scholars'].children;
 assert.equal(cards.length, 6, 'all six indexed scholar cards render');
 assert.equal(elements['zad-matn-list'].children.length, 11, 'all eleven matn records render');
+
+const matnSearch = elements['zad-matn-search'];
+matnSearch.value = 'الاجرومية';
+matnSearch.listeners.input();
+assert.equal(elements['zad-matn-list'].children.length, 1,
+  'Arabic search ignores alef hamza variants');
+assert.equal(elements['zad-matn-list'].children[0].children[0].children[0].textContent, 'الآجرومية',
+  'normalized search returns the correct matn');
+matnSearch.value = 'ويكي مصدر';
+matnSearch.listeners.input();
+assert.equal(elements['zad-matn-list'].children.length, 3,
+  'source labels are searchable across the matn index');
+matnSearch.value = '';
+matnSearch.listeners.input();
+elements['zad-matn-filter'].value = 'اللغة';
+elements['zad-matn-filter'].listeners.change();
+assert.equal(elements['zad-matn-list'].children.length, 2,
+  'category filtering remains functional after normalized search');
+elements['zad-matn-filter'].value = 'الكل';
+elements['zad-matn-filter'].listeners.change();
+const bookmarkButton = elements['zad-matn-list'].children[0].children[1].children[0];
+bookmarkButton.click();
+assert.equal(elements['zad-matn-list'].children[0].children[1].children[0].textContent, '★ محفوظ',
+  'matn bookmark state updates and persists through rerender');
 assert.match(elements['zad-audio-notice'].textContent, /لا نستضيف التسجيلات/, 'source and hosting limitation is visible');
 
 cards[0].click();
