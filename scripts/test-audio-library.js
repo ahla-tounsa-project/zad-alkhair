@@ -77,6 +77,9 @@ assert.match(source, /قناة الصوتيات الرسمية على تيليغ
 assert.match(source, /t\.me\/sotyaat_samir\/44/,'the official source-linked Aqaaid al-Balaa audio series index is present');
 assert.match(source, /t\.me\/sotyaat_samir\/49/,'the official source-linked Aqeedah lecture index is present');
 assert.match(source, /t\.me\/s\/Alheweny/,'Abu Ishaq al-Huwaini official Telegram audio archive is indexed');
+assert.match(source, /t\.me\/Alheweny\/58862/,'a specific official Huwaini media post with a displayed duration is indexed');
+assert.match(source, /t\.me\/Alheweny\/58863/,'a second specific official Huwaini media post is indexed');
+assert.match(source, /t\.me\/Alheweny\/58864/,'the identified official Huwaini clip is indexed with its subject');
 assert.match(source, /t\.me\/s\/abdulazizatarefe/,'Abdulaziz al-Turaifi official audio posts are indexed');
 assert.ok(source.includes('https://www.youtube.com/@Dr.Mahmoud_Shaban'),'Mahmoud Shaaban verified official YouTube channel is indexed instead of the known unofficial Telegram channel');
 assert.match(source, /أرشيف نداء الإيمان — فهرس خارجي لمحاضراته/,'Abbas Battawi third-party archive is clearly labeled as external rather than official');
@@ -182,11 +185,11 @@ function walk(node) {
 }
 walk(detail);
 const soundCloudPlayers=all.filter(node => node.tagName === 'IFRAME');
-assert.equal(soundCloudPlayers.length, 4, 'four verified tracks from the official SoundCloud profile render embedded players');
+assert.equal(soundCloudPlayers.length, 4, 'four existing track pages from the official SoundCloud profile render embedded players');
 assert.ok(soundCloudPlayers.every(node => node.src.startsWith('https://w.soundcloud.com/player/?')),
   'embedded players use the official SoundCloud widget host');
 assert.ok(soundCloudPlayers.every(node => node.src.includes('soundcloud.com%2Fshsamirmostafa%2F')),
-  'each embedded player is restricted to the official scholar profile');
+  'each embedded player is restricted to the official scholar profile, without asserting playback verification');
 assert.ok(soundCloudPlayers.every(node => node.loading === 'lazy'),
   'audio players are lazy-loaded to avoid unnecessary network use');
 assert.equal(all.filter(node => node.tagName === 'AUDIO').length, 0,
