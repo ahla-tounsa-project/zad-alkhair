@@ -288,8 +288,8 @@ assert.match(source,/mode:'external'/,'source data explicitly marks rights-unver
 assert.ok(abbasNodes.some(node=>/أرشيف إسلام ويب يُفتح على موقعه فقط/.test(node.textContent)),'Islamweb archive links explain their external-only rights restriction');
 assert.equal(all.filter(node => node.tagName === 'A').length >= 14, true,
   'official collections, indexed track pages, and source links are available');
-assert.equal(all.some(node => /التشغيل داخل التطبيق غير متاح/.test(node.textContent)),
-  true, 'the user is told why in-app playback is unavailable');
+assert.equal(all.some(node => /التشغيل عبر صفحة المصدر الأصلية فقط/.test(node.textContent)),
+  true, 'external-only tracks clearly explain that playback stays on the original source');
 
 failStorageWrite = true;
 const secondBookmark = elements['zad-matn-list'].children[1].children[1].children[0];
