@@ -1,5 +1,5 @@
 const assert = require('node:assert/strict');
-const { summarizeDnsResponse } = require('./diagnose-audio-dns');
+const { summarizeDnsResponse, DOMAINS } = require('./diagnose-audio-dns');
 const a = summarizeDnsResponse({ Status: 0, Answer: [
   { type: 1, data: '203.0.113.8', TTL: 120 },
   { type: 28, data: '2001:db8::8', TTL: 60 }
@@ -16,4 +16,4 @@ assert.equal(nx.status, 'NXDOMAIN');
 assert.deepEqual(nx.addresses, []);
 console.log('PASS: DNS-over-HTTPS response classification for A, AAAA, and NXDOMAIN');
 
-const dnsScript = require('./diagnose-audio-dns');
+assert.deepEqual(DOMAINS, ['samirmoustafa.com', 'www.samirmoustafa.com']);
