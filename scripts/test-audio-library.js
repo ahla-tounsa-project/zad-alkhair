@@ -227,7 +227,9 @@ function walk(node) {
 }
 walk(detail);
 const soundCloudPlayers=all.filter(node => node.tagName === 'IFRAME'&&node.src.startsWith('https://w.soundcloud.com/player/'));
-assert.equal(soundCloudPlayers.length, 0, 'SoundCloud content is not embedded while app-level reuse permission remains unverified');
+assert.equal(soundCloudPlayers.length, 1, 'the embeddable official Samir Mustafa SoundCloud track renders inside the app');
+assert.ok(soundCloudPlayers[0].src.includes('tracks%2F1074636370'),'Samir SoundCloud player points to the exact official track marked embeddable_by all');
+assert.equal(soundCloudPlayers[0].loading,'lazy','Samir SoundCloud player is lazy-loaded');
 const samirYoutubePlayers=all.filter(node=>node.tagName==='IFRAME'&&node.src.startsWith('https://www.youtube.com/embed/'));
 assert.equal(samirYoutubePlayers.length,4,'four verified Samir Mustafa official YouTube videos render with the official in-app player');
 assert.ok(samirYoutubePlayers.every(node=>node.loading==='lazy'),'Samir YouTube players are lazy-loaded');
