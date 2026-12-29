@@ -50,8 +50,13 @@
   }
  };
  const normalizeSearchText=value=>String(value||'').normalize('NFKD').replace(/[\u064B-\u065F\u0670\u06D6-\u06ED]/g,'').replace(/ـ/g,'').replace(/[أإآٱ]/g,'ا').replace(/ى/g,'ي').replace(/ؤ/g,'و').replace(/ئ/g,'ي').toLowerCase().replace(/\s+/g,' ').trim();
+ function safeSourceUrl(value){
+  const parsed=new URL(value);
+  if(parsed.protocol!=='https:'||parsed.username||parsed.password)throw new Error('رابط المصدر غير آمن أو غير مدعوم');
+  return parsed.href;
+ }
  function makeLink(label,url){
-  const link=document.createElement('a');link.href=url;link.target='_blank';link.rel='noopener noreferrer';link.textContent=label;link.className='zad-library-source';return link;
+  const link=document.createElement('a');link.href=safeSourceUrl(url);link.target='_blank';link.rel='noopener noreferrer';link.textContent=label;link.className='zad-library-source';return link;
  }
  function renderScholars(){
   if(!audioGrid)return;
@@ -133,7 +138,7 @@
      frame.title='مصدر قراءة '+x.name;
      frame.referrerPolicy='no-referrer';
      frame.setAttribute('sandbox','allow-scripts allow-forms');
-     frame.src=x.sourceUrl;
+     frame.src=safeSourceUrl(x.sourceUrl);
      const note=document.createElement('p');
      note.className='zad-library-note';
      note.textContent='هذه نافذة للمصدر الأصلي وليست نسخة مستضافة من المتن. قد يمنع المصدر العرض المضمّن؛ عندها استعمل رابط فتح المصدر أسفل النافذة.';
