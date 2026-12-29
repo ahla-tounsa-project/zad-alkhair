@@ -89,6 +89,9 @@ assert.match(source, /youtube\.com\/watch\?v=vekGK6HA048/,'a second specific lec
 assert.match(source, /أرشيف نداء الإسلام — صفحة المحاضر/,'Abbas Battawi source archive is clearly attributed to Islam Call rather than an official channel');
 assert.match(source, /lesson\/3886\/okft-maa-mghsl-lamot/,'Abbas Battawi first specific audio page is indexed with source provenance');
 assert.match(source, /lesson\/4337\/kss-o-aabr-lbaad-lmot/,'Abbas Battawi second specific audio page is indexed with source provenance');
+assert.match(source, /audio\/series\/3886\/alamwat-1\.mp3/,'the Abbas Battawi first recording has a direct HTTPS MP3 source');
+assert.match(source, /audio\/series\/4337\/kasswaebrlbadalmwta\.mp3/,'the Abbas Battawi second recording has a direct HTTPS MP3 source');
+assert.match(source, /تعذر تحميل الصوت\. تحقق من اتصال الإنترنت/,'direct audio player reports a recoverable network or media-loading error');
 assert.match(source, /youtube\.com\/watch\?v=Bh291WAniv0/,'Khalid Al-Fulaij official-service lesson is indexed as an external source link');
 assert.equal(elements['zad-matn-list'].children.length, 11, 'all eleven matn records render');
 assert.deepEqual(elements['zad-matn-filter'].children.map(option=>option.value),
@@ -201,6 +204,22 @@ assert.ok(soundCloudPlayers.every(node => node.loading === 'lazy'),
   'audio players are lazy-loaded to avoid unnecessary network use');
 assert.equal(all.filter(node => node.tagName === 'AUDIO').length, 0,
   'no HTML5 audio element is shown for tracks without a verified direct audio URL');
+
+cards[5].click();
+const abbasDetail = elements['zad-audio-detail'];
+const abbasNodes=[];
+function walkAbbas(node){abbasNodes.push(node);for(const child of node.children||[])walkAbbas(child);}
+walkAbbas(abbasDetail);
+const abbasPlayers=abbasNodes.filter(node=>node.tagName==='AUDIO');
+assert.equal(abbasPlayers.length,2,'both Abbas Battawi source-hosted MP3 recordings render native audio players');
+assert.ok(abbasPlayers.every(node=>node.controls===true&&node.preload==='none'),'direct audio players use controls and do not preload full recordings');
+assert.deepEqual(abbasPlayers.map(node=>node.src),['https://www.islam-call.com/audio/series/3886/alamwat-1.mp3','https://www.islam-call.com/audio/series/4337/kasswaebrlbadalmwta.mp3'],'players stream from the original HTTPS audio archive');
+const abbasHint=abbasNodes.find(node=>node.tagName==='P'&&node.textContent.includes('تشغيل مباشر من أرشيف نداء الإسلام'));
+assert.ok(abbasHint,'direct streaming provenance is visible beside the player');
+const errorHandler=abbasPlayers[0].listeners.error;
+assert.equal(typeof errorHandler,'function','audio element has an error handler for connection or source failures');
+errorHandler();
+assert.match(abbasHint.textContent,/تعذر تحميل الصوت/,'audio error changes the visible status and offers a source-page fallback');
 assert.equal(all.filter(node => node.tagName === 'A').length >= 14, true,
   'official collections, indexed track pages, and source links are available');
 assert.equal(all.some(node => /التشغيل داخل التطبيق غير متاح/.test(node.textContent)),
