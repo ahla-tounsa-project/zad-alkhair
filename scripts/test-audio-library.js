@@ -309,15 +309,14 @@ assert.equal(abbasPlayers.length,0,'Abbas Battawi recordings marked external nev
 assert.equal(abbasNodes.filter(node=>node.tagName==='AUDIO').length,0,'no direct MP3 source is hotlinked into the app for external-only tracks');
 assert.equal(window.listenerCount('offline'),0,'external-only recordings do not register in-app player network listeners');
 assert.equal(window.listenerCount('online'),0,'external-only recordings do not register reconnection listeners');
-assert.ok(abbasNodes.some(node=>node.tagName==='P'&&node.textContent.includes('التشغيل عبر صفحة المصدر الأصلية فقط')),'the UI clearly explains that the recording must be played on its original source page');
-assert.equal(abbasNodes.filter(node=>node.tagName==='A'&&node.href.includes('/lesson/3886/')).length,1,'the first Abbas Battawi recording remains available at its original source page');
-assert.equal(abbasNodes.filter(node=>node.tagName==='A'&&node.href.includes('/lesson/4337/')).length,1,'the second Abbas Battawi recording remains available at its original source page');
+assert.ok(abbasNodes.some(node=>node.tagName==='P'&&/لا يتوفر لهذه المادة حالياً بث مباشر/.test(node.textContent)),'Abbas recordings without verified embed permission stay unavailable inside the app without outbound navigation');
+assert.equal(abbasNodes.filter(node=>node.tagName==='A').length,0,'Abbas audio cards expose no external links');
 assert.match(source,/mode:'external'/,'source data explicitly marks rights-unverified tracks as external-only');
-assert.ok(abbasNodes.some(node=>/أرشيف إسلام ويب يُفتح على موقعه فقط/.test(node.textContent)),'Islamweb archive links explain their external-only rights restriction');
-assert.equal(all.filter(node => node.tagName === 'A').length >= 14, true,
-  'official collections, indexed track pages, and source links are available');
-assert.equal(all.some(node => /التشغيل عبر صفحة المصدر الأصلية فقط/.test(node.textContent)),
-  true, 'external-only tracks clearly explain that playback stays on the original source');
+assert.ok(all.some(node=>node.tagName==='P'&&/المصدر: أرشيف إسلام ويب الخارجي/.test(node.textContent)),'Islamweb archive attribution remains visible as non-clickable source metadata');
+assert.equal(all.filter(node=>node.tagName==='A'&&(/\/lesson\/(?:3886|4337)\//.test(node.href)||/samirmoustafa\.com\/audio/.test(node.href))).length,0,
+  'audio library source pages are not clickable from the listening interface');
+assert.equal(all.some(node=>/لا نفتح رابطاً أو موقعاً خارج التطبيق/.test(node.textContent)),true,
+  'external-only tracks explain the in-app-only playback policy');
 
 failStorageWrite = true;
 const secondBookmark = elements['zad-matn-list'].children[1].children[1].children[0];
