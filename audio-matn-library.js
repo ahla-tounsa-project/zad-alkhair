@@ -27,6 +27,7 @@
  const savedKey='zad-library-bookmarks-v1';
  const readSaved=()=>{try{const value=JSON.parse(localStorage.getItem(savedKey)||'[]');return Array.isArray(value)?value.filter(x=>typeof x==='string'):[]}catch(_){return []}};
  const writeSaved=x=>{try{localStorage.setItem(savedKey,JSON.stringify(x))}catch(_){}};
+ const normalizeSearchText=value=>String(value||'').normalize('NFKD').replace(/[\\u064B-\\u065F\\u0670\\u06D6-\\u06ED]/g,'').replace(/ـ/g,'').replace(/[أإآٱ]/g,'ا').replace(/ى/g,'ي').replace(/ؤ/g,'و').replace(/ئ/g,'ي').toLowerCase().replace(/\\s+/g,' ').trim();
  function makeLink(label,url){
   const link=document.createElement('a');link.href=url;link.target='_blank';link.rel='noopener noreferrer';link.textContent=label;link.className='zad-library-source';return link;
  }
@@ -75,9 +76,9 @@
  }
  function renderMatn(){
   if(!matnList)return;
-  const q=(matnSearch?.value||'').trim().toLowerCase(),cat=matnFilter?.value||'الكل',saved=readSaved();
+  const q=normalizeSearchText(matnSearch?.value),cat=matnFilter?.value||'الكل',saved=readSaved();
   matnList.replaceChildren();
-  matnItems.filter(x=>(x.name.toLowerCase().includes(q)||x.category.includes(q))&&(cat==='الكل'||x.category===cat)).forEach(x=>{
+  matnItems.filter(x=>(!q||[x.name,x.category,x.sourceLabel].some(value=>normalizeSearchText(value).includes(q)))&&(cat==='الكل'||x.category===cat)).forEach(x=>{
    const row=document.createElement('article');row.className='zad-matn-item';
    const info=document.createElement('div'),title=document.createElement('strong'),category=document.createElement('span'),actions=document.createElement('div'),button=document.createElement('button');
    title.textContent=x.name;category.textContent=x.category;category.className='zad-matn-category';
