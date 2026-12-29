@@ -121,6 +121,7 @@ assert.match(source,/audio\/lectures\/2321/,'Abbas Battawi archive is linked as 
 assert.match(source, /youtubeId:'OPlhZ-Ql0gM'/,'Khalid Al-Fulaij latest lecture from his official YouTube channel is indexed for in-app playback');
 assert.match(source, /youtubeId:'ELJRGg7iJgg'/,'Khalid Al-Fulaij second verified lecture is indexed');
 assert.match(source, /youtubeId:'7kMwRhh9ivU'/,'Khalid Al-Fulaij third verified lecture is indexed');
+assert.match(source,/youtube\.com\/playlist\?list=PL61DFQ-pVwjrBBw0qR2dG0w1YRioEoddQ/,'Khalid official channel playlist for Al-Wasitiyyah lessons is available as an external collection');
 assert.equal(elements['zad-matn-list'].children.length, 11, 'all eleven matn records render');
 assert.deepEqual(elements['zad-matn-filter'].children.map(option=>option.value),
   ['الكل','التجويد','الحديث','العقيدة','الفقه','اللغة','saved'],
@@ -289,6 +290,7 @@ assert.equal(window.listenerCount('offline'),2,'each of the two audio players re
 assert.equal(window.listenerCount('online'),2,'each of the two audio players registers one reconnection listener');
 const abbasHints=abbasNodes.filter(node=>node.tagName==='P'&&node.textContent.includes('تشغيل مباشر من خادم أرشيف نداء الإسلام'));
 assert.equal(abbasHints.length,2,'both MP3 players explain their original-source streaming provenance');
+assert.ok(abbasHints.every(node=>node.textContent.includes('لم نعثر على تصريح مستقل')),'the UI discloses that third-party embedding permission has not been confirmed');
 window.dispatchEvent('offline');
 assert.ok(abbasHints.every(node=>node.textContent.includes('انقطع اتصال الإنترنت')),'both direct players report offline state');
 window.dispatchEvent('online');
