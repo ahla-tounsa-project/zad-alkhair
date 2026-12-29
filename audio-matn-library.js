@@ -119,7 +119,7 @@
      readerToggle.textContent='إغلاق نافذة القراءة';
      readerToggle.setAttribute('aria-expanded','true');
     });
-    actions.append(readerToggle,makeLink('قراءة النص في المصدر',x.sourceUrl));
+    actions.append(button,readerToggle,makeLink('قراءة النص في المصدر',x.sourceUrl));
     row.append(info,actions,readerPanel);
    }else{
     actions.append(button);
