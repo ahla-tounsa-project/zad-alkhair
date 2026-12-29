@@ -120,7 +120,7 @@
       widget.addEventListener('error',()=>{hint.textContent='تعذّر تحميل مشغّل Telegram داخل التطبيق. أعد المحاولة عند توفر الاتصال.';});
       embed.append(widget);item.append(embed);
       hint.textContent='يجري تحميل المشغّل الصوتي الأصلي داخل زاد الخير. يتطلب اتصالاً بالإنترنت.';
-     }else if(track.soundcloudTrackId&&/^\\d+$/.test(String(track.soundcloudTrackId))){
+     }else if(track.soundcloudTrackId&&/^\d+$/.test(String(track.soundcloudTrackId))){
       const embed=document.createElement('iframe');embed.className='zad-soundcloud-audio-embed';embed.src='https://w.soundcloud.com/player/?url='+encodeURIComponent('https://api.soundcloud.com/tracks/'+track.soundcloudTrackId)+'&auto_play=false&hide_related=true&show_comments=false&show_user=true&show_reposts=false&visual=false';embed.title='مشغّل SoundCloud الرسمي: '+track.title;embed.loading='lazy';embed.setAttribute('width','100%');embed.setAttribute('height','166');embed.setAttribute('frameborder','0');embed.setAttribute('allow','autoplay');embed.referrerPolicy='no-referrer';
       embed.addEventListener('error',()=>{hint.textContent='تعذّر تحميل مشغّل الصوت داخل زاد الخير. تحقق من الاتصال ثم أعد المحاولة.';});
       item.append(embed);hint.textContent='مشغّل SoundCloud الرسمي داخل زاد الخير؛ لا نفتح الموقع ولا ننزّل أو نعيد استضافة الملف. يتطلب اتصالاً بالإنترنت.';
