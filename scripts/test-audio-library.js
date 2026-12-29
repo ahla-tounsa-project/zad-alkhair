@@ -117,8 +117,8 @@ assert.equal([...source.matchAll(/audioUrl:'([^']+)'/g)].length,3,'two Abbas Bat
 assert.match(source,/audioUrl:'https:\/\/www\.islam-call\.com\/audio\/series\/3886\/alamwat-1\.mp3'/,'first Abbas stream points to the original Islam Call MP3 endpoint');
 assert.match(source,/audioUrl:'https:\/\/www\.islam-call\.com\/audio\/series\/4337\/kasswaebrlbadalmwta\.mp3'/,'second Abbas stream points to the original Islam Call MP3 endpoint');
 assert.match(source,/function safeAudioUrl\(value\)[\s\S]*files\.faqieh\.com[\s\S]*ojsa665a56gzzht65sqodnqm9uny/,'direct audio streaming is restricted to exact reviewed Islam Call and Faqieh endpoints');
-assert.equal([...source.matchAll(/externalOnly:true/g)].length,4,'four Islamweb archives are linked externally only because their terms restrict public redistribution');
-assert.match(source,/audio\/lectures\/1074/,'Samir Mustafa Faraj archive is linked as an external-only source after name identity confirmation');
+assert.equal([...source.matchAll(/externalOnly:true/g)].length,3,'three identity-matched Islamweb archives are linked externally only; no uncertain author match is included');
+assert.doesNotMatch(source,/audio\/lectures\/1074/,'a different speaker named Samir Mustafa Faraj is not misattributed to Sheikh Samir Mustafa');
 assert.match(source,/audio\/lectures\/452/,'Abu Ishaq Al-Huwaini archive is linked as an external-only source');
 assert.match(source,/audio\/lectures\/2102/,'Abdulaziz Al-Turaifi archive is linked as an external-only source');
 assert.match(source,/audio\/lectures\/2321/,'Abbas Battawi archive is linked as an external-only source');
@@ -268,6 +268,7 @@ assert.equal(huwayniSoundCloudPlayer, undefined, 'the official Huwaini SoundClou
 assert.ok(huwayniNodes.some(node=>node.tagName==='A'&&node.href==='https://soundcloud.com/alhuwayni/sjmxlkjumuw6'),'Huwaini original SoundCloud page is reachable as an external link');
 assert.ok(huwayniNodes.some(node=>node.tagName==='A'&&node.href==='https://www.alhuwayni.com/'&&node.textContent==='فتح إذاعة الشيخ الحويني الرسمية خارج زاد الخير'&&node.target==='_blank'&&node.rel==='noopener noreferrer'),'the official Al-Huwaini live radio opens through a safe external link to its own site player');
 assert.ok(huwayniNodes.some(node=>node.tagName==='P'&&/صفحة المؤسسة تحتوي مشغّل الصوت الأصلي، لكن لم نثبت تشغيل البث داخل زاد الخير/.test(node.textContent)),'the radio entry distinguishes the official site player from unverified in-app playback');
+assert.ok(huwayniNodes.some(node=>node.tagName==='A'&&node.href==='https://audio.islamweb.net/audio/lectures/452'&&node.target==='_blank'&&node.rel==='noopener noreferrer'),'Huwaini Islamweb archive opens the publisher original audio player externally');
 assert.ok(huwayniNodes.some(node => /شروط المنصة تمنع تجميع محتواها داخل خدمة صوتية مستقلة/.test(node.textContent)), 'Huwaini SoundCloud rights restriction is visible in-app');
 assert.equal(huwayniNodes.filter(node=>node.tagName==='AUDIO').length,0,'no Telegram media is hotlinked as a direct audio file');
 const huwayniPlayerHint=huwayniNodes.find(node=>node.tagName==='P'&&node.textContent.includes('مشغّل YouTube الرسمي'));
@@ -296,6 +297,7 @@ function walkTuraifi(node){turaifiNodes.push(node);for(const child of node.child
 walkTuraifi(elements['zad-audio-detail']);
 assert.equal(turaifiNodes.filter(node=>node.tagName==='SCRIPT'&&node.src==='https://telegram.org/js/telegram-widget.js?22').length,0,'Turaifi Telegram media that is marked unsupported is not embedded as a playable track');
 assert.ok(turaifiNodes.some(node=>node.tagName==='A'&&node.href==='https://t.me/abdulazizatarefe/12735'&&node.rel==='noopener noreferrer'),'Turaifi official Telegram audio is available through a safe external source link');
+assert.ok(turaifiNodes.some(node=>node.tagName==='A'&&node.href==='https://audio.islamweb.net/audio/lectures/2102'&&node.target==='_blank'&&node.rel==='noopener noreferrer'),'Turaifi Islamweb archive opens the publisher original audio player externally');
 
 cards[4].click();
 const khalidDetail=elements['zad-audio-detail'];
@@ -326,7 +328,7 @@ assert.equal(abbasNodes.filter(node=>node.tagName==='AUDIO').length,0,'Abbas ori
 assert.equal(abbasNodes.filter(node=>node.tagName==='A').length,2,'Abbas source pages are available as user-initiated external links without direct audio hotlinking');
 assert.ok(abbasNodes.filter(node=>node.tagName==='A').every(node=>node.target==='_blank'&&node.rel==='noopener noreferrer'),'Abbas external links are opened safely in a separate browser context');
 assert.match(source,/mode:'external'/,'source data explicitly marks rights-unverified tracks as external-only');
-assert.ok(abbasNodes.some(node=>node.tagName==='P'&&/أرشيف إسلام ويب يُفتح على موقعه فقط/.test(node.textContent)),'Islamweb archive attribution and rights restriction remain visible as non-clickable source metadata');
+assert.ok(abbasNodes.some(node=>node.tagName==='A'&&node.href==='https://audio.islamweb.net/audio/lectures/2321'&&node.target==='_blank'&&node.rel==='noopener noreferrer'),'Abbas Islamweb archive opens its own original player page through a safe external link');
 // External source navigation is covered by the exact per-scholar assertions above; matn reader links are tested separately.
 
 failStorageWrite = true;
