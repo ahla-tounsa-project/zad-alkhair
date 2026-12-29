@@ -1,0 +1,68 @@
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const vm = require('node:vm');
+
+class Element {
+  constructor(tag) {
+    this.tagName = tag.toUpperCase();
+    this.children = [];
+    this.listeners = {};
+    this.attributes = {};
+    this.value = '';
+    this.hidden = false;
+    this.textContent = '';
+    this.className = '';
+  }
+  append(...nodes) { this.children.push(...nodes); }
+  replaceChildren(...nodes) { this.children = [...nodes]; }
+  addEventListener(type, callback) { this.listeners[type] = callback; }
+  setAttribute(name, value) { this.attributes[name] = String(value); }
+  click() { this.listeners.click?.({ key: 'Enter', preventDefault() {} }); }
+  querySelector() { return null; }
+}
+
+const ids = [
+  'zad-audio-scholars', 'zad-audio-search', 'zad-audio-notice',
+  'zad-audio-detail', 'zad-matn-list', 'zad-matn-search', 'zad-matn-filter'
+];
+const elements = Object.fromEntries(ids.map(id => [id, new Element('div')]));
+elements['zad-matn-filter'].value = 'الكل';
+
+const storage = new Map();
+const document = {
+  getElementById(id) { return elements[id] || null; },
+  createElement(tag) { return new Element(tag); }
+};
+const localStorage = {
+  getItem(key) { return storage.has(key) ? storage.get(key) : null; },
+  setItem(key, value) { storage.set(key, String(value)); }
+};
+
+const source = fs.readFileSync('audio-matn-library.js', 'utf8');
+assert.match(source, /if\(track\.audioUrl\)/, 'player is conditional on a direct audio URL');
+assert.match(source, /player\.preload='none'/, 'player does not preload large recordings');
+
+vm.runInNewContext(source, { document, localStorage, console });
+
+const cards = elements['zad-audio-scholars'].children;
+assert.equal(cards.length, 6, 'all six indexed scholar cards render');
+assert.equal(elements['zad-matn-list'].children.length, 11, 'all eleven matn records render');
+assert.match(elements['zad-audio-notice'].textContent, /لا نستضيف التسجيلات/, 'source and hosting limitation is visible');
+
+cards[0].click();
+const detail = elements['zad-audio-detail'];
+assert.equal(detail.hidden, false, 'scholar detail opens');
+const all = [];
+function walk(node) {
+  all.push(node);
+  for (const child of node.children || []) walk(child);
+}
+walk(detail);
+assert.equal(all.filter(node => node.tagName === 'AUDIO').length, 0,
+  'no player is shown for tracks without a verified direct audio URL');
+assert.equal(all.filter(node => node.tagName === 'A').length >= 14, true,
+  'official collections, indexed track pages, and source links are available');
+assert.equal(all.some(node => /التشغيل داخل التطبيق غير متاح/.test(node.textContent)),
+  true, 'the user is told why in-app playback is unavailable');
+
+console.log('PASS: scholar index, matn index, official links, conditional player, and honest playback state');
