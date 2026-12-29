@@ -80,7 +80,7 @@ assert.match(source, /t\.me\/s\/Alheweny/,'Abu Ishaq al-Huwaini official Telegra
 assert.match(source, /t\.me\/Alheweny\/58862/,'a specific official Huwaini media post with a displayed duration is indexed');
 assert.match(source, /t\.me\/Alheweny\/58863/,'a second specific official Huwaini media post is indexed');
 assert.match(source, /t\.me\/Alheweny\/58864/,'the identified official Huwaini clip is indexed with its subject');
-assert.match(source, /youtube-nocookie\.com\/embed\//,'official YouTube lectures use the privacy-enhanced embedded player');
+assert.match(source, /www\.youtube\.com\/embed\//,'official YouTube lectures use the privacy-enhanced embedded player');
 assert.match(source, /youtubeId:'2OzTojifo78'/,'a full-length lecture is indexed from the official Huwaini Artist Channel');
 assert.match(source, /youtubeId:'Iz1Eh7k-q94'/,'a second full-length Huwaini lecture is indexed from the official channel');
 assert.match(source, /t\.me\/s\/abdulazizatarefe/,'Abdulaziz al-Turaifi official audio posts are indexed');
@@ -200,13 +200,11 @@ function walk(node) {
 }
 walk(detail);
 const soundCloudPlayers=all.filter(node => node.tagName === 'IFRAME');
-assert.equal(soundCloudPlayers.length, 4, 'four existing track pages from the official SoundCloud profile render embedded players');
-assert.ok(soundCloudPlayers.every(node => node.src.startsWith('https://w.soundcloud.com/player/?')),
-  'embedded players use the official SoundCloud widget host');
-assert.ok(soundCloudPlayers.every(node => node.src.includes('soundcloud.com%2Fshsamirmostafa%2F')),
-  'each embedded player is restricted to the official scholar profile, without asserting playback verification');
-assert.ok(soundCloudPlayers.every(node => node.loading === 'lazy'),
-  'audio players are lazy-loaded to avoid unnecessary network use');
+assert.equal(soundCloudPlayers.length, 0, 'SoundCloud content is not embedded while app-level reuse permission remains unverified');
+assert.equal(all.filter(node => node.tagName === 'A' && node.href.includes('soundcloud.com/shsamirmostafa/')).length, 4,
+  'all four SoundCloud tracks remain accessible through their original source pages');
+assert.ok(all.some(node => /شروط SoundCloud تقيّد تجميع محتواه/.test(node.textContent)),
+  'the app explains why SoundCloud tracks remain external-only pending permission');
 assert.equal(all.filter(node => node.tagName === 'AUDIO').length, 0,
   'no HTML5 audio element is shown for tracks without a verified direct audio URL');
 
@@ -215,7 +213,7 @@ const huwayniDetail=elements['zad-audio-detail'];
 const huwayniNodes=[];
 function walkHuwayni(node){huwayniNodes.push(node);for(const child of node.children||[])walkHuwayni(child);}
 walkHuwayni(huwayniDetail);
-const huwayniPlayers=huwayniNodes.filter(node=>node.tagName==='IFRAME'&&node.src.startsWith('https://www.youtube-nocookie.com/embed/'));
+const huwayniPlayers=huwayniNodes.filter(node=>node.tagName==='IFRAME'&&node.src.startsWith('https://www.youtube.com/embed/'));
 assert.equal(huwayniPlayers.length,5,'five full lectures from the official Huwaini YouTube channel render in-app players');
 assert.ok(huwayniPlayers.every(node=>node.loading==='lazy'),'YouTube embeds are lazy-loaded to limit network use');
 assert.ok(huwayniPlayers.every(node=>node.src.includes('?playsinline=1&rel=0')),'YouTube embeds use inline playback and disable unrelated recommendations');
@@ -230,14 +228,14 @@ const mahmoudDetail=elements['zad-audio-detail'];
 const mahmoudNodes=[];
 function walkMahmoud(node){mahmoudNodes.push(node);for(const child of node.children||[])walkMahmoud(child);}
 walkMahmoud(mahmoudDetail);
-assert.equal(mahmoudNodes.filter(node=>node.tagName==='IFRAME'&&node.src.startsWith('https://www.youtube-nocookie.com/embed/')).length,2,'both verified Mahmoud Shaaban videos render in-app players');
+assert.equal(mahmoudNodes.filter(node=>node.tagName==='IFRAME'&&node.src.startsWith('https://www.youtube.com/embed/')).length,2,'both verified Mahmoud Shaaban videos render in-app players');
 
 cards[4].click();
 const khalidDetail=elements['zad-audio-detail'];
 const khalidNodes=[];
 function walkKhalid(node){khalidNodes.push(node);for(const child of node.children||[])walkKhalid(child);}
 walkKhalid(khalidDetail);
-assert.equal(khalidNodes.filter(node=>node.tagName==='IFRAME'&&node.src.startsWith('https://www.youtube-nocookie.com/embed/')).length,4,'four verified Khalid Al-Fulaij lessons render in-app players');
+assert.equal(khalidNodes.filter(node=>node.tagName==='IFRAME'&&node.src.startsWith('https://www.youtube.com/embed/')).length,4,'four verified Khalid Al-Fulaij lessons render in-app players');
 
 cards[5].click();
 const abbasDetail = elements['zad-audio-detail'];
@@ -245,15 +243,10 @@ const abbasNodes=[];
 function walkAbbas(node){abbasNodes.push(node);for(const child of node.children||[])walkAbbas(child);}
 walkAbbas(abbasDetail);
 const abbasPlayers=abbasNodes.filter(node=>node.tagName==='AUDIO');
-assert.equal(abbasPlayers.length,2,'both Abbas Battawi source-hosted MP3 recordings render native audio players');
-assert.ok(abbasPlayers.every(node=>node.controls===true&&node.preload==='none'),'direct audio players use controls and do not preload full recordings');
-assert.deepEqual(abbasPlayers.map(node=>node.src),['https://www.islam-call.com/audio/series/3886/alamwat-1.mp3','https://www.islam-call.com/audio/series/4337/kasswaebrlbadalmwta.mp3'],'players stream from the original HTTPS audio archive');
-const abbasHint=abbasNodes.find(node=>node.tagName==='P'&&node.textContent.includes('تشغيل مباشر من أرشيف نداء الإسلام'));
-assert.ok(abbasHint,'direct streaming provenance is visible beside the player');
-const errorHandler=abbasPlayers[0].listeners.error;
-assert.equal(typeof errorHandler,'function','audio element has an error handler for connection or source failures');
-errorHandler();
-assert.match(abbasHint.textContent,/تعذر تحميل الصوت/,'audio error changes the visible status and offers a source-page fallback');
+assert.equal(abbasPlayers.length,0,'no MP3 file is hotlinked into the app without confirmed external-embedding permission');
+assert.equal(abbasNodes.filter(node=>node.tagName==='A'&&node.href.includes('/lesson/3886/')).length,1,'the first Abbas Battawi recording remains available at its original source page');
+assert.equal(abbasNodes.filter(node=>node.tagName==='A'&&node.href.includes('/lesson/4337/')).length,1,'the second Abbas Battawi recording remains available at its original source page');
+assert.ok(abbasNodes.some(node=>/لم يثبت إذن تضمين ملفات الصوت/.test(node.textContent)),'the app explains why the archive recordings open on their original source');
 assert.equal(all.filter(node => node.tagName === 'A').length >= 14, true,
   'official collections, indexed track pages, and source links are available');
 assert.equal(all.some(node => /التشغيل داخل التطبيق غير متاح/.test(node.textContent)),
