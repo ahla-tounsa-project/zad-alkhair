@@ -60,12 +60,14 @@ jobs:
           grep -q "package: name='org.zadalkhair.app'" /tmp/zad-apk-badging.txt
       - name: Install and launch APK in Android emulator
         uses: reactivecircus/android-emulator-runner@v2
+        env:
+          ANDROID_I_WANT_MY_TCG: "yes"
         with:
           api-level: 30
           target: google_apis
           arch: x86
           profile: pixel_2
-          emulator-options: -no-window -no-audio -no-boot-anim -gpu swiftshader_indirect -no-snapshot -wipe-data -accel off
+          emulator-options: -no-window -no-audio -no-boot-anim -gpu swiftshader_indirect -no-snapshot -wipe-data
           emulator-boot-timeout: 1200
           disable-animations: true
           script: |
