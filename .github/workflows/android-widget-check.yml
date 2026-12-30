@@ -76,6 +76,7 @@ jobs:
             adb wait-for-device
             adb shell 'while [ "$(getprop sys.boot_completed)" != "1" ]; do sleep 2; done'
             test "$(adb shell getprop sys.boot_completed | tr -d '\r')" = "1"
+            adb shell 'i=0; until cmd package list packages >/dev/null 2>&1; do i=$((i+1)); [ "$i" -lt 90 ] || { echo "Android package manager did not become ready"; exit 1; }; sleep 2; done'
             adb install -r android/app/build/outputs/apk/debug/app-debug.apk
             adb shell monkey -p org.zadalkhair.app 1
             sleep 10
