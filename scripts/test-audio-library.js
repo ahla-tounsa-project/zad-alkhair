@@ -393,6 +393,13 @@ assert.ok(yassinNodes.some(node=>node.tagName==='P'&&/لا نقوم بتنزيل
 assert.equal(yassinPlayer.loading,'lazy','Yassine El Amri YouTube player loads only after opening the scholar detail');
 assert.equal(yassinPlayer.referrerPolicy,'strict-origin-when-cross-origin','Yassine El Amri embed sends only the origin referrer');
 assert.equal(typeof yassinPlayer.listeners.error,'function','Yassine El Amri YouTube player has a recoverable load-error handler');
+assert.equal(typeof yassinPlayer.listeners.load,'function','YouTube iframe load is distinguished from actual audio playback');
+const yassinRetry=yassinNodes.find(node=>node.tagName==='BUTTON'&&node.textContent==='إعادة تحميل مشغّل YouTube');
+assert.ok(yassinRetry,'YouTube player exposes an explicit retry control');
+const originalYassinSrc=yassinPlayer.src;
+yassinRetry.click();
+assert.equal(yassinPlayer.src,originalYassinSrc,'YouTube retry reloads only the existing official player URL');
+assert.match(yassinNodes.find(node=>node.tagName==='P'&&node.className==='zad-library-note').textContent,/أُعيد طلب تحميل/,'retry gives truthful feedback without claiming playback');
 assert.equal(window.listenerCount('offline'),1,'the active Yassine El Amri player registers one offline handler');
 assert.equal(window.listenerCount('online'),1,'the active Yassine El Amri player registers one reconnection handler');
 
