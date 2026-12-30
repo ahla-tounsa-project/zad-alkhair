@@ -270,6 +270,11 @@ if "PrayerAlarmPlugin.class" not in ms:
         registerPlugin(WelcomeVoicePlugin.class);\n        registerPlugin(CompassPlugin.class);
         registerPlugin(HomeWidgetPlugin.class);
         super.onCreate(savedInstanceState);
+        // Embedded audio providers run in third-party frames inside the Capacitor WebView.
+        android.webkit.WebView audioWebView = getBridge() == null ? null : getBridge().getWebView();
+        if (audioWebView != null) {
+            android.webkit.CookieManager.getInstance().setAcceptThirdPartyCookies(audioWebView, true);
+        }
     }"""
     ms=ms.replace("public class MainActivity extends BridgeActivity {", insertion)
 main.write_text(ms,encoding="utf-8")
