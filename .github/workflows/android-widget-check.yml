@@ -1,7 +1,7 @@
 name: Zad Android widget build check
 on:
   push:
-    branches: ["audio-library-source-status-review"]
+    branches: ["audio-library-source-status-review", "android-apk-install-validation"]
   pull_request:
     branches: ["main"]
     paths:
@@ -47,6 +47,31 @@ jobs:
         run: |
           cd android
           ./gradlew assembleDebug --no-daemon
+      - name: Verify APK signature and package metadata
+        run: |
+          set -euo pipefail
+          APKSIGNER="$(find "$ANDROID_HOME/build-tools" -type f -name apksigner | sort -V | tail -n 1)"
+          AAPT="$(find "$ANDROID_HOME/build-tools" -type f -name aapt | sort -V | tail -n 1)"
+          test -x "$APKSIGNER"
+          test -x "$AAPT"
+          APK="android/app/build/outputs/apk/debug/app-debug.apk"
+          "$APKSIGNER" verify --verbose "$APK"
+          "$AAPT" dump badging "$APK" | tee /tmp/zad-apk-badging.txt
+          grep -q "package: name='org.zadalkhair.app'" /tmp/zad-apk-badging.txt
+      - name: Install and launch APK in Android emulator
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 35
+          target: google_apis
+          arch: x86_64
+          profile: pixel_2
+          script: |
+            set -euo pipefail
+            adb install -r android/app/build/outputs/apk/debug/app-debug.apk
+            adb shell monkey -p org.zadalkhair.app 1
+            sleep 10
+            adb shell dumpsys package org.zadalkhair.app | grep -q "org.zadalkhair.app"
+            echo "APK installed and launch intent dispatched successfully in Android emulator."
       - name: Upload Android debug APK
         uses: actions/upload-artifact@v4
         with:
