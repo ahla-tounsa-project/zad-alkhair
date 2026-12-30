@@ -315,11 +315,13 @@ const mahmoudNodes=[];
 function walkMahmoud(node){mahmoudNodes.push(node);for(const child of node.children||[])walkMahmoud(child);}
 walkMahmoud(mahmoudDetail);
 assert.equal(mahmoudNodes.filter(node=>node.tagName==='IFRAME'&&node.src.startsWith('https://www.youtube.com/embed/')).length,2,'both verified Mahmoud Shaaban videos render in-app players');
+assert.ok(mahmoudNodes.some(node=>node.tagName==='A'&&node.href==='https://www.mahmoudshaaban.com/ar/media'&&node.textContent==='فتح الأرشيف الأصلي'&&node.target==='_blank'&&node.rel==='noopener noreferrer'),'Mahmoud Shaaban official media catalogue is available as a safe external source link');
 
 cards[3].click();
 const turaifiNodes=[];
 function walkTuraifi(node){turaifiNodes.push(node);for(const child of node.children||[])walkTuraifi(child);}
 walkTuraifi(elements['zad-audio-detail']);
+assert.ok(turaifiNodes.some(node=>node.tagName==='A'&&node.href==='https://altarefe.com/ar/'&&node.textContent==='فتح الأرشيف الأصلي'&&node.target==='_blank'&&node.rel==='noopener noreferrer'),'the independent Turaifi preservation archive is labelled external-only and opens safely');
 assert.equal(turaifiNodes.filter(node=>node.tagName==='SCRIPT'&&node.src==='https://telegram.org/js/telegram-widget.js?22').length,0,'Turaifi Telegram media that is marked unsupported is not embedded as a playable track');
 assert.ok(turaifiNodes.some(node=>node.tagName==='A'&&node.href==='https://t.me/abdulazizatarefe/12735'&&node.rel==='noopener noreferrer'),'Turaifi official Telegram audio is available through a safe external source link');
 assert.ok(turaifiNodes.some(node=>node.tagName==='A'&&node.href==='https://audio.islamweb.net/audio/lectures/2102'&&node.target==='_blank'&&node.rel==='noopener noreferrer'),'Turaifi Islamweb archive opens the publisher original audio player externally');
