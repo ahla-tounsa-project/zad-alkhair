@@ -1,0 +1,30 @@
+name: Audio library regression tests
+
+on:
+  push:
+    branches:
+      - audio-library-source-status-review
+  pull_request:
+    paths:
+      - 'audio-matn-library.js'
+      - 'index.html'
+      - 'scripts/test-adhkar-progress.js'
+      - 'scripts/test-audio-library.js'
+      - 'package.json'
+      - '.github/workflows/audio-library-tests.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  audio-library:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Run audio library regression tests
+        run: npm test

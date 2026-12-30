@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="ar" dir="rtl">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="strict-origin-when-cross-origin">
 <link rel="manifest" href="./manifest.webmanifest">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -2055,13 +2055,20 @@ body.zad-dark .zad-personal-photo-change{background:#263640;color:#d7eafa;border
 <style id="zad-audio-matn-library-v1">
 .zad-library-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-top:14px}
 .zad-library-card,.zad-matn-item{background:#17140e;border:1px solid #6b542b;border-radius:14px;padding:14px;color:#f4ead2}
+.zad-library-card audio{display:block;width:100%;max-width:100%;margin-top:10px}
 .zad-library-card h3{margin:0 0 7px;color:#f0d58b;font-size:18px}
 .zad-library-card p,.zad-library-note{color:#d4c7aa;font-size:14px}
 .zad-library-status,.zad-matn-category{display:inline-block;margin-top:7px;padding:4px 9px;border-radius:20px;background:#302514;color:#f0d58b;font-size:12px}
 .zad-matn-list{display:grid;gap:9px;margin-top:14px}
-.zad-matn-item{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.zad-matn-item{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px}
 .zad-matn-item strong{display:block;color:#f0d58b}
 .zad-matn-item button{white-space:nowrap}
+.zad-matn-reader{flex:1 0 100%;width:100%;min-width:0;margin-top:12px;padding:12px;border:1px solid #6b542b;border-radius:12px;background:#100e0a}
+.zad-matn-reader iframe{display:block;width:100%;height:min(68vh,680px);min-height:420px;border:1px solid #6b542b;border-radius:9px;background:#fff}
+.zad-matn-reader[hidden]{display:none}
+.zad-matn-actions{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.zad-matn-actions button{padding:9px 12px;border:1px solid #8a7040;border-radius:9px;background:#302514;color:#f0d58b;font-weight:700}
+.zad-matn-reader a{display:inline-block;margin-top:10px;color:#f0d58b}
 #audio-library input,#matn-library input,#matn-library select{width:100%;padding:12px;border-radius:11px;margin:7px 0 12px}
 @media(max-width:480px){.zad-library-grid{grid-template-columns:1fr}.zad-matn-item{align-items:flex-start;flex-direction:column}.zad-matn-item button{width:100%}}
 </style></head>
@@ -2331,12 +2338,14 @@ body.zad-dark .zad-personal-photo-change{background:#263640;color:#d7eafa;border
 <section class="view" id="matn-library">
  <div class="card">
   <h2>📚 مكتبة المتون والمنظومات</h2>
-  <p class="muted">فهرس أولي للمتون، مع تصنيف وبحث وإمكانية حفظ المفضّل على جهازك.</p>
+  <p class="muted">فهرس أولي للمتون، مع تصنيف وبحث وحفظ المفضّل. روابط القراءة تفتح المصادر الأصلية؛ لا تعني وجود إذن لنسخ الطبعات أو إعادة استضافتها.</p>
   <input id="zad-matn-search" type="search" placeholder="ابحث عن متن أو مجال..." aria-label="ابحث عن متن">
   <select id="zad-matn-filter" aria-label="تصنيف المتون">
-   <option>الكل</option><option>العقيدة</option><option>الحديث</option><option>التجويد</option><option>اللغة</option><option>الفقه</option>
+   <option value="الكل">الكل</option><option value="saved">المحفوظة</option>
   </select>
-  <div id="zad-matn-list" class="zad-matn-list"></div>
+  <p id="zad-matn-storage-status" class="zad-library-note" role="status" aria-live="polite"></p>
+  <p id="zad-matn-result-status" class="zad-library-note" role="status" aria-live="polite"></p>
+  <div id="zad-matn-list" class="zad-matn-list" aria-live="polite"></div>
  </div>
 </section></main>
 <footer>زاد الخير • نسأل الله القبول والإخلاص • المحتوى قابل للمراجعة والتطوير<br><a href="./privacy-policy.html">سياسة الخصوصية</a> • <a href="mailto:97976262sa@gmail.com">اتصل بنا</a></footer>
