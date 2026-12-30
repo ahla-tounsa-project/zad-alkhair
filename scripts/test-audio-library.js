@@ -431,4 +431,19 @@ assert.doesNotMatch(source, /item\.append\(makeLink\('فتح التسجيل في
 assert.match(source, /player\.addEventListener\('error'/,
   'the embedded player exposes a recoverable iframe-load failure message');
 
+// Back navigation must destroy embedded players, not merely hide their container.
+const yassinBack = elements['zad-audio-detail'].children[0];
+assert.equal(yassinBack.textContent, '← رجوع إلى فهرس الشيوخ', 'the active scholar detail exposes its back control');
+yassinBack.click();
+assert.equal(elements['zad-audio-detail'].children.length, 0, 'back navigation removes embedded players so hidden audio cannot continue');
+assert.equal(elements['zad-audio-detail'].hidden, true, 'the empty detail view is hidden after returning to the index');
+assert.equal(window.listenerCount('offline'), 0, 'back navigation removes active offline listeners');
+assert.equal(window.listenerCount('online'), 0, 'back navigation removes active online listeners');
+
+// Search must include the dedicated SoundCloud catalogue, not only the featured track list.
+elements['zad-audio-search'].value = 'الجاهلية';
+elements['zad-audio-search'].listeners.input();
+assert.equal(elements['zad-audio-scholars'].children.length, 1, 'search finds scholars by titles in their dedicated SoundCloud track list');
+assert.equal(elements['zad-audio-scholars'].children[0].children[0].textContent, 'الشيخ سمير مصطفى', 'the SoundCloud title search returns the correct scholar');
+
 console.log('PASS: scholar index, matn index, source reader, persistent bookmarks, and storage-failure recovery');
