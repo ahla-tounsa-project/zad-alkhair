@@ -399,7 +399,9 @@ assert.ok(yassinRetry,'YouTube player exposes an explicit retry control');
 const originalYassinSrc=yassinPlayer.src;
 yassinRetry.click();
 assert.equal(yassinPlayer.src,originalYassinSrc,'YouTube retry reloads only the existing official player URL');
-assert.match(yassinNodes.find(node=>node.tagName==='P'&&node.className==='zad-library-note').textContent,/أُعيد طلب تحميل/,'retry gives truthful feedback without claiming playback');
+const yassinRetryHint=yassinNodes.find(node=>node.tagName==='P'&&node.textContent.includes('أُعيد طلب تحميل مشغّل YouTube'));
+assert.ok(yassinRetryHint,'retry updates the YouTube player status message');
+assert.match(yassinRetryHint.textContent,/أُعيد طلب تحميل/,'retry gives truthful feedback without claiming playback');
 assert.equal(window.listenerCount('offline'),1,'the active Yassine El Amri player registers one offline handler');
 assert.equal(window.listenerCount('online'),1,'the active Yassine El Amri player registers one reconnection handler');
 
