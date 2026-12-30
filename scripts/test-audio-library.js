@@ -233,8 +233,11 @@ function walk(node) {
 }
 walk(detail);
 const soundCloudPlayers=all.filter(node => node.tagName === 'IFRAME'&&node.src.startsWith('https://w.soundcloud.com/player/'));
-assert.equal(soundCloudPlayers.length, 0, 'Samir SoundCloud tracks are not embedded in Zad pending written consent for a separate audio service');
-assert.ok(all.some(node => /شروط المنصة تمنع تجميع محتواها داخل خدمة صوتية مستقلة دون موافقة كتابية مسبقة/.test(node.textContent)), 'the app explains the written-consent restriction for SoundCloud aggregation');
+assert.equal(soundCloudPlayers.length, 4, 'four distinct Samir recordings render through SoundCloud official widget players');
+assert.ok(soundCloudPlayers.every(node=>node.loading==='lazy'&&node.referrerPolicy==='strict-origin-when-cross-origin'),'SoundCloud widgets are lazy-loaded and send only the origin referrer');
+assert.ok(soundCloudPlayers.every(node=>node.src.startsWith('https://w.soundcloud.com/player/?url=https%3A%2F%2Fsoundcloud.com%2Fshsamirmostafa%2F')),'Samir SoundCloud players use only the official widget endpoint and validated original track URLs');
+assert.match(source,/function safeSoundCloudEmbedUrl\\(value\\)[\\s\\S]*parsed\\.hostname!=='soundcloud\\.com'/,'SoundCloud widget creation validates the original SoundCloud hostname');
+assert.ok(all.some(node => /التشغيل عبر مشغّل SoundCloud الرسمي/.test(node.textContent)), 'the app identifies the platform-provided SoundCloud player and preserves original hosting');
 const samirYoutubePlayers=all.filter(node=>node.tagName==='IFRAME'&&node.src.startsWith('https://www.youtube.com/embed/'));
 assert.equal(samirYoutubePlayers.length,4,'four verified Samir Mustafa official YouTube videos render with the official in-app player');
 assert.ok(samirYoutubePlayers.every(node=>node.loading==='lazy'),'Samir YouTube players are lazy-loaded');
@@ -246,12 +249,16 @@ const samirSoundCloudLink=all.find(node=>node.tagName==='A'&&node.href==='https:
 assert.ok(samirSoundCloudLink,'the official Samir SoundCloud recording has a user-initiated external source link');
 assert.equal(samirSoundCloudLink.target,'_blank','the original SoundCloud source opens outside the app only after user action');
 assert.equal(samirSoundCloudLink.rel,'noopener noreferrer','external source link is isolated from the app window');
-assert.ok(all.some(node => /لا نضمّن المشغّل، ويبقى الرابط الخارجي الأصلي متاحاً أدناه/.test(node.textContent)),
-  'SoundCloud items clearly state that playback remains external-only while preserving the original source link');
-assert.ok(all.some(node => /شروط المنصة تمنع تجميع محتواها داخل خدمة صوتية مستقلة دون موافقة كتابية مسبقة/.test(node.textContent)),
-  'the app explains why SoundCloud tracks remain external-only pending permission');
-assert.ok(all.some(node => /يبقى الرابط الخارجي الأصلي متاحاً أدناه/.test(node.textContent)),
-  'SoundCloud restriction notice preserves the user-initiated original source link');
+assert.ok(all.some(node => node.tagName==='A'&&node.href==='https://soundcloud.com/shsamirmostafa/bpsiflycy4jn'&&node.target==='_blank'&&node.rel==='noopener noreferrer'),'the original SoundCloud recording remains available as a safe source link beside its widget');
+const samirRetry=all.find(node=>node.tagName==='BUTTON'&&node.textContent==='إعادة تحميل مشغّل SoundCloud');
+assert.ok(samirRetry,'SoundCloud embeds expose a user-initiated retry button');
+const samirWidgetHint=all.find(node=>node.tagName==='P'&&/واجهة مشغّل SoundCloud جاهزة/.test(node.textContent));
+assert.ok(samirWidgetHint,'SoundCloud player load state is communicated without claiming audio playback');
+assert.equal(typeof soundCloudPlayers[0].listeners.error,'function','SoundCloud widget has a load-error handler');
+soundCloudPlayers[0].listeners.error();
+assert.match(samirWidgetHint.textContent,/تعذر تحميل مشغّل SoundCloud/,'SoundCloud widget errors produce a retry message');
+samirRetry.click();
+assert.ok(soundCloudPlayers[0].src.startsWith('https://w.soundcloud.com/player/'),'SoundCloud retry restores the official widget endpoint');
 const samirSoundCloudLinks=all.filter(node=>node.tagName==='A'&&node.href.startsWith('https://soundcloud.com/shsamirmostafa/'));
 assert.equal(samirSoundCloudLinks.length,5,'the featured SoundCloud track and four collection entries have external links');
 assert.equal(new Set(samirSoundCloudLinks.map(node=>node.href)).size,4,'the four distinct SoundCloud recordings are all reachable despite one featured track appearing in both sections');
@@ -274,12 +281,13 @@ assert.ok(huwayniPlayers.every(node=>node.src.includes('?playsinline=1&rel=0')),
 assert.equal(huwayniNodes.filter(node=>node.tagName==='SCRIPT'&&node.src==='https://telegram.org/js/telegram-widget.js?22').length,0,'Telegram audio documents are not treated as playable inline audio');
 assert.equal(huwayniNodes.filter(node=>node.tagName==='SCRIPT'&&node.src==='https://telegram.org/js/telegram-widget.js?22').length,0,'Huwaini Telegram audio does not trigger external navigation');
 const huwayniSoundCloudPlayer=huwayniNodes.find(node=>node.tagName==='IFRAME'&&node.src.startsWith('https://w.soundcloud.com/player/'));
-assert.equal(huwayniSoundCloudPlayer, undefined, 'the official Huwaini SoundCloud track remains unembedded pending written consent for this separate service');
+assert.ok(huwayniSoundCloudPlayer, 'the official Huwaini SoundCloud track renders through the official widget player');
+assert.ok(huwayniSoundCloudPlayer.src.includes('soundcloud.com%2Falhuwayni%2Fsjmxlkjumuw6'),'Huwaini player is bound to the verified original recording');
 assert.ok(huwayniNodes.some(node=>node.tagName==='A'&&node.href==='https://soundcloud.com/alhuwayni/sjmxlkjumuw6'),'Huwaini original SoundCloud page is reachable as an external link');
 assert.ok(huwayniNodes.some(node=>node.tagName==='A'&&node.href==='https://www.alhuwayni.com/'&&node.textContent==='فتح إذاعة الشيخ الحويني الرسمية خارج زاد الخير'&&node.target==='_blank'&&node.rel==='noopener noreferrer'),'the official Al-Huwaini live radio opens through a safe external link to its own site player');
 assert.ok(huwayniNodes.some(node=>node.tagName==='P'&&/صفحة المؤسسة تحتوي مشغّل الصوت الأصلي، لكن لم نثبت تشغيل البث داخل زاد الخير/.test(node.textContent)),'the radio entry distinguishes the official site player from unverified in-app playback');
 assert.ok(huwayniNodes.some(node=>node.tagName==='A'&&node.href==='https://audio.islamweb.net/audio/lectures/452'&&node.target==='_blank'&&node.rel==='noopener noreferrer'),'Huwaini Islamweb archive opens the publisher original audio player externally');
-assert.ok(huwayniNodes.some(node => /شروط المنصة تمنع تجميع محتواها داخل خدمة صوتية مستقلة/.test(node.textContent)), 'Huwaini SoundCloud rights restriction is visible in-app');
+assert.ok(huwayniNodes.some(node => /مشغّل SoundCloud الرسمي/.test(node.textContent)), 'Huwaini playback uses the platform original player without downloading or rehosting');
 assert.equal(huwayniNodes.filter(node=>node.tagName==='AUDIO').length,0,'no Telegram media is hotlinked as a direct audio file');
 const huwayniPlayerHint=huwayniNodes.find(node=>node.tagName==='P'&&node.textContent.includes('مشغّل YouTube الرسمي'));
 assert.ok(huwayniPlayerHint,'YouTube playback clearly states that an internet connection is required');
@@ -290,9 +298,9 @@ window.dispatchEvent('offline');
 assert.match(huwayniPlayerHint.textContent,/انقطع اتصال الإنترنت/,'active YouTube players explain that playback cannot continue offline');
 window.dispatchEvent('online');
 assert.match(huwayniPlayerHint.textContent,/عاد الاتصال بالإنترنت/,'active YouTube players report reconnection and explain recovery');
-assert.equal(window.listenerCount('offline'),5,'each active YouTube player registers an offline listener');
+assert.equal(window.listenerCount('offline'),6,'five YouTube players and the SoundCloud widget register offline listeners');
 cards[2].click();
-assert.equal(window.listenerCount('offline'),2,'opening another scholar removes the previous five listeners and registers only the two new active players');
+assert.equal(window.listenerCount('offline'),2,'opening another scholar removes all previous listeners and registers only the two new active players');
 
 cards[2].click();
 const mahmoudDetail=elements['zad-audio-detail'];
