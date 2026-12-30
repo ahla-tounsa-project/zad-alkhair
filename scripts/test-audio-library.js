@@ -352,7 +352,7 @@ assert.equal(khalidNodes.filter(node=>node.tagName==='IFRAME'&&node.src.startsWi
 assert.equal(khalidNodes.filter(node=>node.tagName==='IFRAME'&&node.src.startsWith('https://faqieh.com/')).length,0,'the full Faqieh webpage is not embedded as a substitute for a native audio player');
 const khalidDirectAudio=khalidNodes.filter(node=>node.tagName==='AUDIO');
 assert.equal(khalidDirectAudio.length,0,'the Faqieh stream is not rendered as HTML5 audio before explicit embedding permission');
-assert.ok(khalidNodes.some(node=>/المصدر الأصلي يوفّر رابطاً صوتياً، لكن لم يثبت إذن تضمينه/.test(node.textContent)),'the app keeps the verified Faqieh source indexed but disables direct playback pending permission');
+assert.ok(khalidNodes.some(node=>/صفحة فقيه الرسمية تحتوي مشغّل صوت HTML5 ويعمل على الموقع الأصلي/.test(node.textContent)),'the app accurately distinguishes verified playback on Faqieh from unverified permission to embed its page or audio file');
 assert.ok(khalidNodes.some(node=>/خدمة فتاوى الفليج الرسمية/.test(node.textContent)),'the original Faqieh source remains attributed');
 assert.equal(window.listenerCount('offline'),4,'only the four permitted YouTube players register offline handlers');
 assert.equal(window.listenerCount('online'),4,'only the four permitted YouTube players register reconnection handlers');
