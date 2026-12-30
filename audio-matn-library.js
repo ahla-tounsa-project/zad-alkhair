@@ -114,7 +114,7 @@
   const q=normalizeSearchText(audioSearch?.value);
   audioGrid.replaceChildren();
   audioScholars.filter(x=>{
-   const searchable=[x.name,x.note,x.audioQuality,...(x.collections||[]).map(item=>item.label+' '+item.url),...(x.tracks||[]).map(item=>item.title+' '+item.series),...(x.sources||[]).map(item=>item.label+' '+item.url)];
+   const searchable=[x.name,x.note,x.audioQuality,...(x.collections||[]).map(item=>item.label+' '+item.url),...(x.tracks||[]).map(item=>item.title+' '+item.series),...(x.soundcloudTracks||[]).map(item=>item.title+' '+item.url),...(x.sources||[]).map(item=>item.label+' '+item.url)];
    return !q||searchable.some(value=>normalizeSearchText(value).includes(q));
   }).forEach(x=>{
    const card=document.createElement('article');card.className='zad-library-card';
@@ -130,7 +130,7 @@
   clearAudioNetworkListeners();
   audioGrid.hidden=true;if(audioSearch)audioSearch.hidden=true;if(audioNotice)audioNotice.hidden=true;
   audioDetail.replaceChildren();audioDetail.hidden=false;
-  const back=document.createElement('button');back.type='button';back.textContent='← رجوع إلى فهرس الشيوخ';back.addEventListener('click',()=>{clearAudioNetworkListeners();audioDetail.hidden=true;audioGrid.hidden=false;if(audioSearch)audioSearch.hidden=false;if(audioNotice)audioNotice.hidden=false});
+  const back=document.createElement('button');back.type='button';back.textContent='← رجوع إلى فهرس الشيوخ';back.addEventListener('click',()=>{clearAudioNetworkListeners();audioDetail.replaceChildren();audioDetail.hidden=true;audioGrid.hidden=false;if(audioSearch)audioSearch.hidden=false;if(audioNotice)audioNotice.hidden=false});
   const title=document.createElement('h3');title.textContent=scholar.name;
   const note=document.createElement('p');note.textContent=scholar.note;
   const section=document.createElement('div');section.className='zad-library-card';section.append(title,note);
