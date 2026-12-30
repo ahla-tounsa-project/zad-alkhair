@@ -252,8 +252,15 @@ assert.equal(samirSoundCloudLink.rel,'noopener noreferrer','external source link
 assert.ok(all.some(node => node.tagName==='A'&&node.href==='https://soundcloud.com/shsamirmostafa/bpsiflycy4jn'&&node.target==='_blank'&&node.rel==='noopener noreferrer'),'the original SoundCloud recording remains available as a safe source link beside its widget');
 const samirRetry=all.find(node=>node.tagName==='BUTTON'&&node.textContent==='إعادة تحميل مشغّل SoundCloud');
 assert.ok(samirRetry,'SoundCloud embeds expose a user-initiated retry button');
-const samirWidgetHint=all.find(node=>node.tagName==='P'&&/واجهة مشغّل SoundCloud جاهزة/.test(node.textContent));
+const samirWidgetHint=all.find(node=>node.tagName==='P'&&/التشغيل عبر مشغّل SoundCloud الرسمي/.test(node.textContent));
 assert.ok(samirWidgetHint,'SoundCloud player load state is communicated without claiming audio playback');
+assert.equal(typeof soundCloudPlayers[0].listeners.load,'function','SoundCloud widget has a load-state handler');
+soundCloudPlayers[0].listeners.load();
+assert.match(samirWidgetHint.textContent,/واجهة مشغّل SoundCloud جاهزة/,'widget load is reported as interface readiness, not proof of audio playback');
+window.dispatchEvent('offline');
+assert.match(samirWidgetHint.textContent,/انقطع اتصال الإنترنت/,'SoundCloud widget reports loss of connectivity');
+window.dispatchEvent('online');
+assert.match(samirWidgetHint.textContent,/عاد الاتصال بالإنترنت/,'SoundCloud widget reports restored connectivity');
 assert.equal(typeof soundCloudPlayers[0].listeners.error,'function','SoundCloud widget has a load-error handler');
 soundCloudPlayers[0].listeners.error();
 assert.match(samirWidgetHint.textContent,/تعذر تحميل مشغّل SoundCloud/,'SoundCloud widget errors produce a retry message');
