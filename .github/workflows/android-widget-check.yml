@@ -72,12 +72,40 @@ jobs:
           disable-animations: true
           script: |
             set -eu
+            APK="android/app/build/outputs/apk/debug/app-debug.apk"
+            DEVICE_APK="/data/local/tmp/zad-alkhair-debug.apk"
             adb devices
             adb wait-for-device
             adb shell 'while [ "$(getprop sys.boot_completed)" != "1" ]; do sleep 2; done'
             test "$(adb shell getprop sys.boot_completed | tr -d '\r')" = "1"
-            adb shell 'i=0; until cmd package list packages >/dev/null 2>&1; do i=$((i+1)); [ "$i" -lt 90 ] || { echo "Android package manager did not become ready"; exit 1; }; sleep 2; done'
-            adb install --no-streaming -r android/app/build/outputs/apk/debug/app-debug.apk
+            echo "Waiting for Android package manager before transfer..."
+            i=0
+            until adb shell 'cmd package list packages >/dev/null 2>&1'; do
+              i=$((i+1))
+              [ "$i" -lt 90 ] || { echo "Android package manager did not become ready"; adb logcat -d -b all -t 3000; exit 1; }
+              sleep 2
+            done
+            echo "Pushing APK separately from Package Manager installation..."
+            adb push "$APK" "$DEVICE_APK"
+            echo "Waiting for Package Manager after APK transfer..."
+            installed=0
+            i=0
+            while [ "$i" -lt 90 ]; do
+              if adb shell 'cmd package list packages >/dev/null 2>&1'; then
+                if adb shell pm install -r "$DEVICE_APK"; then
+                  installed=1
+                  break
+                fi
+              fi
+              i=$((i+1))
+              sleep 2
+            done
+            if [ "$installed" -ne 1 ]; then
+              echo "Package Manager remained unavailable or rejected installation after APK transfer."
+              adb shell getprop
+              adb logcat -d -b all -t 5000
+              exit 1
+            fi
             adb shell monkey -p org.zadalkhair.app 1
             sleep 10
             adb shell dumpsys package org.zadalkhair.app | grep -q "org.zadalkhair.app"
