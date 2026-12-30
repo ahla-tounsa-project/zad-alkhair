@@ -350,8 +350,8 @@ const redCircleRetry=turaifiNodes.find(node=>node.tagName==='BUTTON'&&node.textC
 assert.ok(redCircleRetry,'RedCircle player exposes a user-initiated retry button');
 redCircleRetry.click();
 assert.equal(redCirclePlayer.src,'https://redcircle.com/embedded-player/sh/2d1b47c8-4caa-443b-8e55-373c550df947/ep/03c1634e-b077-4fce-8193-3c2c58f2a14d','retry restores the exact publisher-issued player endpoint');
-assert.equal(window.listenerCount('offline'),1,'the active RedCircle player registers one offline handler');
-assert.equal(window.listenerCount('online'),1,'the active RedCircle player registers one reconnection handler');
+assert.equal(window.listenerCount('offline'),2,'the active Turaifi detail registers one YouTube and one RedCircle offline handler');
+assert.equal(window.listenerCount('online'),2,'the active Turaifi detail registers one YouTube and one RedCircle reconnection handler');
 
 cards[4].click();
 const khalidDetail=elements['zad-audio-detail'];
