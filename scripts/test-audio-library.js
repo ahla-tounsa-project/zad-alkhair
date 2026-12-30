@@ -381,7 +381,7 @@ assert.ok(abbasNodes.some(node=>node.tagName==='P'&&/جهة الرفع غير م
 assert.equal(abbasNodes.filter(node=>node.tagName==='AUDIO').length,0,'Abbas original MP3 URLs are not hotlinked into the app');
 assert.equal(window.listenerCount('offline'),2,'the two in-app YouTube players register offline handlers');
 assert.equal(window.listenerCount('online'),2,'the two in-app YouTube players register reconnection handlers');
-assert.equal(abbasNodes.filter(node=>node.tagName==='A').length,6,'Abbas original YouTube pages, lesson pages, author archive and Islamweb archive remain available as safe source links');
+assert.equal(abbasNodes.filter(node=>node.tagName==='A').length,8,'Abbas original YouTube watch links, lesson pages, author archive and Islamweb archive remain available as safe source links');
 assert.ok(abbasNodes.filter(node=>node.tagName==='A').every(node=>node.target==='_blank'&&node.rel==='noopener noreferrer'),'Abbas external links are opened safely in a separate browser context');
 assert.ok(abbasNodes.some(node=>node.tagName==='A'&&node.href==='https://audio.islamweb.net/audio/lectures/2321'&&node.target==='_blank'&&node.rel==='noopener noreferrer'),'Abbas Islamweb archive opens its own original player page through a safe external link');
 assert.ok(abbasNodes.some(node=>node.tagName==='A'&&node.href==='https://www.youtube.com/watch?v=Pht1-2aFGC8'),'the original YouTube watch page remains available beside its embedded player');
