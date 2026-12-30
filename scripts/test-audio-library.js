@@ -236,7 +236,7 @@ const soundCloudPlayers=all.filter(node => node.tagName === 'IFRAME'&&node.src.s
 assert.equal(soundCloudPlayers.length, 4, 'four distinct Samir recordings render through SoundCloud official widget players');
 assert.ok(soundCloudPlayers.every(node=>node.loading==='lazy'&&node.referrerPolicy==='strict-origin-when-cross-origin'),'SoundCloud widgets are lazy-loaded and send only the origin referrer');
 assert.ok(soundCloudPlayers.every(node=>node.src.startsWith('https://w.soundcloud.com/player/?url=https%3A%2F%2Fsoundcloud.com%2Fshsamirmostafa%2F')),'Samir SoundCloud players use only the official widget endpoint and validated original track URLs');
-assert.match(source,/function safeSoundCloudEmbedUrl\\(value\\)[\\s\\S]*parsed\\.hostname!=='soundcloud\\.com'/,'SoundCloud widget creation validates the original SoundCloud hostname');
+assert.match(source,/function safeSoundCloudEmbedUrl\(value\)[\s\S]*parsed\.hostname!=='soundcloud\.com'/,'SoundCloud widget creation validates the original SoundCloud hostname');
 assert.ok(all.some(node => /التشغيل عبر مشغّل SoundCloud الرسمي/.test(node.textContent)), 'the app identifies the platform-provided SoundCloud player and preserves original hosting');
 const samirYoutubePlayers=all.filter(node=>node.tagName==='IFRAME'&&node.src.startsWith('https://www.youtube.com/embed/'));
 assert.equal(samirYoutubePlayers.length,4,'four verified Samir Mustafa official YouTube videos render with the official in-app player');
