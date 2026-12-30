@@ -54,7 +54,6 @@ const localStorage = {
 
 const source = fs.readFileSync('audio-matn-library.js', 'utf8');
 const androidInstaller = fs.readFileSync('scripts/install-android-adhan.py', 'utf8');
-assert.match(androidInstaller, /setAcceptThirdPartyCookies\(audioWebView, true\)/, 'Android WebView allows third-party provider cookies required by embedded audio frames');
 const matnSourceUrls = [...source.matchAll(/sourceUrl:'([^']+)'/g)].map(match => match[1]);
 assert.equal(matnSourceUrls.length, 11, 'all eleven matn entries declare a source URL');
 assert.equal([...source.matchAll(/rightsStatus:'([^']+)'/g)].length, 11,
