@@ -203,7 +203,7 @@
      const onOnline=()=>{hint.textContent='عاد الاتصال بالإنترنت. اضغط إعادة تحميل المشغّل إذا لم يعد للعمل.';};
      window.addEventListener('offline',onOffline);window.addEventListener('online',onOnline);activeAudioNetworkListeners.push(['offline',onOffline],['online',onOnline]);if(typeof navigator!=='undefined'&&navigator.onLine===false)onOffline();
      player.addEventListener('error',()=>{hint.textContent='تعذر تحميل مشغّل التسجيل داخل التطبيق. تحقق من الاتصال ثم اضغط إعادة تحميل المشغّل.';});
-     retry.addEventListener('click',()=>{player.src=player.src;hint.textContent='أُعيد طلب تحميل مشغّل YouTube؛ انتظر ظهوره ثم اضغط تشغيل.';});item.append(player,hint,retry);
+     retry.addEventListener('click',()=>{player.src=player.src;hint.textContent='أُعيد طلب تحميل مشغّل YouTube؛ انتظر ظهوره ثم اضغط تشغيل.';});item.append(player,hint,retry,makeLink('فتح التسجيل الأصلي على YouTube',track.url));
     }else{
      const hint=document.createElement('p');hint.className='zad-library-note';hint.textContent='التشغيل داخل التطبيق غير متاح لهذه المادة حالياً؛ المصدر لا يوفّر لنا رابط ملف صوتي مباشر تم التحقق منه.';item.append(hint);
     }
