@@ -196,11 +196,14 @@
      const hint=document.createElement('p');hint.className='zad-library-note';hint.textContent='صفحة فقيه الرسمية تحتوي مشغّل صوت HTML5 ويعمل على الموقع الأصلي. لم نثبت السماح بتضمين الصفحة أو ملف الصوت داخل تطبيق آخر؛ افتح المصدر الأصلي للاستماع.';item.append(hint);
     }else if(track.youtubeId&&/^[A-Za-z0-9_-]{11}$/.test(track.youtubeId)){
      const player=document.createElement('iframe');player.src='https://www.youtube.com/embed/'+track.youtubeId+'?playsinline=1&rel=0';player.title='مشغّل YouTube الرسمي: '+track.title;player.loading='lazy';player.referrerPolicy='strict-origin-when-cross-origin';player.setAttribute('width','100%');player.setAttribute('height','220');player.setAttribute('frameborder','0');player.setAttribute('allow','accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share');player.setAttribute('allowfullscreen','');
-     const hint=document.createElement('p');hint.className='zad-library-note';hint.textContent='يتطلب اتصالاً بالإنترنت. التشغيل من مشغّل YouTube الرسمي؛ لا نقوم بتنزيل الفيديو أو إعادة استضافته. إذا تعذر التحميل، أعد المحاولة بعد التحقق من الاتصال.';
-     const onOffline=()=>{hint.textContent='انقطع اتصال الإنترنت. لن يعمل مشغّل YouTube دون اتصال؛ أعد الاتصال ثم أعد تحميل المشغّل أو افتح صفحة التسجيل الأصلية.';};
-     const onOnline=()=>{hint.textContent='عاد الاتصال بالإنترنت. اضغط تشغيل لإعادة المحاولة.';};
+     const hint=document.createElement('p');hint.className='zad-library-note';hint.textContent='يتطلب اتصالاً بالإنترنت. التشغيل من مشغّل YouTube الرسمي؛ لا نقوم بتنزيل الفيديو أو إعادة استضافته. إذا تعذر التحميل، استخدم زر إعادة المحاولة أو افتح صفحة التسجيل الأصلية.';
+     const retry=document.createElement('button');retry.type='button';retry.textContent='إعادة تحميل مشغّل YouTube';
+     player.addEventListener('load',()=>{hint.textContent='تم تحميل إطار المشغّل فقط؛ هذا لا يثبت بدء الصوت. اضغط تشغيل داخل YouTube للاستماع.';});
+     const onOffline=()=>{hint.textContent='انقطع اتصال الإنترنت. لن يعمل مشغّل YouTube دون اتصال؛ أعد الاتصال ثم اضغط إعادة تحميل المشغّل.';};
+     const onOnline=()=>{hint.textContent='عاد الاتصال بالإنترنت. اضغط إعادة تحميل المشغّل إذا لم يعد للعمل.';};
      window.addEventListener('offline',onOffline);window.addEventListener('online',onOnline);activeAudioNetworkListeners.push(['offline',onOffline],['online',onOnline]);if(typeof navigator!=='undefined'&&navigator.onLine===false)onOffline();
-     player.addEventListener('error',()=>{hint.textContent='تعذر تحميل مشغّل التسجيل داخل التطبيق. تحقق من الاتصال ثم أعد المحاولة.';});item.append(player,hint);
+     player.addEventListener('error',()=>{hint.textContent='تعذر تحميل مشغّل التسجيل داخل التطبيق. تحقق من الاتصال ثم اضغط إعادة تحميل المشغّل.';});
+     retry.addEventListener('click',()=>{player.src=player.src;hint.textContent='أُعيد طلب تحميل مشغّل YouTube؛ انتظر ظهوره ثم اضغط تشغيل.';});item.append(player,hint,retry);
     }else{
      const hint=document.createElement('p');hint.className='zad-library-note';hint.textContent='التشغيل داخل التطبيق غير متاح لهذه المادة حالياً؛ المصدر لا يوفّر لنا رابط ملف صوتي مباشر تم التحقق منه.';item.append(hint);
     }
