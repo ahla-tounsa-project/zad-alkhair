@@ -373,18 +373,19 @@ const abbasDetail = elements['zad-audio-detail'];
 const abbasNodes=[];
 function walkAbbas(node){abbasNodes.push(node);for(const child of node.children||[])walkAbbas(child);}
 walkAbbas(abbasDetail);
-const abbasPlayers=abbasNodes.filter(node=>node.tagName==='AUDIO');
-assert.equal(abbasPlayers.length,0,'Abbas Battawi recordings marked external never create an in-app audio element while embedding permission is unconfirmed');
-assert.equal(abbasNodes.filter(node=>node.tagName==='AUDIO').length,0,'no direct MP3 source is hotlinked into the app for external-only tracks');
-assert.equal(window.listenerCount('offline'),0,'external-only recordings do not register in-app player network listeners');
-assert.equal(window.listenerCount('online'),0,'external-only recordings do not register reconnection listeners');
-assert.ok(abbasNodes.some(node=>node.tagName==='P'&&/لم نتحقق من بث مباشر يمكن تضمينه داخل زاد الخير مع حفظ حقوق المصدر/.test(node.textContent)),'Abbas recordings without verified embed permission stay unavailable inside the app while preserving original source links');
+const abbasPlayers=abbasNodes.filter(node=>node.tagName==='IFRAME'&&node.src.startsWith('https://www.youtube.com/embed/'));
+assert.equal(abbasPlayers.length,2,'two Abbas Battawi recordings render inside Zad Al-Khair through the official YouTube embed player');
+assert.ok(abbasPlayers.some(node=>node.src==='https://www.youtube.com/embed/Pht1-2aFGC8?playsinline=1&rel=0'),'the Abbas lecture from the Daei uploader is embedded with its exact YouTube ID');
+assert.ok(abbasPlayers.some(node=>node.src==='https://www.youtube.com/embed/AoOrZwWpVAI?playsinline=1&rel=0'),'the Abbas lecture from the Umm Al-Mumineen Aisha Mosque uploader is embedded with its exact YouTube ID');
+assert.ok(abbasNodes.some(node=>node.tagName==='P'&&/جهة الرفع غير موثقة رسمياً/.test(node.textContent)),'the catalogue transparently identifies that the YouTube uploaders are not verified as official');
 assert.equal(abbasNodes.filter(node=>node.tagName==='AUDIO').length,0,'Abbas original MP3 URLs are not hotlinked into the app');
-assert.equal(abbasNodes.filter(node=>node.tagName==='A').length,4,'Abbas original lesson pages, author archive and Islamweb archive are available as user-initiated external links without direct audio hotlinking');
+assert.equal(window.listenerCount('offline'),2,'the two in-app YouTube players register offline handlers');
+assert.equal(window.listenerCount('online'),2,'the two in-app YouTube players register reconnection handlers');
+assert.equal(abbasNodes.filter(node=>node.tagName==='A').length,6,'Abbas original YouTube pages, lesson pages, author archive and Islamweb archive remain available as safe source links');
 assert.ok(abbasNodes.filter(node=>node.tagName==='A').every(node=>node.target==='_blank'&&node.rel==='noopener noreferrer'),'Abbas external links are opened safely in a separate browser context');
-assert.match(source,/mode:'external'/,'source data explicitly marks rights-unverified tracks as external-only');
 assert.ok(abbasNodes.some(node=>node.tagName==='A'&&node.href==='https://audio.islamweb.net/audio/lectures/2321'&&node.target==='_blank'&&node.rel==='noopener noreferrer'),'Abbas Islamweb archive opens its own original player page through a safe external link');
-// External source navigation is covered by the exact per-scholar assertions above; matn reader links are tested separately.
+assert.ok(abbasNodes.some(node=>node.tagName==='A'&&node.href==='https://www.youtube.com/watch?v=Pht1-2aFGC8'),'the original YouTube watch page remains available beside its embedded player');
+assert.ok(abbasNodes.some(node=>node.tagName==='A'&&node.href==='https://www.youtube.com/watch?v=AoOrZwWpVAI'),'the second original YouTube watch page remains available beside its embedded player');
 
 cards[6].click();
 const yassinNodes=[];
@@ -440,8 +441,8 @@ assert.equal(JSON.parse(storage.get('zad-library-bookmarks-v1')).length, 2,
 
 
 const indexedYouTubeIds = [...source.matchAll(/youtubeId:'([A-Za-z0-9_-]{11})'/g)].map(match => match[1]);
-assert.equal(indexedYouTubeIds.length, 17, 'the current in-app catalogue contains exactly seventeen YouTube-backed recordings');
-assert.equal(new Set(indexedYouTubeIds).size, 17, 'every embedded recording has a unique YouTube ID');
+assert.equal(indexedYouTubeIds.length, 19, 'the current in-app catalogue contains exactly nineteen YouTube-backed recordings');
+assert.equal(new Set(indexedYouTubeIds).size, 19, 'every embedded recording has a unique YouTube ID');
 for (const id of indexedYouTubeIds) {
   assert.ok(source.includes('https://www.youtube.com/watch?v=' + id),
     'each embedded YouTube ID has a matching original watch-page URL: ' + id);
