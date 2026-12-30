@@ -327,6 +327,10 @@ assert.ok(turaifiNodes.some(node=>node.tagName==='A'&&node.href==='https://altar
 assert.equal(turaifiNodes.filter(node=>node.tagName==='SCRIPT'&&node.src==='https://telegram.org/js/telegram-widget.js?22').length,0,'Turaifi Telegram media that is marked unsupported is not embedded as a playable track');
 assert.ok(turaifiNodes.some(node=>node.tagName==='A'&&node.href==='https://t.me/abdulazizatarefe/12735'&&node.rel==='noopener noreferrer'),'Turaifi official Telegram audio is available through a safe external source link');
 assert.ok(turaifiNodes.some(node=>node.tagName==='A'&&node.href==='https://t.me/abdulazizatarefe/919'&&node.rel==='noopener noreferrer'),'the additional Turaifi audio post discovered in the official Telegram archive is exposed as an external-only link');
+const turaifiYoutube=turaifiNodes.find(node=>node.tagName==='IFRAME'&&node.src==='https://www.youtube.com/embed/u-2VjDyrlgI?playsinline=1&rel=0');
+assert.ok(turaifiYoutube,'the YouTube recording linked from the official Turaifi Telegram channel renders in the original YouTube player');
+assert.equal(turaifiYoutube.loading,'lazy','the newly indexed Turaifi YouTube player is lazy-loaded');
+assert.equal(turaifiYoutube.referrerPolicy,'strict-origin-when-cross-origin','the Turaifi YouTube player receives only the origin referrer');
 assert.ok(turaifiNodes.some(node=>node.tagName==='A'&&node.href==='https://audio.islamweb.net/audio/lectures/2102'&&node.target==='_blank'&&node.rel==='noopener noreferrer'),'Turaifi Islamweb archive opens the publisher original audio player externally');
 const redCirclePlayer=turaifiNodes.find(node=>node.tagName==='IFRAME'&&node.src==='https://redcircle.com/embedded-player/sh/2d1b47c8-4caa-443b-8e55-373c550df947/ep/03c1634e-b077-4fce-8193-3c2c58f2a14d');
 assert.ok(redCirclePlayer,'the publisher-issued RedCircle episode player renders inside the app detail view');
@@ -435,7 +439,7 @@ assert.equal(JSON.parse(storage.get('zad-library-bookmarks-v1')).length, 2,
 
 
 const indexedYouTubeIds = [...source.matchAll(/youtubeId:'([A-Za-z0-9_-]{11})'/g)].map(match => match[1]);
-assert.equal(indexedYouTubeIds.length, 16, 'the current in-app catalogue contains exactly sixteen YouTube-backed recordings');
+assert.equal(indexedYouTubeIds.length, 17, 'the current in-app catalogue contains exactly seventeen YouTube-backed recordings');
 assert.equal(new Set(indexedYouTubeIds).size, 16, 'every embedded recording has a unique YouTube ID');
 for (const id of indexedYouTubeIds) {
   assert.ok(source.includes('https://www.youtube.com/watch?v=' + id),
