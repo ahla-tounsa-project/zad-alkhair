@@ -331,6 +331,7 @@ const turaifiYoutube=turaifiNodes.find(node=>node.tagName==='IFRAME'&&node.src==
 assert.ok(turaifiYoutube,'the YouTube recording linked from the official Turaifi Telegram channel renders in the original YouTube player');
 assert.equal(turaifiYoutube.loading,'lazy','the newly indexed Turaifi YouTube player is lazy-loaded');
 assert.equal(turaifiYoutube.referrerPolicy,'strict-origin-when-cross-origin','the Turaifi YouTube player receives only the origin referrer');
+assert.ok(turaifiNodes.some(node=>node.tagName==='A'&&node.href==='https://www.youtube.com/watch?v=u-2VjDyrlgI'&&node.target==='_blank'&&node.rel==='noopener noreferrer'),'the Turaifi YouTube recording always has a direct external fallback link');
 assert.ok(turaifiNodes.some(node=>node.tagName==='A'&&node.href==='https://audio.islamweb.net/audio/lectures/2102'&&node.target==='_blank'&&node.rel==='noopener noreferrer'),'Turaifi Islamweb archive opens the publisher original audio player externally');
 const redCirclePlayer=turaifiNodes.find(node=>node.tagName==='IFRAME'&&node.src==='https://redcircle.com/embedded-player/sh/2d1b47c8-4caa-443b-8e55-373c550df947/ep/03c1634e-b077-4fce-8193-3c2c58f2a14d');
 assert.ok(redCirclePlayer,'the publisher-issued RedCircle episode player renders inside the app detail view');
