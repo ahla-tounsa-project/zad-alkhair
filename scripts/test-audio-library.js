@@ -380,6 +380,7 @@ cards[6].click();
 const yassinNodes=[];
 function walkYassin(node){yassinNodes.push(node);for(const child of node.children||[])walkYassin(child);}
 walkYassin(elements['zad-audio-detail']);
+assert.ok(yassinNodes.some(node=>node.tagName==='A'&&node.href==='https://el-amri.com/audios'&&node.target==='_blank'&&node.rel==='noopener noreferrer'),'Yassine El Amri official audio library is exposed as a safe external catalogue link');
 const yassinPlayer=yassinNodes.find(node=>node.tagName==='IFRAME'&&node.src==='https://www.youtube.com/embed/OKuzkP_43fA?playsinline=1&rel=0');
 assert.ok(yassinPlayer,'the official-site-referenced Yassine El Amri lecture renders through the original YouTube player');
 assert.ok(yassinNodes.some(node=>node.tagName==='P'&&/لا نقوم بتنزيل الفيديو أو إعادة استضافته/.test(node.textContent)),'Yassine El Amri source clearly states original-player-only use without rehosting');
