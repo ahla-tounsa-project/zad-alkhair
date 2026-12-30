@@ -160,7 +160,7 @@
      const onOnline=()=>{hint.textContent='عاد الاتصال بالإنترنت؛ اضغط تشغيل داخل مشغّل RedCircle أو أعد تحميله إذا لزم.';};
      window.addEventListener('offline',onOffline);window.addEventListener('online',onOnline);activeAudioNetworkListeners.push(['offline',onOffline],['online',onOnline]);if(typeof navigator!=='undefined'&&navigator.onLine===false)onOffline();
      retry.addEventListener('click',()=>{player.src=embedUrl;hint.textContent='أُعيد تحميل مشغّل RedCircle. اضغط تشغيل للاستماع من المصدر الأصلي.';});
-     item.append(player,hint,retry);
+     item.append(player,hint,retry,makeLink('فتح الحلقة الأصلية على RedCircle',track.url));
     }else if(track.soundcloudEmbed===true){
      appendSoundCloudPlayer(item,track.title,track.url);
      item.append(makeLink('فتح التسجيل الأصلي على SoundCloud',track.url));
