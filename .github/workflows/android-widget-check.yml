@@ -69,7 +69,7 @@ jobs:
           profile: pixel_2
           emulator-options: -no-window -no-audio -no-boot-anim -gpu swiftshader_indirect -no-snapshot -wipe-data -memory 2048
           emulator-boot-timeout: 1200
-          disable-animations: true
+          disable-animations: false
           script: |
             set -eu
             APK="android/app/build/outputs/apk/debug/app-debug.apk"
