@@ -327,6 +327,7 @@ const redCirclePlayer=turaifiNodes.find(node=>node.tagName==='IFRAME'&&node.src=
 assert.ok(redCirclePlayer,'the publisher-issued RedCircle episode player renders inside the app detail view');
 assert.equal(redCirclePlayer.loading,'lazy','RedCircle embed loads only when the scholar detail is opened');
 assert.equal(redCirclePlayer.referrerPolicy,'strict-origin-when-cross-origin','RedCircle receives only the origin referrer');
+assert.ok(turaifiNodes.some(node=>node.tagName==='A'&&node.href==='https://redcircle.com/shows/altarefe11/ep/03c1634e-b077-4fce-8193-3c2c58f2a14d'&&node.target==='_blank'&&node.rel==='noopener noreferrer'),'the exact original RedCircle episode page remains reachable beside its embedded player');
 const redCircleHint=turaifiNodes.find(node=>node.tagName==='P'&&node.textContent.includes('مشغّل الناشر الأصلي RedCircle'));
 assert.ok(redCircleHint,'the UI explains original-source playback and the no-download/no-rehosting boundary');
 assert.equal(typeof redCirclePlayer.listeners.error,'function','RedCircle embed has a player load error handler');
