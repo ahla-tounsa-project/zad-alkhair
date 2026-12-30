@@ -192,7 +192,7 @@
      player.addEventListener('playing',()=>{hint.textContent='يعمل التسجيل مباشرة من خادم المصدر الأصلي.';});
      item.append(player,hint);
     }else if(track.audioUrl){
-     const hint=document.createElement('p');hint.className='zad-library-note';hint.textContent='المصدر الأصلي يوفّر رابطاً صوتياً، لكن لم يثبت إذن تضمينه في تطبيق آخر. لذلك لا نشغّل الملف مباشرة ولا نعيد استضافته قبل الحصول على موافقة واضحة.';item.append(hint);
+     const hint=document.createElement('p');hint.className='zad-library-note';hint.textContent='صفحة فقيه الرسمية تحتوي مشغّل صوت HTML5 ويعمل على الموقع الأصلي. لم نثبت السماح بتضمين الصفحة أو ملف الصوت داخل تطبيق آخر؛ افتح المصدر الأصلي للاستماع.';item.append(hint);
     }else if(track.youtubeId&&/^[A-Za-z0-9_-]{11}$/.test(track.youtubeId)){
      const player=document.createElement('iframe');player.src='https://www.youtube.com/embed/'+track.youtubeId+'?playsinline=1&rel=0';player.title='مشغّل YouTube الرسمي: '+track.title;player.loading='lazy';player.referrerPolicy='strict-origin-when-cross-origin';player.setAttribute('width','100%');player.setAttribute('height','220');player.setAttribute('frameborder','0');player.setAttribute('allow','accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share');player.setAttribute('allowfullscreen','');
      const hint=document.createElement('p');hint.className='zad-library-note';hint.textContent='يتطلب اتصالاً بالإنترنت. التشغيل من مشغّل YouTube الرسمي؛ لا نقوم بتنزيل الفيديو أو إعادة استضافته. إذا تعذر التحميل، أعد المحاولة بعد التحقق من الاتصال.';
