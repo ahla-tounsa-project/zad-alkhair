@@ -74,11 +74,7 @@ jobs:
             set -eu
             adb devices
             adb wait-for-device
-            for attempt in $(seq 1 60); do
-              BOOTED="$(adb shell getprop sys.boot_completed 2>/dev/null | tr -d '\r' || true)"
-              if [ "$BOOTED" = "1" ]; then break; fi
-              sleep 2
-            done
+            adb shell 'while [ "$(getprop sys.boot_completed)" != "1" ]; do sleep 2; done'
             test "$(adb shell getprop sys.boot_completed | tr -d '\r')" = "1"
             adb install -r android/app/build/outputs/apk/debug/app-debug.apk
             adb shell monkey -p org.zadalkhair.app 1
