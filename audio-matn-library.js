@@ -123,7 +123,7 @@
    const status=document.createElement('span');status.className='zad-library-status';status.textContent=x.sources?'روابط مصادر متاحة — جودة التسجيلات قيد الفحص':'قيد التثبت — لا يوجد مصدر معتمد بعد';
    card.append(title,note,status);card.tabIndex=0;card.setAttribute('role','button');card.addEventListener('click',()=>openScholar(x));card.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openScholar(x)}});audioGrid.append(card);
   });
-  if(audioNotice)audioNotice.textContent='نربط بالمصادر الأصلية للاستماع الخارجي. لا نستضيف التسجيلات ولا نعيد نشرها دون إذن واضح.';
+  if(audioNotice)audioNotice.textContent='نستخدم مشغّلات المنصات الأصلية عندما تسمح إعداداتها، ونفتح بقية المواد في مصادرها الأصلية. لا نستضيف التسجيلات ولا نعيد نشرها دون إذن واضح.';
  }
  function openScholar(scholar){
   if(!audioDetail)return;
